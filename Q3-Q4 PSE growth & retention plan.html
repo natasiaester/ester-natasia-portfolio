@@ -1,0 +1,2510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Q3–Q4 Subscriber Growth &amp; Retention Plan</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+SC:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #E2E8F0;
+      color: #0F172A;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, .font-heading {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans SC', sans-serif;
+    }
+    .font-mono-num {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .slide-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .slide-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .slide-scroll::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    .slide-scroll::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-slide {
+      animation: fadeSlide 0.22s ease-out forwards;
+    }
+
+    /* Print / Save PDF Styling (Exports all 11 slides cleanly in active language) */
+    #print-container { display: none; }
+    @media print {
+      @page {
+        size: landscape;
+        margin: 0.35in;
+      }
+      body {
+        background: #FFFFFF !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      header, main, footer, #overview-modal {
+        display: none !important;
+      }
+      #print-container {
+        display: block !important;
+      }
+      .print-page {
+        page-break-after: always;
+        break-after: page;
+        background: #F8FAFC;
+        border: 1px solid #CBD5E1;
+        border-radius: 16px;
+        padding: 28px 34px;
+        margin-bottom: 16px;
+        min-height: 6.8in;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .print-page:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+  <!-- TOP EXECUTIVE TOOLBAR -->
+  <header class="sticky top-0 z-30 bg-slate-950 text-white border-b border-slate-800 px-4 sm:px-6 py-3 shadow-md">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <!-- Deck Identity -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center font-extrabold text-xs tracking-tighter shrink-0 shadow-sm">
+          Q3·4
+        </div>
+        <div class="truncate">
+          <div class="flex items-center gap-2">
+            <span id="hdr-badge" class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-amber-500/20 text-amber-300 border border-amber-400/30">
+              SUBSCRIBER OPS
+            </span>
+            <span id="hdr-title" class="text-sm font-bold text-slate-100 truncate">
+              Q3–Q4 Subscriber Growth &amp; Retention Plan
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Controls: Trilingual Switcher + Export PDF + Overview + Fullscreen -->
+      <div class="flex items-center gap-2 sm:gap-2.5 ml-auto">
+        <!-- Trilingual Switcher -->
+        <div class="inline-flex items-center bg-slate-900 p-1 rounded-full border border-slate-700" role="group" aria-label="Language Switcher">
+          <button onclick="setLanguage('en')" id="lang-btn-en" class="px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer">EN</button>
+          <button onclick="setLanguage('id')" id="lang-btn-id" class="px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer">ID</button>
+          <button onclick="setLanguage('zh')" id="lang-btn-zh" class="px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer">中文</button>
+        </div>
+
+        <!-- Export / Print PDF -->
+        <button onclick="exportPDF()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 transition cursor-pointer shadow-xs" title="Save all slides as PDF in current language">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+          </svg>
+          <span id="lbl-pdf" class="hidden md:inline">Save PDF</span>
+        </button>
+
+        <!-- Slide Overview Grid -->
+        <button onclick="toggleOverview(true)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 transition cursor-pointer">
+          <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+          </svg>
+          <span id="lbl-overview" class="hidden sm:inline">Slides</span>
+        </button>
+
+        <!-- Fullscreen Toggle -->
+        <button onclick="toggleFullscreen()" class="inline-flex items-center justify-center p-2 rounded-xl text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 transition cursor-pointer" title="Toggle Fullscreen">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN PRESENTATION CANVAS -->
+  <main id="presentation-stage" class="flex-1 flex items-center justify-center p-3 sm:p-6 md:p-8">
+    <div id="slide-viewport" class="w-full max-w-6xl bg-slate-50 rounded-2xl shadow-xl border border-slate-300/80 overflow-hidden min-h-[560px] lg:min-h-[630px] flex flex-col justify-between">
+      <div id="slide-content" class="flex-1 flex flex-col p-5 sm:p-8 md:p-10 slide-scroll overflow-y-auto animate-slide"></div>
+    </div>
+  </main>
+
+  <!-- BOTTOM NAVIGATION BAR -->
+  <footer class="sticky bottom-0 z-20 bg-white/95 backdrop-blur border-t border-slate-300 px-4 sm:px-6 py-3">
+    <div class="max-w-6xl mx-auto flex flex-col gap-2">
+      <!-- Clickable Progress Track -->
+      <div class="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden cursor-pointer" onclick="handleProgressClick(event)">
+        <div id="progress-bar" class="bg-amber-600 h-full transition-all duration-300 rounded-full" style="width: 9.09%"></div>
+      </div>
+
+      <div class="flex items-center justify-between gap-4">
+        <button onclick="prevSlide()" id="btn-prev" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 disabled:opacity-40 disabled:pointer-events-none text-slate-800 transition cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path>
+          </svg>
+          <span id="lbl-prev">Previous</span>
+        </button>
+
+        <div class="flex items-center gap-3">
+          <span id="slide-counter" class="font-mono-num text-xs sm:text-sm font-bold text-slate-900 bg-slate-100 px-3.5 py-1 rounded-lg border border-slate-300">
+            01 / 11
+          </span>
+          <span id="nav-hint" class="hidden sm:inline text-xs text-slate-500">
+            Use ← → keys or swipe
+          </span>
+        </div>
+
+        <button onclick="nextSlide()" id="btn-next" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 hover:bg-slate-800 disabled:opacity-40 disabled:pointer-events-none text-white transition cursor-pointer">
+          <span id="lbl-next">Next</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SLIDE INDEX OVERVIEW MODAL -->
+  <div id="overview-modal" class="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs hidden flex items-center justify-center p-4 sm:p-6">
+    <div class="bg-white rounded-2xl max-w-5xl w-full max-h-[88vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+        <div>
+          <h3 id="modal-title" class="text-lg font-extrabold text-slate-900">Deck Index (11 Slides)</h3>
+          <p id="modal-subtitle" class="text-xs text-slate-500">Select any slide to jump directly</p>
+        </div>
+        <button onclick="toggleOverview(false)" class="p-2 rounded-xl hover:bg-slate-200 text-slate-600 hover:text-slate-900 transition cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <div id="overview-grid" class="p-6 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 slide-scroll"></div>
+    </div>
+  </div>
+
+  <!-- PRINT EXPORT CONTAINER (Populated dynamically on PDF export) -->
+  <div id="print-container"></div>
+
+  <script>
+    // =========================================================================
+    // TRILINGUAL CONTENT STORE (EN / ID / ZH) — 100% DOCUMENT 1 COVERAGE
+    // =========================================================================
+    const deckData = {
+      en: {
+        ui: {
+          headerBadge: "SUBSCRIBER OPS",
+          headerTitle: "Q3–Q4 Subscriber Growth & Retention Plan",
+          savePdf: "Save PDF",
+          slidesBtn: "Slides",
+          prev: "Previous",
+          next: "Next",
+          hint: "Use ← → keys or swipe",
+          modalTitle: "Presentation Index (11 Slides)",
+          modalSubtitle: "Click any slide card to navigate immediately",
+          startBtn: "Explore Growth Plan →",
+          whatHappening: "What is Happening",
+          businessRisk: "Business Risk",
+          objective: "Strategic Objective",
+          primaryOutcome: "Primary Outcome",
+          initiatives: "Key Initiatives",
+          cadence: "Operating Cadence",
+          kpis: "Target KPIs & Signals",
+          expectation: "Subscriber Expectation",
+          tone: "Recommended Tone",
+          promise: "Operational Promise",
+          audienceAct: "Audience Action",
+          companyAct: "Company Action",
+          convPurpose: "Conversion Purpose",
+          goalEmotion: "Customer Goal & Emotion",
+          mainRisk: "Main Risk",
+          recAction: "Recommended Action",
+          roadmapTab: "6-Month Implementation Roadmap",
+          priorityTab: "7-Initiative Priority Ranking",
+          impactLbl: "Impact",
+          effortLbl: "Effort",
+          schemaTab: "A. 7-Field Issue Tracker Schema",
+          kpiTab: "B. Measurement & Cadence",
+          riskTab: "C. 6 Risks & Mitigations",
+          commTab: "1. Sample Communication Frameworks (4)",
+          onboardTab: "2. Tiered Welcome Drafts (4)",
+          nextStepsTab: "3. Recommended Next Steps (5)",
+          subjectLbl: "Subject / Placement",
+          bodyLbl: "Sample Copy",
+          purposeLbl: "Strategic Purpose"
+        },
+        slides: [
+          // SLIDE 1: COVER SLIDE
+          {
+            tag: "INTERNAL STRATEGY PROPOSAL • VERSION 1.0",
+            title: "Q3–Q4 Subscriber Growth & Retention Plan",
+            subtitle: "Driving digital subscription growth through acquisition, conversion, retention, and subscriber operations",
+            meta: [
+              { label: "Prepared by", value: "Subscriber Operations" },
+              { label: "Date", value: "25 June 2026" },
+              { label: "Focus", value: "Financial Insights, 18.6-Year Cycle & Tiered Memberships" }
+            ],
+            coreBoxTitle: "CORE PROPOSAL",
+            coreProposal: "The company already owns valuable attention through its email audience, webinars, and paid subscriber base. The next growth opportunity is to convert that attention more deliberately, package complex ideas into easier entry points, and protect retention through clearer tier differentiation and better subscriber operations."
+          },
+          // SLIDE 2: STRATEGIC CONTEXT & CORE THESIS
+          {
+            tag: "01 • EXECUTIVE SUMMARY & STRATEGIC CONTEXT",
+            title: "Core Principle: Manage Digital Subscribers as Customers",
+            subtitle: "Every subscription tier carries a distinct transactional expectation of access, value, support, and recognition.",
+            cards: [
+              {
+                badge: "2.1 SUBSCRIBER AS CUSTOMER",
+                title: "Value Exchange Across Tiers",
+                body: "Subscribers exchange attention, trust, data, and recurring payment for insight, education, timing, and support. Free members seek approachable education; low-cost paid members want clarity and proof of value; premium members expect priority, reduced friction, and recognition."
+              },
+              {
+                badge: "2.2 CURRENT GROWTH BOTTLENECK",
+                title: "Packaging & Journey Alignment—Not Content",
+                body: "The business already has an engaged email list, recognizable experts (Phil, Akhil, JB, Darren), webinars, and a 4-tier ladder. The bottleneck is that long-form reports and cycle theories are not yet packaged into simple entry points, upgrade triggers, or retention loops."
+              }
+            ],
+            pillarsPreview: [
+              "1. Acquisition & Visibility",
+              "2. Conversion & Monetization",
+              "3. Retention & Experience",
+              "4. Operations & Deliverability"
+            ],
+            thesisLabel: "STRATEGIC THESIS",
+            thesisText: "Growth will improve when the company stops treating email, social media, webinars, onboarding, and support as disconnected channels. They should work as one subscriber journey that guides users from curiosity to trust, from trust to payment, and from payment to renewal."
+          },
+          // SLIDE 3: RECOMMENDED HEADLINE TARGETS
+          {
+            tag: "02 • OPERATING BENCHMARKS",
+            title: "Recommended Q3–Q4 Headline Targets",
+            subtitle: "Initial operating benchmarks across acquisition, funnel conversion, inbox health, and support operations.",
+            targets: [
+              {
+                area: "Social Growth",
+                metric: "5–10%",
+                unit: "Quarterly Follower Lift",
+                detail: "YouTube & Twitter/X follower/subscriber growth during the quarter.",
+                why: "Turns passive email readers into cross-platform audience members."
+              },
+              {
+                area: "Conversion",
+                metric: "5–10%",
+                unit: "Free-to-Paid Rate Lift",
+                detail: "Improvement in free-to-paid conversion after A/B testing & webinar funnel launch.",
+                why: "Creates measurable revenue impact from existing attention."
+              },
+              {
+                area: "Webinar Monetization",
+                metric: "~10%",
+                unit: "Upgrade Lift",
+                detail: "Lift in webinar-driven upgrades from 10–15 min preview gating & retargeting.",
+                why: "Uses existing high-engagement assets as a conversion vehicle."
+              },
+              {
+                area: "Deliverability",
+                metric: "Higher %",
+                unit: "Open Rate Recovery",
+                detail: "Improved open rate percentage after 90-day re-engagement & inactive cleanup.",
+                why: "Protects sender reputation and prevents good content from hitting spam."
+              },
+              {
+                area: "Subscriber Support",
+                metric: "Lower Vol",
+                unit: "Friction Tickets",
+                detail: "Reduced complaints around missing newsletters, login access & tier confusion.",
+                why: "Improves retention and reduces avoidable support load."
+              }
+            ],
+            calibrationNote: "Benchmark Calibration Note: Treat these targets as initial operating benchmarks. Confirm final targets after reviewing current baselines for open rate, upgrade rate, watch time, click-through rate (CTR), churn rate, and support ticket volume."
+          },
+          // SLIDE 4: CURRENT CHALLENGES & BUSINESS RISKS
+          {
+            tag: "03 • DIAGNOSTIC AUDIT",
+            title: "Seven Current Challenges & Business Risks",
+            subtitle: "Click any challenge card to inspect operational symptoms and downstream business risk.",
+            challenges: [
+              {
+                title: "1. Slow Social Media Growth",
+                happening: "Twitter/X and YouTube exist, but growth is slower than expected despite a large, engaged email audience.",
+                risk: "The company remains overly dependent on email and misses cross-platform organic discovery."
+              },
+              {
+                title: "2. Low Social Engagement & Watch Time",
+                happening: "Complex financial and cycle topics are not consistently packaged into clickable, digestible social content.",
+                risk: "High-value expertise gets ignored because the entry point feels too heavy for cold viewers."
+              },
+              {
+                title: "3. Newsletter Delivery Confusion",
+                happening: "Upgraded members expect older BBB or tier-specific reports and become confused when they are not delivered separately.",
+                risk: "Paid subscribers feel they are missing value even when the content already exists in their portal."
+              },
+              {
+                title: "4. Inactive Subscribers Harming Deliverability",
+                happening: "Users with zero opens over long periods drag down open rates and domain sender reputation.",
+                risk: "Even engaged, paying subscribers may stop receiving time-sensitive emails if reputation declines."
+              },
+              {
+                title: "5. Webinar Engagement Not Converting Enough",
+                happening: "High-interest webinars create strong attention, but free access reveals too much before the upgrade offer.",
+                risk: "The company gives away core value without establishing a clean conversion moment."
+              },
+              {
+                title: "6. Long-Form Content Limiting Reach",
+                happening: "Podcasts, downloads, and dense reports serve warm audiences well but overwhelm cold social prospects.",
+                risk: "New prospects churn before reaching the point where they understand the core value proposition."
+              },
+              {
+                title: "7. Tier Expectations Not Fully Differentiated",
+                happening: "Free, BBB, PSE, and Boom Bust Insider members require distinct tones, support expectations, and value framing.",
+                risk: "Premium high-ticket members may feel treated like standard users, increasing annual churn risk."
+              }
+            ]
+          },
+          // SLIDE 5: THE 4 STRATEGIC PILLARS (INTERACTIVE EXPLORER)
+          {
+            tag: "04 • STRATEGIC PILLARS",
+            title: "Four-Pillar Subscription Growth Architecture",
+            subtitle: "Select a pillar to inspect its objective, key initiatives, operating cadence, and KPI signals.",
+            pillars: [
+              {
+                short: "Pillar 1: Acquisition",
+                title: "Pillar 1 — Acquisition & Visibility",
+                objective: "Increase social visibility by using the existing email audience as the first growth engine, while turning complex financial ideas into accessible social content.",
+                outcome: "Higher YouTube and Twitter/X growth, better watch time, and stronger brand visibility.",
+                initiatives: [
+                  "Email-to-social cross-pollination: Add direct, high-value CTAs inside strongest emails linking to exclusive clips, debate threads, or expert commentary.",
+                  "Short-form content repurposing: Convert long-form webinars, podcasts, and reports into 30–90 second clips using a Hook–Context–Action structure.",
+                  "Thumbnail & title refresh: Use high-contrast thumbnails and short titles that make dense topics easy to click without oversimplifying expertise.",
+                  "Expert-led packaging: Spotlight familiar voices (Phil, Akhil, JB, Darren) paired with cold-audience-friendly hooks."
+                ],
+                cadence: "Batch-produce 15–20 short clips/month across YouTube Shorts, Reels & X • 1 weekly email CTA block driving to a specific post • Track top-clicking email topics for future scripts.",
+                kpis: "YouTube & X +5–10%/quarter • Improved YouTube CTR • Sustained watch time lift • Higher debate & comment volume"
+              },
+              {
+                short: "Pillar 2: Conversion",
+                title: "Pillar 2 — Conversion & Monetization",
+                objective: "Convert high engagement into paid upgrades by creating clearer value boundaries between free access, standard paid membership, and premium membership.",
+                outcome: "Higher BBB/PSE upgrades and stronger webinar-driven conversion.",
+                initiatives: [
+                  "Webinar preview funnel: Free List accesses first 10–15 minutes (macro problem & curiosity); actionable solution sits behind BBB/PSE upgrade.",
+                  "Gated replay strategy: Full replays for paid tiers; delayed or trimmed replay for Free List ending before premium conclusion.",
+                  "Tiered live access: Free gets previews/delayed replays; BBB attends live sessions; PSE unlocks VIP Q&A or portfolio 'Hot Seat'.",
+                  "Three-part retargeting sequence: Automated emails to preview viewers recapping the problem, missing value, and clear upgrade path.",
+                  "Seven-Day Advantage: PSE members receive Quarterly Roadmap updates 7 full days earlier than lower tiers, supported by respectful teasers.",
+                  "Tier comparison table: Visual comparison of Free List, BBB, PSE, and Boom Bust Insider benefits."
+                ],
+                cadence: "Pilot 10–15 min preview funnel on flagship Q3 webinar • A/B test webinar hooks and upgrade CTAs • Track BBB vs. PSE upgrade velocity separately.",
+                kpis: "Higher reg-to-attendance rate • Strong preview completion • ~10% preview-to-upgrade lift • 5–10% free-to-paid lift • Higher PSE upgrades"
+              },
+              {
+                short: "Pillar 3: Retention",
+                title: "Pillar 3 — Retention & Subscriber Experience",
+                objective: "Reduce churn by making each subscriber tier feel properly recognized, supported, and clearly differentiated from onboarding through renewal.",
+                outcome: "Reduced churn, fewer complaints, and stronger perceived premium value.",
+                initiatives: [
+                  "Tiered onboarding: Tailored welcome emails per tier—higher tiers emphasize access clarity, priority handling, and confidence.",
+                  "From the Vault digest: Add a digest block at the bottom of current premium emails surfacing foundational content without extra catch-up blasts.",
+                  "Insider Action Prompts: Targeted plain-text prompts showing value received, reminding unlocked benefits, and guiding next steps.",
+                  "Renewal support messaging: Pre-renewal recap of accessed insights, upcoming briefings, and direct friction-resolution help.",
+                  "Cancellation prevention via engagement checks: Check backend open logs before accepting 'didn't see emails' cancellations; fix inbox filters first."
+                ],
+                cadence: "Automated Day-0 tiered welcome sequences • Monthly From the Vault block inside existing premium emails • Pre-renewal value reminders.",
+                kpis: "Fewer missing-newsletter complaints • Higher first 30-day login success (PSE/Insider) • Clearer cancellation tags • Higher cohort renewal rate"
+              },
+              {
+                short: "Pillar 4: Operations",
+                title: "Pillar 4 — Operations & Deliverability Foundation",
+                objective: "Build the operational infrastructure needed to make growth sustainable: email health, issue tracking, support templates, and engagement-based troubleshooting.",
+                outcome: "Healthier sender reputation, faster resolution, and better operational insight.",
+                initiatives: [
+                  "Deliverability cleanup: Segment 90-day zero-open users; send plain-text reconfirmation + 1 follow-up, then suppress/scrub non-responders.",
+                  "Domain reputation monitoring: Track open rate, bounce rate, spam complaints, and inactive share as core growth metrics.",
+                  "Subscription issue tracker: Replace e-commerce SKU tracking with a tier-specific subscriber tracker (login, billing, spam, webinar, tier changes).",
+                  "Standard response templates: Pre-built responses for password reset, missing emails/whitelisting, BBB vs. PSE explanation, webinar access & payment delays.",
+                  "Backend engagement checks: Verify open history, click history, tier status, and last delivery before resolving missing-value complaints."
+                ],
+                cadence: "Weekly deliverability & top-issue review • Monthly cohort churn & root-cause audit • Ongoing backend engagement checks on support tickets.",
+                kpis: "Higher open rate % • Lower bounce & spam rate • Faster time-to-resolution • Lower ticket reopen rate"
+              }
+            ]
+          },
+          // SLIDE 6: TIER EXPERIENCE & PRICING MATRIX
+          {
+            tag: "04.3 • PRODUCT LADDER & SERVICE DESIGN",
+            title: "Four-Tier Subscriber Experience & Pricing Matrix",
+            subtitle: "Calibrating tone, access boundaries, and operational promises to match each subscriber's financial commitment.",
+            tiers: [
+              {
+                name: "PCI / Free List",
+                price: "Free",
+                tag: "ENTRY & CURIOSITY",
+                expectation: "Education, curiosity, and approachable introduction to the 18.6-year cycle.",
+                tone: "Friendly, simple, community-oriented",
+                promise: "Clear basic guidance, beginner cycle guide, and easy entry to public resources."
+              },
+              {
+                name: "Boom Bust Bulletin (BBB)",
+                price: "US$47 / year",
+                tag: "CORE PAID INSIGHT",
+                expectation: "Paid macro insight and reliable monthly report delivery clarity.",
+                tone: "Respectful, practical, informed",
+                promise: "Reliable monthly Boom Bust Bulletin access, cycle turn alerts, and standard subscriber care."
+              },
+              {
+                name: "PSE Membership",
+                price: "US$1,440 / year",
+                tag: "FLAGSHIP INVESTOR LAYER",
+                expectation: "Premium insight, investment recommendations, priority support, and early access.",
+                tone: "Professional, reassuring, high-trust",
+                promise: "Priority routing for access issues, 7-Day Roadmap Advantage, Grand Cycle Action Plan & VIP Q&A pathway."
+              },
+              {
+                name: "Boom Bust Insider (BBIMG)",
+                price: "US$5,040 / year",
+                tag: "CONCIERGE EXCLUSIVITY",
+                expectation: "Top-tier exclusivity, zero-friction access, and concierge-level operations.",
+                tone: "White-glove, direct, highly professional",
+                promise: "Dedicated operations handling, complete course & chart library, live Q&A & high-touch support journey."
+              }
+            ]
+          },
+          // SLIDE 7: WEBINAR-TO-PAID CONVERSION FUNNEL
+          {
+            tag: "04.2 • MONETIZATION ENGINE",
+            title: "Five-Step Webinar-to-Paid Conversion Funnel",
+            subtitle: "Transforming high-curiosity webinar attendance into measurable BBB and PSE upgrades without aggressive gating.",
+            steps: [
+              {
+                num: "STEP 01",
+                title: "Preview Registration",
+                audience: "Free subscriber registers for webinar preview.",
+                company: "Send instant confirmation and simple expectation-setting email.",
+                purpose: "Build commitment & set clear session framing."
+              },
+              {
+                num: "STEP 02",
+                title: "10–15 Min Value Hook",
+                audience: "Subscriber watches first 10–15 minutes covering the macro problem.",
+                company: "Pause stream before actionable strategy; explain what BBB/PSE unlocks.",
+                purpose: "Create a clean, transparent value gap."
+              },
+              {
+                num: "STEP 03",
+                title: "3-Part Retargeting",
+                audience: "Viewer watches preview but does not upgrade immediately.",
+                company: "Trigger automated 3-part email sequence recapping problem & missing value.",
+                purpose: "Recover warm, high-intent leads."
+              },
+              {
+                num: "STEP 04",
+                title: "Tiered Onboarding",
+                audience: "Subscriber upgrades to BBB ($47/yr) or PSE ($1,440/yr).",
+                company: "Deliver tier-specific welcome email, whitelist tips & portal quick-start guide.",
+                purpose: "Eliminate post-purchase login/access friction."
+              },
+              {
+                num: "STEP 05",
+                title: "Session & Q&A Loop",
+                audience: "Paid member attends live briefing or VIP Q&A / Hot Seat.",
+                company: "Follow up with executive summary, next step & renewal value prompt.",
+                purpose: "Reinforce value & strengthen annual retention."
+              }
+            ]
+          },
+          // SLIDE 8: REFINED 8-STAGE DIGITAL SUBSCRIBER JOURNEY
+          {
+            tag: "05 • END-TO-END LIFECYCLE MAP",
+            title: "Refined 8-Stage Digital Subscriber Journey",
+            subtitle: "Click each stage to inspect subscriber mindset, churn risks, and proactive operational actions.",
+            stages: [
+              {
+                num: "01",
+                name: "Awareness",
+                goal: "Discover financial insights and market cycle theories. Curious and intrigued.",
+                risk: "Complex financial jargon causes prospects to leave before understanding the value.",
+                action: "Use simple hooks, 30–90s short social clips, and landing pages focused on one high-impact idea."
+              },
+              {
+                num: "02",
+                name: "Consideration",
+                goal: "Decide whether paid insights are worth upgrading to. Cautious and looking for proof.",
+                risk: "Differences between Free List, BBB, PSE, and Boom Bust Insider feel unclear.",
+                action: "Create a clear visual comparison table showing concrete value differences across tiers."
+              },
+              {
+                num: "03",
+                name: "Purchase & Onboarding",
+                goal: "Pay smoothly and access premium reports immediately. Hopeful and expectant.",
+                risk: "Payment processor delays, welcome email in spam, password problems, or login failure.",
+                action: "Send whitelist instructions, quick password reset links, and tier-specific onboarding."
+              },
+              {
+                num: "04",
+                name: "Digital Delivery",
+                goal: "Receive latest time-sensitive alerts on schedule. Eager to act on market data.",
+                risk: "Emails hit Promotions/Spam or upgraded members feel they missed prior foundational reports.",
+                action: "Provide deliverability setup guidance and embed From the Vault digest inside regular emails."
+              },
+              {
+                num: "05",
+                name: "Content Consumption",
+                goal: "Understand and apply the 18.6-year cycle data. Excited but possibly overwhelmed.",
+                risk: "Reports, webinars, or audio feel too dense; webinar or audio playback access fails.",
+                action: "Add timestamps, executive summaries, and VIP Q&A pathways for premium members."
+              },
+              {
+                num: "06",
+                name: "Support Request",
+                goal: "Get fast help on access or billing. Frustrated or anxious.",
+                risk: "Subscriber wants to cancel after not seeing emails or misunderstanding a charge.",
+                action: "Show empathy, check backend open/click engagement, and troubleshoot inbox filters before closing."
+              },
+              {
+                num: "07",
+                name: "Resolution",
+                goal: "Receive a fair and fast solution. Relieved if easy; upset if complicated.",
+                risk: "Downgrade, refund, or account changes take too long and erode subscriber trust.",
+                action: "Explain changes clearly and avoid overpromising payment processor timelines."
+              },
+              {
+                num: "08",
+                name: "Loyalty & Renewal",
+                goal: "Renew confidently. Reassured and confident in their market advantage.",
+                risk: "Weak follow-up makes high-value subscribers feel like just a number.",
+                action: "Use Insider Action Prompts, pre-renewal recaps, and appreciative closing messages after support."
+              }
+            ]
+          },
+          // SLIDE 9: Q3-Q4 ROADMAP & INITIATIVE PRIORITIZATION
+          {
+            tag: "06 & 07 • EXECUTION SEQUENCE & SCORING",
+            title: "6-Month Implementation Roadmap & Priority Matrix",
+            subtitle: "Switch between the monthly Q3–Q4 rollout sequence and Impact/Effort initiative prioritization.",
+            roadmap: [
+              {
+                period: "Q3 • Month 1",
+                focus: "Foundation & Clarity",
+                actions: "Finalize tier comparison table. Polish onboarding emails. Create issue tracker categories. Define baseline metrics (open, conversion, social, churn, tickets).",
+                signal: "Management sees current baseline and approves operating dashboard."
+              },
+              {
+                period: "Q3 • Month 2",
+                focus: "Deliverability & Social Activation",
+                actions: "Launch 90-day zero-open segment review. Send reconfirmation campaign. Add social CTAs to top-performing emails. Begin short-form clip batching.",
+                signal: "Open rate trend improves and social channels receive measurable email traffic."
+              },
+              {
+                period: "Q3 • Month 3",
+                focus: "Webinar Conversion Pilot",
+                actions: "Pilot 10–15 min free webinar preview, gated replay, and 3-part retargeting sequence. Start A/B testing webinar hooks and upgrade CTAs.",
+                signal: "Webinar-driven upgrades measured and benchmarked against prior webinars."
+              },
+              {
+                period: "Q4 • Month 1",
+                focus: "Scale Winning Acquisition",
+                actions: "Increase production of top-performing short-form topics. Apply expert-led packaging and country-specific current event hooks where relevant.",
+                signal: "CTR, watch time, and comments improve measurably from baseline."
+              },
+              {
+                period: "Q4 • Month 2",
+                focus: "Premium Retention Push",
+                actions: "Launch Seven-Day Advantage for PSE members. Add From the Vault digest. Send renewal value reminders and Insider Action Prompts.",
+                signal: "Paid subscribers report fewer missing-value issues; renewals smooth out."
+              },
+              {
+                period: "Q4 • Month 3",
+                focus: "Review & Operationalize",
+                actions: "Review KPI dashboard. Identify highest-performing growth loops. Codify winning campaigns into regular 2027 operating cadence.",
+                signal: "Company operates a repeatable growth system rather than one-off campaigns."
+              }
+            ],
+            priorities: [
+              { name: "Deliverability Cleanup", impact: "High", effort: "Medium", score: 9, why: "Protects the entire email growth engine and prevents good content from going unseen." },
+              { name: "Webinar Upsell Funnel", impact: "High", effort: "Medium", score: 9, why: "Turns existing high-engagement events into measurable paid conversion opportunities." },
+              { name: "Tiered Onboarding", impact: "High", effort: "Low-Medium", score: 8, why: "Reduces post-purchase confusion and makes paid subscribers feel properly recognized." },
+              { name: "Short-Form Content Repurposing", impact: "Medium-High", effort: "Medium", score: 8, why: "Converts dense long-form expertise into social-friendly discovery assets." },
+              { name: "Email-to-Social Cross-Pollination", impact: "Medium", effort: "Low", score: 7, why: "Leverages an existing engaged audience to accelerate social visibility." },
+              { name: "From the Vault Digest", impact: "Medium", effort: "Low-Medium", score: 7, why: "Solves upgraded-member content confusion without increasing email fatigue." },
+              { name: "Subscription Issue Tracker", impact: "Medium", effort: "Low", score: 6, why: "Creates clear visibility into recurring friction and support team workload." }
+            ]
+          },
+          // SLIDE 10: OPERATIONS SCHEMA, MEASUREMENT FRAMEWORK & RISKS
+          {
+            tag: "04.4, 08 & 09 • GOVERNANCE & ANALYTICS",
+            title: "Operations Schema, KPI Framework & Risk Guardrails",
+            subtitle: "Explore the 7-field issue tracker, 6-domain KPI framework, and 6 operational risk mitigations.",
+            schema: [
+              { field: "Subscriber Tier", purpose: "Identifies whether issue affects Free, BBB, PSE, or Boom Bust Insider members." },
+              { field: "Issue Category", purpose: "Login, billing, missing newsletter, webinar access, upgrade/downgrade, refund, cancellation, other." },
+              { field: "Engagement Status", purpose: "Last open, last click, recent unopened emails, or no engagement in 90 days." },
+              { field: "Root Cause", purpose: "Spam folder, wrong email, access provisioning, payment delay, unclear tier expectation, content confusion." },
+              { field: "Resolution Action", purpose: "Password reset, whitelist instruction, access confirmation, template sent, escalation, refund explanation, retention offer." },
+              { field: "Time to Resolution", purpose: "Pinpoints friction types consuming the most subscriber operations bandwidth." },
+              { field: "Churn Risk Flag", purpose: "Flags tickets where the subscriber expresses cancellation intent or high frustration." }
+            ],
+            kpis: [
+              { cat: "Email Health", primary: "Open rate percentage", secondary: "Bounce rate, spam complaints, inactive subscribers", source: "Email platform dashboard" },
+              { cat: "Acquisition", primary: "YouTube & Twitter/X growth", secondary: "Social clicks from email, profile visits, impressions", source: "Social analytics & UTM tracking" },
+              { cat: "Content Engagement", primary: "Watch time & CTR", secondary: "Comments, shares, preview completion rate", source: "YouTube analytics & campaign reports" },
+              { cat: "Conversion", primary: "Free-to-paid upgrade rate", secondary: "Webinar preview upgrade & retargeting conversion", source: "CRM, payment & webinar platforms" },
+              { cat: "Retention", primary: "Renewal rate & churn rate", secondary: "Cancellation reason categories, support sentiment", source: "Billing system & support tracker" },
+              { cat: "Support Operations", primary: "Time to resolution", secondary: "Ticket volume by issue category, reopen rate", source: "Support inbox & issue tracker" }
+            ],
+            cadenceNote: "Reporting Cadence — Weekly: Deliverability, top support issues, webinar signups, recent clip performance • Monthly: Conversion rate, churn reasons, paid-tier complaint trends • Quarterly: Overall subscriber growth, paid upgrade rate, renewal rate & content ROI.",
+            risks: [
+              { risk: "Too much gating feels aggressive", why: "Free users may feel value is withheld abruptly.", mitigation: "Keep previews genuinely educational and respectful; explain paid unlocks transparently." },
+              { risk: "Email fatigue", why: "Too many blasts lower engagement and raise unsubscribes.", mitigation: "Embed From the Vault inside existing emails rather than sending extra catch-up blasts." },
+              { risk: "Premium subscribers feel under-served", why: "High-tier members expect priority and clarity.", mitigation: "Enforce tiered onboarding, priority routing, and proactive portal access guidance." },
+              { risk: "Social content becomes over-simplified", why: "Brand authority drops if ideas are diluted too much.", mitigation: "Simplify the entry hook, never the substance; link back to deep reports & webinars." },
+              { risk: "No baseline data", why: "Hard to prove lift without pre-launch metrics.", mitigation: "Lock current open, conversion, churn & ticket baselines by cohort before Q3 launch." },
+              { risk: "Support team overload", why: "New funnels spark access & billing questions.", mitigation: "Prepare standard templates, issue tags & escalation rules prior to campaign launch." }
+            ]
+          },
+          // SLIDE 11: COMMUNICATION PLAYBOOK, ONBOARDING DRAFTS & NEXT STEPS
+          {
+            tag: "10, 11 & 12 • READY-TO-DEPLOY ASSETS & ACTION PLAN",
+            title: "Communication Playbook, Tiered Onboarding & Next Steps",
+            subtitle: "Inspect ready-to-use copy frameworks, all 4 tiered welcome drafts, and the 5 immediate Q3 launch actions.",
+            comms: [
+              {
+                label: "10.1 Zero-Open Re-engagement",
+                subject: "Subject: Should we keep sending you cycle updates?",
+                body: "Hi |FNAME|, should we keep sending you the 18.6-year cycle updates? If yes, please reply \"yes\" or click here to stay subscribed. If we do not hear from you, we may pause future emails to protect your inbox experience. Kind regards, Ester and your Property Sharemarket Economics team.",
+                purpose: "Confirms whether 90-day inactive subscribers still want content and protects domain sender reputation."
+              },
+              {
+                label: "10.2 Webinar Preview Upgrade",
+                subject: "Transition & Upgrade Prompt at 10–15 Min Cutoff",
+                body: "In this preview, we have covered the macro problem and why this cycle phase matters. The next section is where we move into the specific strategy and member-only roadmap. To continue watching the full session, upgrade to BBB or PSE access. BBB members can watch the full briefing, while PSE members also receive access to premium roadmap updates and priority Q&A opportunities.",
+                purpose: "Creates a clear, respectful value boundary at peak curiosity without sounding manipulative."
+              },
+              {
+                label: "10.3 Email-to-Social CTA",
+                subject: "CTA Block Inside High-Performing Newsletter",
+                body: "Want the short version of this argument? We posted a 90-second breakdown on YouTube and opened the discussion on Twitter/X. Watch the clip here, then tell us whether you agree with the cycle signal.",
+                purpose: "Gives engaged email readers a concrete reason to cross-pollinate onto social media channels."
+              },
+              {
+                label: "10.4 Paid Support Closing",
+                subject: "Closing Message for Paid Subscribers",
+                body: "I have confirmed your access and your account should now be able to view the member material correctly. Thank you for your patience while we checked this. We understand how important uninterrupted access is, especially when the updates are time-sensitive. Please reply directly if anything still does not appear as expected.",
+                purpose: "Demonstrates genuine care, closes the support loop, and reinforces that paid access is prioritized."
+              }
+            ],
+            onboarding: [
+              {
+                tier: "PCI / Free List ($0)",
+                subject: "Subject: Welcome to the 18.6-Year Cycle Journey, |FNAME|",
+                body: "Thank you for subscribing, and welcome to the Property Cycle Investor community. My name is Ester, and I will help guide your subscriber journey as we explore the 18.6-year cycle and the wider patterns shaping the economy. If this subject feels new or technical at first, that is completely normal. The goal of this free list is to make the cycle easier to understand, one step at a time. Tomorrow, we will send a short beginner guide to help you understand the basics of the cycle.",
+                purpose: "Tone: Friendly, approachable & educational — sets realistic expectations for newcomers."
+              },
+              {
+                tier: "Boom Bust Bulletin ($47/yr)",
+                subject: "Subject: Welcome to the Boom Bust Bulletin, |FNAME|",
+                body: "Thank you for upgrading to the Boom Bust Bulletin. Your annual access is now active. As a BBB member, you now receive our core monthly macro analysis, designed to help you move beyond short-term market noise and understand the bigger cycle picture. Your member access includes the monthly Boom Bust Bulletin report, cycle turn alerts when applicable, selected exclusive videos, and member-level access to our ongoing market commentary archive.",
+                purpose: "Tone: Respectful, practical & informed — confirms core monthly report delivery."
+              },
+              {
+                tier: "PSE Membership ($1,440/yr)",
+                subject: "Subject: Welcome to your PSE Membership, |FNAME|",
+                body: "Welcome to your PSE Membership. Your membership gives you access to our flagship market briefing layer, including advanced cycle research, roadmap updates, and premium investor resources. Because timing and access reliability are important, our operations priority is to make sure your member journey is clear and uninterrupted. Your access includes the Grand Cycle Investor Action Plan, Annual Economic and Market Forecast, selected exclusive research, Gann analysis where applicable, and priority operations routing.",
+                purpose: "Tone: Professional, reassuring & high-trust — emphasizes priority routing & quick-start clarity."
+              },
+              {
+                tier: "Boom Bust Insider ($5,040/yr)",
+                subject: "Subject: Confirmed Access: Welcome to Boom Bust Insider, |FNAME|",
+                body: "On behalf of the team, welcome to Boom Bust Insider. Your enrolment places you in our most comprehensive access tier. At this level, our operational responsibility is to provide a high-touch, low-friction subscriber experience so you can focus on the material, sessions, and resources available to you. Your access includes the Boom Bust Insider course, live Q&A sessions where applicable, the complete chart and resource library, premium investor action plans, dedicated operations support, and physical welcome resources where included.",
+                purpose: "Tone: White-glove, direct & concierge-level — guarantees zero-friction executive care."
+              }
+            ],
+            nextSteps: [
+              { num: "01", title: "Confirm Current Baselines", desc: "Lock current metrics for email open rate, inactive subscriber count, free-to-paid conversion rate, webinar upgrade rate, YouTube watch time, social follower growth, churn rate, and top support issue categories." },
+              { num: "02", title: "Approve Q3 Pilot Scope", desc: "Sign off on the four core Q3 pilots: 90-day deliverability cleanup, tiered onboarding refresh, email-to-social CTA testing, and one flagship webinar conversion funnel pilot." },
+              { num: "03", title: "Assign Pillar Owners", desc: "Designate clear owners across Content/Social, Email/CRM, Subscriber Operations, Webinar Programming, and Analytics/Reporting." },
+              { num: "04", title: "30-Day Review & Q4 Scaling", desc: "Evaluate results after the first full month of execution and decide which high-performing loops scale aggressively into Q4." },
+              { num: "05", title: "Institutionalize Monthly Reporting", desc: "Convert the tier-based subscription issue tracker and KPI dashboard into a recurring monthly management report." }
+            ]
+          }
+        ]
+      },
+
+      // =========================================================================
+      // BAHASA INDONESIA (ID)
+      // =========================================================================
+      id: {
+        ui: {
+          headerBadge: "OPERASIONAL SUBSCRIBER",
+          headerTitle: "Rencana Pertumbuhan & Retensi Subscriber Q3–Q4",
+          savePdf: "Simpan PDF",
+          slidesBtn: "Daftar Slide",
+          prev: "Sebelumnya",
+          next: "Berikutnya",
+          hint: "Gunakan tombol ← → atau geser layar",
+          modalTitle: "Indeks Presentasi (11 Slide)",
+          modalSubtitle: "Klik kartu slide mana saja untuk melompat langsung",
+          startBtn: "Mulai Eksplorasi →",
+          whatHappening: "Kondisi Saat Ini",
+          businessRisk: "Risiko Bisnis",
+          objective: "Tujuan Strategis",
+          primaryOutcome: "Hasil Utama",
+          initiatives: "Inisiatif Utama",
+          cadence: "Ritme Operasional (Cadence)",
+          kpis: "Target KPI & Sinyal Keberhasilan",
+          expectation: "Ekspektasi Subscriber",
+          tone: "Gaya Komunikasi yang Disarankan",
+          promise: "Janji Operasional",
+          audienceAct: "Tindakan Audiens",
+          companyAct: "Tindakan Perusahaan",
+          convPurpose: "Tujuan Konversi",
+          goalEmotion: "Tujuan & Emosi Pelanggan",
+          mainRisk: "Risiko Utama",
+          recAction: "Tindakan yang Disarankan",
+          roadmapTab: "Roadmap Implementasi 6 Bulan",
+          priorityTab: "Peringkat Prioritas 7 Inisiatif",
+          impactLbl: "Dampak",
+          effortLbl: "Upaya",
+          schemaTab: "A. Skema Pelacak Isu (7 Kolom)",
+          kpiTab: "B. Kerangka Pengukuran & Ritme",
+          riskTab: "C. 6 Risiko & Mitigasi",
+          commTab: "1. Kerangka Komunikasi Sampel (4)",
+          onboardTab: "2. Draf Sambutan per Tier (4)",
+          nextStepsTab: "3. Langkah Selanjutnya (5)",
+          subjectLbl: "Subjek / Penempatan",
+          bodyLbl: "Contoh Teks Pesan",
+          purposeLbl: "Tujuan Strategis"
+        },
+        slides: [
+          // SLIDE 1
+          {
+            tag: "PROPOSAL STRATEGI INTERNAL • VERSI 1.0",
+            title: "Rencana Pertumbuhan & Retensi Subscriber Q3–Q4",
+            subtitle: "Mendorong pertumbuhan langganan digital melalui akuisisi, konversi, retensi, dan operasional subscriber",
+            meta: [
+              { label: "Disusun oleh", value: "Subscriber Operations" },
+              { label: "Tanggal", value: "25 Juni 2026" },
+              { label: "Fokus", value: "Wawasan Keuangan, Siklus 18,6 Tahun & Keanggotaan Bertingkat" }
+            ],
+            coreBoxTitle: "PROPOSAL INTI",
+            coreProposal: "Perusahaan sudah memiliki aset perhatian berharga melalui audiens email, webinar, dan basis pelanggan berbayar. Peluang pertumbuhan berikutnya adalah mengonversi perhatian tersebut secara lebih terarah, mengemas ide kompleks menjadi pintu masuk yang mudah dipahami, dan menjaga retensi lewat diferensiasi tier yang jelas serta operasional subscriber yang lebih baik."
+          },
+          // SLIDE 2
+          {
+            tag: "01 • RINGKASAN EKSEKUTIF & KONTEKS STRATEGIS",
+            title: "Prinsip Utama: Kelola Subscriber Digital sebagai Pelanggan",
+            subtitle: "Setiap tingkat langganan membawa ekspektasi transaksional yang berbeda atas akses, nilai, dukungan, dan pengakuan.",
+            cards: [
+              {
+                badge: "2.1 SUBSCRIBER SEBAGAI PELANGGAN",
+                title: "Pertukaran Nilai di Setiap Tier",
+                body: "Subscriber menukarkan perhatian, kepercayaan, data, dan pembayaran rutin untuk wawasan, edukasi, ketepatan waktu, dan layanan. Anggota gratis menginginkan edukasi yang ramah; anggota berbayar dasar butuh kejelasan bukti nilai; anggota premium menuntut prioritas, minim hambatan, dan pengakuan."
+              },
+              {
+                badge: "2.2 HAMBATAN PERTUMBUHAN SAAT INI",
+                title: "Pengemasan & Penyelarasan Perjalanan—Bukan Kurang Konten",
+                body: "Bisnis sudah memiliki daftar email aktif, pakar ternama (Phil, Akhil, JB, Darren), webinar, dan tangga produk 4 tier. Hambatannya adalah laporan panjang dan teori siklus belum dikemas menjadi pintu masuk sederhana, pemicu upgrade, atau sistem retensi yang terhubung."
+              }
+            ],
+            pillarsPreview: [
+              "1. Akuisisi & Visibilitas",
+              "2. Konversi & Monetisasi",
+              "3. Retensi & Pengalaman",
+              "4. Operasional & Deliverability"
+            ],
+            thesisLabel: "TESIS STRATEGIS",
+            thesisText: "Pertumbuhan akan meningkat saat perusahaan berhenti memperlakukan email, media sosial, webinar, onboarding, dan support sebagai kanal terpisah. Semuanya harus bekerja sebagai satu perjalanan subscriber yang memandu pengguna dari rasa ingin tahu menuju kepercayaan, dari kepercayaan ke pembayaran, dan dari pembayaran ke perpanjangan."
+          },
+          // SLIDE 3
+          {
+            tag: "02 • TOLOK UKUR OPERASIONAL",
+            title: "Target Utama Q3–Q4 yang Direkomendasikan",
+            subtitle: "Tolok ukur operasional awal di bidang akuisisi sosial, konversi funnel, kesehatan inbox, dan layanan support.",
+            targets: [
+              {
+                area: "Pertumbuhan Sosial",
+                metric: "5–10%",
+                unit: "Kenaikan Pengikut Kuartalan",
+                detail: "Pertumbuhan pengikut/subscriber YouTube & Twitter/X selama kuartal berjalan.",
+                why: "Mengubah pembaca email pasif menjadi audiens aktif lintas platform."
+              },
+              {
+                area: "Konversi",
+                metric: "5–10%",
+                unit: "Kenaikan Rasio Free-to-Paid",
+                detail: "Peningkatan rasio konversi gratis ke berbayar setelah A/B testing & peluncuran funnel webinar.",
+                why: "Menciptakan dampak pendapatan terukur dari perhatian yang sudah ada."
+              },
+              {
+                area: "Monetisasi Webinar",
+                metric: "~10%",
+                unit: "Lonjakan Upgrade",
+                detail: "Kenaikan upgrade dari webinar berkat pembatasan preview 10–15 menit & retargeting.",
+                why: "Memanfaatkan aset dengan engagement tinggi sebagai mesin konversi."
+              },
+              {
+                area: "Deliverability",
+                metric: "Naik %",
+                unit: "Pemulihan Open Rate",
+                detail: "Persentase open rate lebih tinggi setelah re-engagement & pembersihan kontak pasif 90 hari.",
+                why: "Melindungi reputasi pengirim dan mencegah konten bagus masuk folder spam."
+              },
+              {
+                area: "Dukungan Subscriber",
+                metric: "Turun",
+                unit: "Volume Keluhan",
+                detail: "Penurunan keluhan seputar newsletter hilang, akses login, dan kebingungan antar-tier.",
+                why: "Meningkatkan retensi dan mengurangi beban kerja tim support."
+              }
+            ],
+            calibrationNote: "Catatan Kalibrasi Tolok Ukur: Perlakukan angka ini sebagai tolok ukur operasional awal. Konfirmasikan target final setelah meninjau data baseline saat ini untuk open rate, upgrade rate, watch time, click-through rate (CTR), churn rate, dan volume tiket support."
+          },
+          // SLIDE 4
+          {
+            tag: "03 • AUDIT DIAGNOSTIK",
+            title: "Tujuh Tantangan Saat Ini & Risiko Bisnis",
+            subtitle: "Klik kartu tantangan mana saja untuk melihat gejala operasional dan dampak risiko bisnisnya.",
+            challenges: [
+              {
+                title: "1. Pertumbuhan Media Sosial Lambat",
+                happening: "Twitter/X dan YouTube sudah ada, tetapi pertumbuhannya lebih lambat dari harapan meski memiliki audiens email yang besar.",
+                risk: "Perusahaan tetap bergantung pada email dan kehilangan penemuan organik lintas platform."
+              },
+              {
+                title: "2. Engagement & Watch Time Sosial Rendah",
+                happening: "Topik keuangan dan siklus yang kompleks belum dikemas secara konsisten menjadi konten sosial yang ringkas dan menarik diklik.",
+                risk: "Analisis pakar bernilai tinggi diabaikan karena pintu masuknya terasa terlalu berat bagi audiens baru."
+              },
+              {
+                title: "3. Kebingungan Pengiriman Newsletter",
+                happening: "Anggota yang baru upgrade mengira laporan lama BBB atau materi tier tertentu akan dikirimkan terpisah ke email.",
+                risk: "Pelanggan berbayar merasa kehilangan hak konten padahal materinya sudah tersedia di portal."
+              },
+              {
+                title: "4. Subscriber Pasif Merusak Deliverability",
+                happening: "Pengguna tanpa pembukaan email (zero-open) dalam waktu lama menurunkan open rate dan reputasi domain pengirim.",
+                risk: "Pelanggan berbayar yang aktif pun berisiko tidak menerima email penting jika reputasi domain menurun."
+              },
+              {
+                title: "5. Engagement Webinar Belum Optimal Terkonversi",
+                happening: "Webinar menarik menciptakan perhatian besar, tetapi akses gratis membuka terlalu banyak materi sebelum penawaran upgrade.",
+                risk: "Perusahaan memberikan nilai inti secara cuma-cuma tanpa momen konversi yang tegas."
+              },
+              {
+                title: "6. Konten Panjang Membatasi Jangkauan Baru",
+                happening: "Podcast, unduhan, dan laporan padat efektif untuk audiens hangat tetapi terlalu berat bagi prospek sosial baru.",
+                risk: "Prospek baru pergi sebelum mencapai titik di mana mereka memahami proposisi nilai utama."
+              },
+              {
+                title: "7. Ekspektasi Antar-Tier Belum Dibedakan",
+                happening: "Anggota Free, BBB, PSE, dan Boom Bust Insider membutuhkan gaya bahasa, ekspektasi support, dan bingkai nilai yang berbeda.",
+                risk: "Anggota kelas premium merasa diperlakukan seperti pengguna standar sehingga meningkatkan risiko churn."
+              }
+            ]
+          },
+          // SLIDE 5
+          {
+            tag: "04 • PILAR STRATEGIS",
+            title: "Arsitektur Pertumbuhan Langganan Empat Pilar",
+            subtitle: "Pilih pilar untuk meninjau tujuan, inisiatif utama, ritme operasional, dan indikator KPI.",
+            pillars: [
+              {
+                short: "Pilar 1: Akuisisi",
+                title: "Pilar 1 — Akuisisi & Visibilitas",
+                objective: "Meningkatkan visibilitas sosial dengan menjadikan audiens email sebagai mesin pertumbuhan pertama, sekaligus mengubah ide keuangan kompleks menjadi konten sosial yang mudah diakses.",
+                outcome: "Pertumbuhan YouTube dan Twitter/X lebih tinggi, watch time membaik, dan visibilitas merek lebih kuat.",
+                initiatives: [
+                  "Penyerbukan silang email-ke-sosial: Tambahkan CTA langsung bernilai tinggi di email terbaik menuju klip eksklusif, utas debat, atau komentar pakar.",
+                  "Daur ulang konten pendek: Ubah webinar, podcast, dan laporan panjang menjadi klip 30–90 detik berstruktur Hook–Context–Action.",
+                  "Pembaruan thumbnail & judul: Gunakan thumbnail kontras tinggi dan judul singkat agar topik padat mudah diklik tanpa mengurangi bobot analisis.",
+                  "Pengemasan berbasis pakar: Tonjolkan nama pakar (Phil, Akhil, JB, Darren) dipadukan dengan hook yang mudah dipahami audiens baru."
+                ],
+                cadence: "Produksi batch 15–20 klip pendek/bulan untuk YouTube Shorts, Reels & X • 1 blok CTA email mingguan ke postingan spesifik • Lacak topik email dengan klik tertinggi untuk skrip berikutnya.",
+                kpis: "YouTube & X +5–10%/kuartal • CTR YouTube membaik • Kenaikan watch time berkelanjutan • Volume komentar & diskusi meningkat"
+              },
+              {
+                short: "Pilar 2: Konversi",
+                title: "Pilar 2 — Konversi & Monetisasi",
+                objective: "Mengonversi engagement tinggi menjadi upgrade berbayar dengan menciptakan batas nilai yang lebih jelas antara akses gratis, keanggotaan berbayar standar, dan premium.",
+                outcome: "Peningkatan upgrade BBB/PSE dan konversi berbasis webinar yang jauh lebih kuat.",
+                initiatives: [
+                  "Funnel preview webinar: Free List mengakses 10–15 menit pertama (masalah makro & rasa ingin tahu); solusi strategis terkunci di balik upgrade BBB/PSE.",
+                  "Strategi tayangan ulang terkunci: Replay penuh untuk tier berbayar; replay tertunda atau terbatas untuk Free List sebelum kesimpulan premium.",
+                  "Akses live bertingkat: Free mendapat preview/replay tertunda; BBB hadir di sesi live; PSE mendapat VIP Q&A atau 'Hot Seat' portofolio.",
+                  "Urutan retargeting tiga bagian: Email otomatis kepada penonton preview yang belum upgrade untuk merangkum masalah, nilai yang terlewat, dan jalur upgrade.",
+                  "Keunggulan Tujuh Hari (Seven-Day Advantage): Anggota PSE menerima update Quarterly Roadmap 7 hari lebih awal dari tier bawah, disertai teaser sopan.",
+                  "Tabel perbandingan tier: Perbandingan visual manfaat Free List, BBB, PSE, dan Boom Bust Insider."
+                ],
+                cadence: "Uji coba funnel preview 10–15 menit pada webinar utama Q3 • A/B test hook webinar dan CTA upgrade • Lacak laju upgrade BBB vs. PSE secara terpisah.",
+                kpis: "Rasio registrasi-ke-kehadiran naik • Penyelesaian preview kuat • Kenaikan upgrade preview ~10% • Konversi free-to-paid +5–10% • Upgrade PSE naik"
+              },
+              {
+                short: "Pilar 3: Retensi",
+                title: "Pilar 3 — Retensi & Pengalaman Subscriber",
+                objective: "Menekan churn dengan memastikan setiap tier subscriber merasa diakui, didukung, dan dibedakan secara jelas sejak onboarding hingga perpanjangan.",
+                outcome: "Penurunan churn, keluhan lebih sedikit, dan persepsi nilai premium yang jauh lebih kuat.",
+                initiatives: [
+                  "Onboarding bertingkat: Email selamat datang berbeda tiap tier—semakin tinggi tier, semakin ditekankan kejelasan akses, penanganan prioritas, dan kepercayaan.",
+                  "Intisari From the Vault: Tambahkan bagian ringkasan di bawah email premium rutin untuk materi fondasi lama tanpa mengirim email susulan ekstra.",
+                  "Insider Action Prompts: Pesan teks ringkas yang menunjukkan nilai yang telah diterima, mengingatkan manfaat yang terbuka, dan memandu langkah berikutnya.",
+                  "Pesan dukungan perpanjangan: Pengingat manfaat sebelum renewal atas materi yang sudah diakses, agenda mendatang, dan bantuan penyelesaian kendala.",
+                  "Pencegahan pembatalan lewat cek engagement: Periksa log buka email di backend sebelum menyetujui pembatalan akibat 'tidak melihat email'; perbaiki filter inbox dulu."
+                ],
+                cadence: "Urutan welcome otomatis Hari-0 per tier • Blok bulanan From the Vault di dalam email premium • Pengingat nilai pra-perpanjangan.",
+                kpis: "Keluhan newsletter hilang turun • Sukses login 30 hari pertama naik (PSE/Insider) • Kategori alasan batal jelas • Rasio renewal kohort meningkat"
+              },
+              {
+                short: "Pilar 4: Operasional",
+                title: "Pilar 4 — Fondasi Operasional & Deliverability",
+                objective: "Membangun infrastruktur operasional agar pertumbuhan berkelanjutan: kesehatan email, pelacakan isu, template support, dan troubleshooting berbasis data.",
+                outcome: "Reputasi pengirim lebih sehat, penyelesaian tiket lebih cepat, dan wawasan operasional lebih tajam.",
+                initiatives: [
+                  "Pembersihan deliverability: Segmentasi pengguna zero-open 90 hari; kirim email rekonfirmasi teks polos + 1 tindak lanjut, lalu nonaktifkan/hapus yang tidak merespons.",
+                  "Pemantauan reputasi domain: Pantau open rate, bounce rate, keluhan spam, dan volume kontak pasif sebagai metrik pertumbuhan utama.",
+                  "Pelacak isu langganan: Ganti pelacakan gaya SKU e-commerce dengan pelacak berbasis tier (login, tagihan, spam, akses webinar, perubahan tier).",
+                  "Template respons standar: Siapkan respons baku untuk reset sandi, email tidak masuk/whitelist, penjelasan beda BBB vs. PSE, akses webinar & tunda bayar.",
+                  "Pengecekan engagement backend: Verifikasi riwayat buka, klik, status tier, dan pengiriman terakhir sebelum menutup keluhan kehilangan nilai."
+                ],
+                cadence: "Tinjauan mingguan deliverability & isu teratas • Audit bulanan churn kohort & akar masalah • Pengecekan engagement backend pada setiap tiket relevan.",
+                kpis: "Persentase open rate naik • Bounce & keluhan spam turun • Waktu resolusi lebih cepat • Rasio buka ulang tiket turun"
+              }
+            ]
+          },
+          // SLIDE 6
+          {
+            tag: "04.3 • TANGGA PRODUK & DESAIN LAYANAN",
+            title: "Matriks Pengalaman & Harga Empat Tier Subscriber",
+            subtitle: "Menyelaraskan gaya komunikasi, batas akses, dan janji operasional agar sepadan dengan komitmen finansial tiap tier.",
+            tiers: [
+              {
+                name: "PCI / Free List",
+                price: "Gratis",
+                tag: "PINTU MASUK & RASA INGIN TAHU",
+                expectation: "Edukasi, rasa ingin tahu, dan pengenalan siklus 18,6 tahun yang mudah dipahami.",
+                tone: "Ramah, sederhana, berorientasi komunitas",
+                promise: "Panduan dasar yang jelas, panduan pemula siklus, dan akses mudah ke materi publik."
+              },
+              {
+                name: "Boom Bust Bulletin (BBB)",
+                price: "US$47 / tahun",
+                tag: "WAWASAN BERBAYAR INTI",
+                expectation: "Analisis makro berbayar dan kejelasan pengiriman laporan bulanan yang andal.",
+                tone: "Sopan, praktis, informatif",
+                promise: "Akses bulanan Boom Bust Bulletin tepat waktu, peringatan titik balik siklus, dan layanan standar."
+              },
+              {
+                name: "PSE Membership",
+                price: "US$1.440 / tahun",
+                tag: "LAPISAN INVESTOR UNGGULAN",
+                expectation: "Wawasan premium, rekomendasi investasi, dukungan prioritas, dan akses lebih awal.",
+                tone: "Profesional, meyakinkan, kepercayaan tinggi",
+                promise: "Jalur prioritas untuk kendala akses, Keunggulan Roadmap 7 Hari, Grand Cycle Action Plan & jalur VIP Q&A."
+              },
+              {
+                name: "Boom Bust Insider (BBIMG)",
+                price: "US$5.040 / tahun",
+                tag: "EKSKLUSIVITAS CONCIERGE",
+                expectation: "Eksklusivitas tingkat puncak, akses tanpa hambatan, dan operasional kelas concierge.",
+                tone: "White-glove, lugas, sangat profesional",
+                promise: "Penanganan operasional khusus, perpustakaan kursus & grafik lengkap, Q&A live & dukungan high-touch."
+              }
+            ]
+          },
+          // SLIDE 7
+          {
+            tag: "04.2 • MESIN MONETISASI",
+            title: "Funnel Konversi Webinar-ke-Berbayar Lima Langkah",
+            subtitle: "Mengubah tingginya minat peserta webinar menjadi upgrade BBB dan PSE yang terukur tanpa pembatasan yang terasa agresif.",
+            steps: [
+              {
+                num: "LANGKAH 01",
+                title: "Registrasi Preview",
+                audience: "Subscriber gratis mendaftar untuk preview webinar.",
+                company: "Kirim email konfirmasi instan dan pengaturan ekspektasi sederhana.",
+                purpose: "Membangun komitmen & menetapkan kerangka sesi."
+              },
+              {
+                num: "LANGKAH 02",
+                title: "Hook Nilai 10–15 Menit",
+                audience: "Subscriber menonton 10–15 menit pertama seputar masalah makro.",
+                company: "Jeda tayangan sebelum solusi strategis; jelaskan apa yang dibuka oleh BBB/PSE.",
+                purpose: "Menciptakan celah nilai yang jernih dan transparan."
+              },
+              {
+                num: "LANGKAH 03",
+                title: "Retargeting 3 Bagian",
+                audience: "Penonton menyelesaikan preview tetapi belum langsung upgrade.",
+                company: "Picu urutan 3 email otomatis yang merangkum masalah & nilai yang terlewat.",
+                purpose: "Memulihkan prospek hangat dengan minat tinggi."
+              },
+              {
+                num: "LANGKAH 04",
+                title: "Onboarding Bertingkat",
+                audience: "Subscriber melakukan upgrade ke BBB ($47/thn) atau PSE ($1.440/thn).",
+                company: "Kirim email sambutan khusus tier, panduan whitelist & panduan cepat portal.",
+                purpose: "Menghilangkan friksi login/akses pasca-pembelian."
+              },
+              {
+                num: "LANGKAH 05",
+                title: "Sesi & Tindak Lanjut Q&A",
+                audience: "Anggota berbayar menghadiri briefing live atau VIP Q&A / Hot Seat.",
+                company: "Tindak lanjuti dengan ringkasan, langkah berikutnya & pengingat nilai renewal.",
+                purpose: "Memperkuat nilai & menjaga retensi tahunan."
+              }
+            ]
+          },
+          // SLIDE 8
+          {
+            tag: "05 • PETA SIKLUS HIDUP END-TO-END",
+            title: "Perjalanan Subscriber Digital 8 Tahap yang Disempurnakan",
+            subtitle: "Klik setiap tahap untuk meninjau pola pikir subscriber, risiko churn, dan tindakan operasional proaktif.",
+            stages: [
+              {
+                num: "01",
+                name: "Kesadaran",
+                goal: "Menemukan wawasan keuangan dan teori siklus pasar. Penasaran dan tertarik.",
+                risk: "Istilah keuangan yang rumit membuat prospek pergi sebelum memahami nilainya.",
+                action: "Gunakan hook sederhana, klip sosial pendek 30–90 detik, dan landing page yang fokus pada satu ide kuat."
+              },
+              {
+                num: "02",
+                name: "Pertimbangan",
+                goal: "Menentukan apakah analisis berbayar layak dibeli. Berhati-hati dan mencari bukti.",
+                risk: "Perbedaan manfaat antara Free List, BBB, PSE, dan Boom Bust Insider terasa kabur.",
+                action: "Buat tabel perbandingan visual yang menunjukkan selisih nilai nyata antar-tier."
+              },
+              {
+                num: "03",
+                name: "Pembelian & Onboarding",
+                goal: "Membayar lancar dan langsung mengakses laporan premium. Penuh harap.",
+                risk: "Keterlambatan pemroses pembayaran, email sambutan masuk spam, atau gagal login/sandi.",
+                action: "Kirim panduan whitelist, tautan reset sandi cepat, dan onboarding khusus tier."
+              },
+              {
+                num: "04",
+                name: "Pengiriman Digital",
+                goal: "Menerima peringatan pasar tepat waktu sesuai jadwal. Antusias bertindak atas data.",
+                risk: "Email masuk tab Promosi/Spam atau member upgrade merasa ketinggalan materi fondasi sebelumnya.",
+                action: "Berikan panduan pengaturan deliverability dan sisipkan intisari From the Vault di dalam email rutin."
+              },
+              {
+                num: "05",
+                name: "Konsumsi Konten",
+                goal: "Memahami dan menerapkan data siklus 18,6 tahun. Semangat namun rawan kewalahan.",
+                risk: "Laporan, webinar, atau audio terasa terlalu padat; akses pemutaran webinar/audio gagal.",
+                action: "Tambahkan penanda waktu (timestamps), ringkasan eksekutif, dan jalur VIP Q&A bagi member premium."
+              },
+              {
+                num: "06",
+                name: "Permintaan Support",
+                goal: "Mendapatkan bantuan cepat soal akses atau tagihan. Frustrasi atau cemas.",
+                risk: "Subscriber minta berhenti langganan karena tidak melihat email atau salah paham atas tagihan.",
+                action: "Tunjukkan empati, cek engagement buka/klik di backend, dan perbaiki filter inbox sebelum menutup tiket."
+              },
+              {
+                num: "07",
+                name: "Resolusi",
+                goal: "Menerima solusi yang adil dan cepat. Lega jika mudah; kesal jika berbelit.",
+                risk: "Proses downgrade, refund, atau perubahan akun memakan waktu terlalu lama dan menurunkan kepercayaan.",
+                action: "Jelaskan perubahan dengan jernih dan hindari janji berlebihan soal durasi pemroses pembayaran."
+              },
+              {
+                num: "08",
+                name: "Loyalitas & Perpanjangan",
+                goal: "Memperpanjang langganan dengan yakin. Tenang dan percaya diri atas keunggulan pasar.",
+                risk: "Tindak lanjut yang lemah membuat subscriber bernilai tinggi merasa hanya dianggap angka.",
+                action: "Gunakan Insider Action Prompts, pengingat pra-renewal, dan pesan penutup penuh apresiasi."
+              }
+            ]
+          },
+          // SLIDE 9
+          {
+            tag: "06 & 07 • URUTAN EKSEKUSI & PENILAIAN",
+            title: "Roadmap Implementasi 6 Bulan & Matriks Prioritas",
+            subtitle: "Beralih antara urutan peluncuran bulanan Q3–Q4 dan peringkat prioritas inisiatif berdasarkan Dampak/Upaya.",
+            roadmap: [
+              {
+                period: "Q3 • Bulan 1",
+                focus: "Fondasi & Kejelasan",
+                actions: "Finalisasi tabel perbandingan tier. Poles email onboarding. Buat kategori pelacak isu. Tetapkan metrik baseline (open, konversi, sosial, churn, tiket).",
+                signal: "Manajemen melihat baseline saat ini dan menyetujui dashboard operasional."
+              },
+              {
+                period: "Q3 • Bulan 2",
+                focus: "Deliverability & Aktivasi Sosial",
+                actions: "Mulai tinjauan segmen zero-open 90 hari. Kirim kampanye rekonfirmasi. Tambah CTA sosial di email terbaik. Mulai produksi batch klip pendek.",
+                signal: "Tren open rate membaik dan kanal sosial mulai menerima trafik terukur dari email."
+              },
+              {
+                period: "Q3 • Bulan 3",
+                focus: "Pilot Konversi Webinar",
+                actions: "Uji coba preview webinar gratis 10–15 menit, replay terkunci, dan urutan retargeting 3 bagian. Mulai A/B testing hook webinar dan CTA upgrade.",
+                signal: "Upgrade dari webinar dapat diukur dan dibandingkan dengan webinar sebelumnya."
+              },
+              {
+                period: "Q4 • Bulan 1",
+                focus: "Skala Akuisisi Pemenang",
+                actions: "Tingkatkan produksi topik konten pendek berperforma terbaik. Terapkan kemasan berbasis pakar dan kait peristiwa terkini per negara.",
+                signal: "CTR, watch time, dan komentar meningkat signifikan dari baseline."
+              },
+              {
+                period: "Q4 • Bulan 2",
+                focus: "Dorongan Retensi Premium",
+                actions: "Luncurkan Seven-Day Advantage untuk member PSE. Tambahkan intisari From the Vault. Kirim pengingat nilai renewal dan Insider Action Prompts.",
+                signal: "Pelanggan berbayar melaporkan lebih sedikit isu kehilangan nilai; diskusi renewal lebih lancar."
+              },
+              {
+                period: "Q4 • Bulan 3",
+                focus: "Evaluasi & Operasionalisasi",
+                actions: "Tinjau dashboard KPI. Identifikasi loop pertumbuhan terbaik. Tetapkan kampanye pemenang menjadi ritme operasional reguler 2027.",
+                signal: "Perusahaan memiliki sistem pertumbuhan berulang, bukan sekadar kampanye sekali jalan."
+              }
+            ],
+            priorities: [
+              { name: "Pembersihan Deliverability", impact: "Tinggi", effort: "Sedang", score: 9, why: "Melindungi seluruh mesin pertumbuhan email dan mencegah konten bagus tidak terbaca." },
+              { name: "Funnel Upsell Webinar", impact: "Tinggi", effort: "Sedang", score: 9, why: "Mengubah acara dengan engagement tinggi menjadi peluang konversi berbayar yang terukur." },
+              { name: "Onboarding Bertingkat", impact: "Tinggi", effort: "Rendah-Sedang", score: 8, why: "Mengurangi kebingungan pasca-pembelian dan membuat member berbayar merasa diakui." },
+              { name: "Daur Ulang Konten Pendek", impact: "Menengah-Tinggi", effort: "Sedang", score: 8, why: "Mengubah keahlian laporan panjang yang padat menjadi aset penemuan ramah media sosial." },
+              { name: "Penyerbukan Silang Email-ke-Sosial", impact: "Sedang", effort: "Rendah", score: 7, why: "Memanfaatkan audiens aktif yang sudah ada untuk mempercepat visibilitas sosial." },
+              { name: "Intisari From the Vault", impact: "Sedang", effort: "Rendah-Sedang", score: 7, why: "Mengatasi kebingungan konten member upgrade tanpa menambah kelelahan email." },
+              { name: "Pelacak Isu Langganan", impact: "Sedang", effort: "Rendah", score: 6, why: "Menciptakan visibilitas yang lebih baik terhadap friksi berulang dan beban tim support." }
+            ]
+          },
+          // SLIDE 10
+          {
+            tag: "04.4, 08 & 09 • TATA KELOLA & ANALITIK",
+            title: "Skema Operasional, Kerangka KPI & Guardrail Risiko",
+            subtitle: "Eksplorasi pelacak isu 7 kolom, kerangka KPI 6 domain, dan 6 langkah mitigasi risiko operasional.",
+            schema: [
+              { field: "Tier Subscriber", purpose: "Menunjukkan apakah isu memengaruhi anggota Free, BBB, PSE, atau Boom Bust Insider." },
+              { field: "Kategori Isu", purpose: "Login, tagihan, newsletter hilang, akses webinar, upgrade/downgrade, refund, pembatalan, lainnya." },
+              { field: "Status Engagement", purpose: "Buka terakhir, klik terakhir, email belum dibuka baru-baru ini, atau tanpa engagement 90 hari." },
+              { field: "Akar Masalah (Root Cause)", purpose: "Folder spam, salah email, penyediaan akses, tunda bayar, ekspektasi tier kabur, bingung konten." },
+              { field: "Tindakan Resolusi", purpose: "Reset sandi, panduan whitelist, konfirmasi akses, kirim template, eskalasi, penjelasan refund, tawaran retensi." },
+              { field: "Waktu Resolusi", purpose: "Mengidentifikasi titik friksi yang paling banyak menyita waktu tim operasional subscriber." },
+              { field: "Tanda Risiko Churn", purpose: "Menandai tiket di mana subscriber menunjukkan niat membatalkan atau tingkat frustrasi tinggi." }
+            ],
+            kpis: [
+              { cat: "Kesehatan Email", primary: "Persentase open rate", secondary: "Bounce rate, keluhan spam, subscriber pasif", source: "Dashboard platform email" },
+              { cat: "Akuisisi", primary: "Pertumbuhan YouTube & Twitter/X", secondary: "Klik sosial dari email, kunjungan profil, impresi", source: "Analitik sosial & pelacakan UTM" },
+              { cat: "Engagement Konten", primary: "Watch time & CTR", secondary: "Komentar, bagikan, tingkat penyelesaian preview", source: "Analitik YouTube & laporan kampanye" },
+              { cat: "Konversi", primary: "Rasio upgrade free-to-paid", secondary: "Upgrade preview webinar & konversi retargeting", source: "CRM, platform pembayaran & webinar" },
+              { cat: "Retensi", primary: "Rasio renewal & churn rate", secondary: "Kategori alasan pembatalan, sentimen support", source: "Sistem billing & pelacak support" },
+              { cat: "Operasional Support", primary: "Waktu penyelesaian tiket", secondary: "Volume tiket per kategori isu, rasio buka ulang", source: "Inbox support & pelacak isu" }
+            ],
+            cadenceNote: "Ritme Pelaporan — Mingguan: Deliverability, isu support teratas, pendaftaran webinar, performa klip terbaru • Bulanan: Rasio konversi, alasan churn, tren keluhan tier berbayar • Kuartalan: Pertumbuhan subscriber keseluruhan, rasio upgrade berbayar, rasio renewal & ROI konten.",
+            risks: [
+              { risk: "Pembatasan terlalu agresif", why: "Pengguna gratis merasa nilai ditahan secara tiba-tiba.", mitigation: "Pastikan preview tetap edukatif dan sopan; jelaskan manfaat tier berbayar secara transparan." },
+              { risk: "Kelelahan email (Email fatigue)", why: "Terlalu banyak kampanye menurunkan engagement dan menaikkan unsubscribe.", mitigation: "Sisipkan From the Vault di dalam email rutin ketimbang mengirim email susulan ekstra." },
+              { risk: "Subscriber premium kurang terlayani", why: "Anggota tier atas mengharapkan prioritas dan kejelasan.", mitigation: "Terapkan onboarding bertingkat, jalur prioritas, dan panduan akses portal proaktif." },
+              { risk: "Konten sosial terlalu disederhanakan", why: "Otoritas merek menurun jika ide kompleks direduksi berlebihan.", mitigation: "Sederhanakan hook pintu masuknya, bukan substansinya; tautkan ke laporan & webinar mendalam." },
+              { risk: "Tidak ada data baseline", why: "Sulit membuktikan peningkatan tanpa metrik pra-peluncuran.", mitigation: "Kunci baseline open rate, konversi, churn & tiket per kohort sebelum peluncuran Q3." },
+              { risk: "Tim support kewalahan saat rilis", why: "Funnel baru memicu lebih banyak pertanyaan akses & tagihan.", mitigation: "Siapkan template standar, kategori isu & aturan eskalasi sebelum kampanye diluncurkan." }
+            ]
+          },
+          // SLIDE 11
+          {
+            tag: "10, 11 & 12 • ASET SIAP PAKAI & RENCANA AKSI",
+            title: "Playbook Komunikasi, Onboarding Tier & Langkah Berikutnya",
+            subtitle: "Tinjau kerangka naskah siap pakai, keempat draf email sambutan per tier, dan 5 langkah peluncuran Q3.",
+            comms: [
+              {
+                label: "10.1 Re-engagement Zero-Open",
+                subject: "Subjek: Haruskah kami terus mengirimkan pembaruan siklus kepada Anda?",
+                body: "Halo |FNAME|, haruskah kami terus mengirimkan pembaruan siklus 18,6 tahun kepada Anda? Jika ya, silakan balas \"ya\" atau klik di sini untuk tetap berlangganan. Jika kami tidak mendengar kabar dari Anda, kami mungkin menjeda email berikutnya demi menjaga kenyamanan kotak masuk Anda. Salam hangat, Ester dan tim Property Sharemarket Economics.",
+                purpose: "Memastikan apakah subscriber pasif 90 hari masih menginginkan konten dan melindungi reputasi pengirim domain."
+              },
+              {
+                label: "10.2 Upgrade Preview Webinar",
+                subject: "Transisi & Prompt Upgrade di Batas Menit ke-10–15",
+                body: "Dalam preview ini, kita telah membahas masalah makro dan mengapa fase siklus ini penting. Bagian berikutnya masuk ke strategi spesifik dan roadmap khusus anggota. Untuk melanjutkan menonton sesi penuh, silakan upgrade ke akses BBB atau PSE. Anggota BBB dapat menonton briefing lengkap, sementara anggota PSE juga memperoleh akses ke update roadmap premium dan peluang VIP Q&A.",
+                purpose: "Menciptakan batas nilai yang jernih dan sopan di puncak rasa ingin tahu tanpa terkesan manipulatif."
+              },
+              {
+                label: "10.3 CTA Sosial di dalam Email",
+                subject: "Blok CTA di Dalam Newsletter Berperforma Tinggi",
+                body: "Ingin versi singkat dari argumen ini? Kami telah mengunggah ringkasan 90 detik di YouTube dan membuka diskusi di Twitter/X. Tonton klipnya di sini, lalu beri tahu kami apakah Anda setuju dengan sinyal siklus ini.",
+                purpose: "Memberikan alasan spesifik bagi pembaca email aktif untuk berpindah ke kanal media sosial."
+              },
+              {
+                label: "10.4 Penutup Support Berbayar",
+                subject: "Pesan Penutup untuk Pelanggan Berbayar",
+                body: "Saya telah mengonfirmasi akses Anda dan akun Anda kini seharusnya sudah dapat melihat materi anggota dengan benar. Terima kasih atas kesabaran Anda selama kami memeriksanya. Kami memahami betapa pentingnya akses tanpa hambatan, terutama saat pembaruan bersifat sensitif waktu. Silakan balas langsung jika masih ada yang belum tampil sesuai harapan.",
+                purpose: "Menunjukkan kepedulian, menutup siklus support, dan menegaskan bahwa akses berbayar diprioritaskan."
+              }
+            ],
+            onboarding: [
+              {
+                tier: "PCI / Free List ($0)",
+                subject: "Subjek: Selamat Datang di Perjalanan Siklus 18,6 Tahun, |FNAME|",
+                body: "Terima kasih telah berlangganan, dan selamat datang di komunitas Property Cycle Investor. Nama saya Ester, dan saya akan membantu memandu perjalanan subscriber Anda saat kita menjelajahi siklus 18,6 tahun dan pola luas yang membentuk ekonomi. Jika topik ini terasa baru atau teknis di awal, itu sepenuhnya wajar. Tujuan daftar gratis ini adalah membuat siklus lebih mudah dipahami, selangkah demi selangkah. Besok, kami akan mengirimkan panduan pemula singkat untuk membantu Anda memahami dasar-dasar siklus.",
+                purpose: "Nada: Ramah, mudah didekati & edukatif — menetapkan ekspektasi realistis bagi pemula."
+              },
+              {
+                tier: "Boom Bust Bulletin ($47/thn)",
+                subject: "Subjek: Selamat Datang di Boom Bust Bulletin, |FNAME|",
+                body: "Terima kasih telah melakukan upgrade ke Boom Bust Bulletin. Akses tahunan Anda kini aktif. Sebagai anggota BBB, Anda kini menerima analisis makro bulanan utama kami, yang dirancang untuk membantu Anda melihat melampaui kebisingan pasar jangka pendek dan memahami gambaran siklus yang lebih besar. Akses anggota Anda mencakup laporan bulanan Boom Bust Bulletin, peringatan titik balik siklus bila berlaku, video eksklusif pilihan, dan akses tingkat anggota ke arsip komentar pasar kami.",
+                purpose: "Nada: Sopan, praktis & informatif — mengonfirmasi pengiriman laporan bulanan inti."
+              },
+              {
+                tier: "PSE Membership ($1.440/thn)",
+                subject: "Subjek: Selamat Datang di Keanggotaan PSE Anda, |FNAME|",
+                body: "Selamat datang di Keanggotaan PSE Anda. Keanggotaan ini memberi Anda akses ke lapisan briefing pasar unggulan kami, termasuk riset siklus tingkat lanjut, pembaruan roadmap, dan sumber daya investor premium. Karena ketepatan waktu dan keandalan akses sangat penting, prioritas operasional kami adalah memastikan perjalanan anggota Anda jelas dan tanpa hambatan. Akses Anda mencakup Grand Cycle Investor Action Plan, Annual Economic and Market Forecast, riset eksklusif pilihan, analisis Gann bila berlaku, serta jalur prioritas operasional.",
+                purpose: "Nada: Profesional, meyakinkan & kepercayaan tinggi — menekankan jalur prioritas & kejelasan panduan cepat."
+              },
+              {
+                tier: "Boom Bust Insider ($5.040/thn)",
+                subject: "Subjek: Akses Dikonfirmasi: Selamat Datang di Boom Bust Insider, |FNAME|",
+                body: "Mewakili seluruh tim, selamat datang di Boom Bust Insider. Pendaftaran menempatkan Anda pada tingkat akses paling komprehensif kami. Pada level ini, tanggung jawab operasional kami adalah menyediakan pengalaman subscriber high-touch dan minim friksi sehingga Anda dapat fokus pada materi, sesi, dan sumber daya yang tersedia bagi Anda. Akses Anda mencakup kursus Boom Bust Insider, sesi Q&A live bila berlaku, perpustakaan grafik dan sumber daya lengkap, rencana aksi investor premium, dukungan operasional khusus, serta paket sambutan fisik bila termasuk.",
+                purpose: "Nada: White-glove, lugas & kelas concierge — menjamin layanan eksekutif tanpa hambatan."
+              }
+            ],
+            nextSteps: [
+              { num: "01", title: "Konfirmasi Baseline Saat Ini", desc: "Kunci metrik saat ini untuk open rate email, jumlah subscriber pasif, rasio konversi free-to-paid, rasio upgrade webinar, watch time YouTube, pertumbuhan pengikut sosial, churn rate, dan kategori isu support teratas." },
+              { num: "02", title: "Setujui Ruang Lingkup Pilot Q3", desc: "Sahkan empat pilot inti Q3: pembersihan deliverability 90 hari, pembaruan onboarding bertingkat, pengujian CTA email-ke-sosial, dan satu pilot funnel konversi webinar utama." },
+              { num: "03", title: "Tetapkan Penanggung Jawab Pillar", desc: "Tunjuk pemilik yang jelas di setiap lini: Konten/Sosial, Email/CRM, Operasional Subscriber, Pemrograman Webinar, dan Analitik/Pelaporan." },
+              { num: "04", title: "Tinjauan 30 Hari & Penskalaan Q4", desc: "Evaluasi hasil setelah bulan penuh pertama eksekusi dan tentukan loop berkinerja terbaik mana yang akan diperbesar skalanya untuk Q4." },
+              { num: "05", title: "Institusionalisasi Laporan Bulanan", desc: "Jadikan pelacak isu langganan berbasis tier dan dashboard KPI sebagai laporan manajemen bulanan yang rutin." }
+            ]
+          }
+        ]
+      },
+
+      // =========================================================================
+      // MANDARIN CHINESE (ZH)
+      // =========================================================================
+      zh: {
+        ui: {
+          headerBadge: "订阅运营规划",
+          headerTitle: "Q3–Q4 订阅业务增长与留存规划",
+          savePdf: "导出 PDF",
+          slidesBtn: "幻灯片目录",
+          prev: "上一页",
+          next: "下一页",
+          hint: "使用键盘 ← → 方向键或左右滑动翻页",
+          modalTitle: "演示文稿目录（共 11 页）",
+          modalSubtitle: "点击任意幻灯片卡片即可快速跳转",
+          startBtn: "开始浏览增长规划 →",
+          whatHappening: "现状剖析",
+          businessRisk: "潜在业务风险",
+          objective: "战略目标",
+          primaryOutcome: "核心预期成果",
+          initiatives: "关键落地举措",
+          cadence: "运营执行节奏",
+          kpis: "核心 KPI 与监测信号",
+          expectation: "订阅者核心期望",
+          tone: "建议沟通基调",
+          promise: "运营服务承诺",
+          audienceAct: "受众行为",
+          companyAct: "企业动作",
+          convPurpose: "转化目的",
+          goalEmotion: "客户目标与情绪状态",
+          mainRisk: "主要流失风险",
+          recAction: "建议运营行动",
+          roadmapTab: "六个月分阶段实施路线图",
+          priorityTab: "七大核心举措优先级评估",
+          impactLbl: "影响力",
+          effortLbl: "投入度",
+          schemaTab: "A. 七字段订阅问题追踪架构",
+          kpiTab: "B. 指标衡量框架与汇报节奏",
+          riskTab: "C. 六大业务风险与缓释措施",
+          commTab: "1. 标准沟通话术框架 (4)",
+          onboardTab: "2. 分层会员欢迎信范本 (4)",
+          nextStepsTab: "3. 下一步行动建议 (5)",
+          subjectLbl: "邮件主题 / 应用场景",
+          bodyLbl: "示例文案",
+          purposeLbl: "策略目的"
+        },
+        slides: [
+          // SLIDE 1
+          {
+            tag: "内部战略提案 • 版本 1.0",
+            title: "Q3–Q4 订阅业务增长与留存规划",
+            subtitle: "通过获客曝光、漏斗转化、会员留存与订阅运营体系驱动数字订阅业务持续增长",
+            meta: [
+              { label: "编制部门", value: "订阅运营部 (Subscriber Operations)" },
+              { label: "日期", value: "2026年6月25日" },
+              { label: "业务领域", value: "金融洞察、18.6年经济周期教育与分层付费会员" }
+            ],
+            coreBoxTitle: "核心提案 (CORE PROPOSAL)",
+            coreProposal: "公司已通过邮件受众、网络研讨会及现有付费订阅用户积累了高价值注意力。下一阶段的增长机遇在于：更系统地转化这些注意力，将复杂投研观点包装为更易入门的触点，并通过更清晰的会员层级区隔与更完善的订阅运营来稳固留存。"
+          },
+          // SLIDE 2
+          {
+            tag: "01 • 执行摘要与战略背景",
+            title: "核心原则：将数字订阅用户作为核心客户经营",
+            subtitle: "每一个订阅层级都承载着截然不同的权限、价值、客服支持与身份认可预期。",
+            cards: [
+              {
+                badge: "2.1 订阅者即客户",
+                title: "跨层级的价值交换契约",
+                body: "订阅者以注意力、信任、数据及定期付费，换取专业洞察、周期教育、时机指引与支持服务。免费名单用户寻求通俗易懂的入门科普；低客单价付费会员需要清晰的价值验证；高阶会员则期望优先响应、零摩擦体验以及与其高额投入相匹配的尊享感。"
+              },
+              {
+                badge: "2.2 当前增长瓶颈",
+                title: "症结在于包装与旅程协同，而非内容匮乏",
+                body: "公司已拥有高黏性邮件列表、知名专家团队（Phil、Akhil、JB、Darren）、高人气研讨会以及四级产品阶梯。真正的瓶颈在于：长篇研报与市场周期理论尚未被有效包装为简易入门触点、升级触发点以及留存闭环。"
+              }
+            ],
+            pillarsPreview: [
+              "1. 获客与品牌曝光",
+              "2. 转化与商业变现",
+              "3. 留存与订阅体验",
+              "4. 运营与送达率基建"
+            ],
+            thesisLabel: "战略核心论点 (STRATEGIC THESIS)",
+            thesisText: "当公司不再将邮件、社交媒体、网络研讨会、新手引导与客服支持视为彼此割裂的孤岛渠道时，增长将全面提速。它们必须协同运作为一条完整的订阅者旅程——引导用户从好奇走向信任，从信任走向付费，再从付费走向续费。"
+          },
+          // SLIDE 3
+          {
+            tag: "02 • 运营核心基准目标",
+            title: "Q3–Q4 建议核心业绩指标 (Headline Targets)",
+            subtitle: "覆盖社媒获客、漏斗转化、收件箱健康度与客服运营的初始运营基准。",
+            targets: [
+              {
+                area: "社媒增长",
+                metric: "5–10%",
+                unit: "季度粉丝增长率",
+                detail: "本季度内 YouTube 与 Twitter/X 订阅者/粉丝实现 5–10% 增长。",
+                why: "将沉睡或单向的邮件读者转化为跨平台活跃受众。"
+              },
+              {
+                area: "付费转化",
+                metric: "5–10%",
+                unit: "免费转付费提升",
+                detail: "通过 A/B 测试与研讨会漏斗上线，推动免费转付费转化率提升 5–10%。",
+                why: "从现有存量注意力中创造可量化的营收增量。"
+              },
+              {
+                area: "研讨会变现",
+                metric: "~10%",
+                unit: "升级转化提升",
+                detail: "借助 10–15 分钟预览截断与再营销序列，带动研讨会升级转化提升约 10%。",
+                why: "将现有的高互动直播/研讨会资产转化为高效变现引擎。"
+              },
+              {
+                area: "邮件送达率",
+                metric: "显著提升",
+                unit: "打开率 (%) 回升",
+                detail: "开展 90 天沉睡名单唤醒与清理后，整体邮件打开率百分比稳步回升。",
+                why: "保护发件域名信誉，防止优质市场分析被误判进垃圾箱。"
+              },
+              {
+                area: "订阅客服支持",
+                metric: "显著下降",
+                unit: "摩擦类工单量",
+                detail: "大幅减少围绕漏收简报、登录权限异常及会员层级混淆的客诉量。",
+                why: "提升整体留存率并降低客服团队的重复性工单负荷。"
+              }
+            ],
+            calibrationNote: "基线校准说明：上述目标应作为初始运营基准。在全面复盘当前的打开率、升级率、观看时长、点击率 (CTR)、流失率及客服工单量基线后，再最终锁定正式考核目标。"
+          },
+          // SLIDE 4
+          {
+            tag: "03 • 现状诊断审计",
+            title: "七大核心挑战与潜在业务风险",
+            subtitle: "点击任意挑战卡片，查看当前运营表象及其带来的下游业务风险。",
+            challenges: [
+              {
+                title: "1. 社交媒体增长缓慢",
+                happening: "虽然已布局 Twitter/X 和 YouTube，但尽管拥有庞大的邮件受众，社媒粉丝增长仍慢于预期。",
+                risk: "公司过度依赖单一邮件渠道，错失跨平台自然流量发现机会。"
+              },
+              {
+                title: "2. 社媒互动与观看时长偏低",
+                happening: "复杂的金融与市场周期主题未能持续包装为具备强点击欲、易于消化的短视频内容。",
+                risk: "高质量专业洞察因入门门槛过高而被冷受众直接忽略。"
+              },
+              {
+                title: "3. 升级会员的简报交付困惑",
+                happening: "新升级会员误以为历史 BBB 或特定层级报告会单独补发至邮箱，未收到时便产生困惑。",
+                risk: "即便内容已存在于会员中心，付费订阅者仍感觉自己“漏领了权益价值”。"
+              },
+              {
+                title: "4. 沉睡订阅者拖累邮件送达率",
+                happening: "长期零打开的静默用户拉低了整体打开率，并损害发件域名信誉。",
+                risk: "若域名信誉持续下滑，连高活跃付费会员也可能无法正常收到时效性研报。"
+              },
+              {
+                title: "5. 研讨会高互动未能充分转化为付费",
+                happening: "高关注度研讨会成功吸引了注意力，但免费观看权限在升级邀约前释放了过多核心干货。",
+                risk: "公司免费送出了核心价值，却未能设置清晰的付费转化临界点。"
+              },
+              {
+                title: "6. 长篇深度内容限制新客触达",
+                happening: "长播客、资料下载与密集研报适合温热受众，但对冷启动社媒新访客过于沉重。",
+                risk: "新潜在客户尚未理解核心价值主张便已提前流失。"
+              },
+              {
+                title: "7. 各会员层级预期未充分区隔",
+                happening: "Free、BBB、PSE 与 Boom Bust Insider 会员需要截然不同的沟通语气、支持响应与价值框架。",
+                risk: "高客单价顶级会员感觉自己被当作普通用户对待，推高年度续费流失风险。"
+              }
+            ]
+          },
+          // SLIDE 5
+          {
+            tag: "04 • 四大战略支柱",
+            title: "四位一体数字订阅增长架构",
+            subtitle: "点击切换各战略支柱，查看核心目标、关键举措、执行节奏与 KPI 信号。",
+            pillars: [
+              {
+                short: "支柱 1：社媒获客",
+                title: "支柱一 — 获客与品牌曝光 (Acquisition & Visibility)",
+                objective: "以现有高黏性邮件受众为第一增长引擎提升社媒曝光，同时将复杂的金融周期理论转化为通俗易懂的短视频内容。",
+                outcome: "YouTube 与 Twitter/X 粉丝更快增长，平均观看时长提升，品牌公域影响力增强。",
+                initiatives: [
+                  "邮件向社媒交叉导流：在表现最佳的邮件中植入高价值 CTA，引导读者前往 Twitter 或 YouTube 查看独家片段、话题辩论或专家点评。",
+                  "短视频内容二次创作：采用“钩子-背景-行动 (Hook–Context–Action)”结构，将长研讨会、播客与研报剪辑为 30–90 秒短视频。",
+                  "封面图与标题焕新：采用高对比度封面与简短标题，在不稀释专业深度的前提下降低新受众的点击阻力。",
+                  "专家 IP 联合包装：在合适主题中突出 Phil、Akhil、JB、Darren 等熟悉专家背书，同时确保开场钩子对冷受众足够友好。"
+                ],
+                cadence: "每月批量制作 15–20 条短视频分发至 YouTube Shorts、Reels 与 X • 每周在邮件中设置 1 个定向社媒导流模块 • 追踪点击最高邮件主题反哺短视频脚本。",
+                kpis: "YouTube 与 X 季度增长 5–10% • YouTube 点击率 (CTR) 提升 • 观看时长持续增长 • 评论与辩论互动量上升"
+              },
+              {
+                short: "支柱 2：漏斗转化",
+                title: "支柱二 — 转化与商业变现 (Conversion & Monetization)",
+                objective: "在免费体验、标准付费会员与高阶会员之间建立清晰的价值边界，将高互动转化为付费升级。",
+                outcome: "BBB 与 PSE 升级量显著提升，研讨会驱动的付费转化能力增强。",
+                initiatives: [
+                  "研讨会预览漏斗：免费名单仅可观看精选研讨会的前 10–15 分钟（剖析宏观痛点并激发好奇），具体实操方案锁定在 BBB/PSE 升级墙后。",
+                  "分级回放权限策略：付费层级享完整回放；免费用户仅获延迟或截断版回放（在核心结论前结束）。",
+                  "分级直播互动权益：免费用户看预览/延迟回放，BBB 会员参加直播，PSE 会员专享 VIP 问答或持仓“热座 (Hot Seat)”诊断。",
+                  "三封式再营销自动化序列：向观看过免费预览但未升级的用户发送自动化邮件，依次回顾痛点、展示缺失价值并提供清晰升级路径。",
+                  "PSE 七日抢先特权 (Seven-Day Advantage)：PSE 高阶会员比低层级提前整整 7 天获取季度路线图更新，并向低层级发送得体预告。",
+                  "会员权益对比表：制作简洁直观的 Free List、BBB、PSE 与 Boom Bust Insider 权益对比表，让升级阶梯一目了然。"
+                ],
+                cadence: "Q3 第 3 个月在核心研讨会试点 10–15 分钟预览漏斗 • 对研讨会开场钩子与升级 CTA 进行 A/B 测试 • 独立追踪 BBB 与 PSE 升级率。",
+                kpis: "研讨会报名到场率提升 • 预览完播率强劲 • 预览升级率提升约 10% • 免费转付费提升 5–10% • PSE 升级率增长"
+              },
+              {
+                short: "支柱 3：会员留存",
+                title: "支柱三 — 留存与订阅者体验 (Retention & Experience)",
+                objective: "从新手引导到年度续费，让每一层级会员都感受到与其身份相匹配的认可、支持与清晰区隔，从而降低流失率。",
+                outcome: "流失率下降，客诉减少，高阶会员的感知价值显著增强。",
+                initiatives: [
+                  "分层新手引导 (Tiered Onboarding)：为各层级发送定制欢迎信——层级越高，越强调权限清晰度、优先处理机制与订阅信心。",
+                  "“往期精选 (From the Vault)”专栏：在现有高级邮件底部增设往期核心基础研报导读，避免额外群发补发邮件引发疲劳。",
+                  "内部行动提示 (Insider Action Prompts)：发送精准的纯文本提示，展示已获取价值、提醒已解锁权益并引导下一步投资行动。",
+                  "续费前支持沟通：在续费节点前主动提醒付费会员已查阅的内容、即将发布的重磅分析及专属协助通道。",
+                  "基于活跃度核查的防流失干预：当用户因“未看到邮件”申请取消时，先核查后台打开记录并协助修复邮箱过滤规则。"
+                ],
+                cadence: "购后第 0 天自动触发分层欢迎信 • 每月在高级邮件内嵌入 From the Vault 专栏 • 续费前发送价值唤醒提醒。",
+                kpis: "漏收简报投诉量下降 • 首 30 天成功登录率提升（尤其 PSE/Insider） • 退订原因分类更清晰 • 群组续费率提升"
+              },
+              {
+                short: "支柱 4：运营基建",
+                title: "支柱四 — 运营与送达率基建 (Operations & Deliverability)",
+                objective: "构建支撑可持续增长的后台基础设施，涵盖邮件送达健康度、订阅制问题追踪、标准客服模板与后台数据排查。",
+                outcome: "发件域名信誉更健康，问题解决更迅速，运营洞察更精准。",
+                initiatives: [
+                  "送达率名单清理：筛选 90 天零打开用户，发送简短纯文本确认信及 1 次跟进提醒，对无响应用户进行静默或清理。",
+                  "域名发送信誉监控：将打开率、退信率、垃圾邮件投诉率及沉睡用户占比作为核心增长指标持续追踪。",
+                  "订阅制专属问题追踪器：以分层级订阅追踪器取代电商 SKU 式追踪，覆盖登录失败、账单困惑、进垃圾箱、研讨会权限与升降级。",
+                  "标准回复话术模板：针对密码重置、未收到邮件/白名单设置、BBB 与 PSE 差异说明、研讨会故障及支付延迟准备标准模板。",
+                  "后台活跃度前置核查：在解决“缺失价值或漏收邮件”投诉前，先核验打开历史、点击记录、会员状态及最近投递状态。"
+                ],
+                cadence: "每周核查送达率与高频支持问题 • 每月审计群组流失与根因 • 处理权限工单前常态化执行后台活跃度核查。",
+                kpis: "打开率百分比提升 • 退信与垃圾投诉率下降 • 工单平均解决时长缩短 • 工单重开率降低"
+              }
+            ]
+          },
+          // SLIDE 6
+          {
+            tag: "04.3 • 产品阶梯与服务设计",
+            title: "四级会员体验与定价矩阵",
+            subtitle: "根据订阅者的资金投入程度，精准校准沟通基调、权限边界与运营服务承诺。",
+            tiers: [
+              {
+                name: "PCI / 免费名单",
+                price: "免费 ($0)",
+                tag: "入门探索与好奇心",
+                expectation: "周期科普教育、满足好奇心以及平易近人的 18.6 年周期入门指引。",
+                tone: "友好亲切、通俗简单、社群导向",
+                promise: "提供清晰的基础周期指导、新手入门指南以及公开资源的便捷入口。"
+              },
+              {
+                name: "Boom Bust Bulletin (BBB)",
+                price: "US$47 / 年",
+                tag: "核心付费宏观洞察",
+                expectation: "付费宏观周期洞察以及清晰可靠的月度简报交付体验。",
+                tone: "尊重务实、条理清晰、信息充实",
+                promise: "准时送达的月度 Boom Bust Bulletin 报告、周期拐点预警与标准会员支持。"
+              },
+              {
+                name: "PSE 旗舰会员",
+                price: "US$1,440 / 年",
+                tag: "旗舰级投资者体系",
+                expectation: "高阶市场洞察、投资行动建议、优先客服支持与抢先阅览权限。",
+                tone: "专业严谨、令人安心、高度信任",
+                promise: "账号权限问题优先路由、路线图 7 日抢先特权、《大周期行动计划》与 VIP 问答通道。"
+              },
+              {
+                name: "Boom Bust Insider (BBIMG)",
+                price: "US$5,040 / 年",
+                tag: "礼宾级顶级尊享",
+                expectation: "最高级别专属权益、零摩擦顺畅访问以及白手套礼宾级运营支持。",
+                tone: "白手套礼宾级、直接高效、极致专业",
+                promise: "专属运营专员对接、完整课程与图表库、闭门直播问答及高触达礼宾服务之旅。"
+              }
+            ]
+          },
+          // SLIDE 7
+          {
+            tag: "04.2 • 商业变现引擎",
+            title: "五步式研讨会转付费转化漏斗",
+            subtitle: "在不引起反感的前提下，将高好奇度的研讨会观众高效转化为 BBB 与 PSE 付费会员。",
+            steps: [
+              {
+                num: "步骤 01",
+                title: "免费预览报名",
+                audience: "免费订阅者报名参加研讨会预览。",
+                company: "立即发送确认邮件及简洁的会议预期说明。",
+                purpose: "建立参与承诺并设定清晰观看预期。"
+              },
+              {
+                num: "步骤 02",
+                title: "10–15 分钟价值钩子",
+                audience: "订阅者观看前 10–15 分钟（聚焦宏观痛点剖析）。",
+                company: "在进入实操策略前暂停免费流，清晰说明 BBB/PSE 解锁内容。",
+                purpose: "建立清晰、透明的付费价值差。"
+              },
+              {
+                num: "步骤 03",
+                title: "三封式再营销触达",
+                audience: "观众看完预览但未立即完成升级。",
+                company: "触发自动化三封序列邮件，回顾痛点、展示缺失价值并附升级链接。",
+                purpose: "挽回高意向温热潜在客户。"
+              },
+              {
+                num: "步骤 04",
+                title: "分层专属新手引导",
+                audience: "订阅者升级至 BBB ($47/年) 或 PSE ($1,440/年)。",
+                company: "发送对应层级的欢迎信、邮箱白名单指引及门户快速上手指南。",
+                purpose: "消除付费后的登录与权限使用摩擦。"
+              },
+              {
+                num: "步骤 05",
+                title: "会后与 VIP 问答闭环",
+                audience: "付费会员参加完整直播简报或 VIP 问答 / 持仓诊断。",
+                company: "跟进发送核心纪要、下一步行动建议与续费价值提示。",
+                purpose: "强化价值获得感并稳固年度留存。"
+              }
+            ]
+          },
+          // SLIDE 8
+          {
+            tag: "05 • 端到端全生命周期地图",
+            title: "精细化 8 阶段数字订阅者旅程",
+            subtitle: "点击各个阶段节点，查看订阅者心理状态、主要流失风险及建议运营动作。",
+            stages: [
+              {
+                num: "01",
+                name: "认知吸引",
+                goal: "接触金融洞察与市场周期理论；充满好奇与探索欲。",
+                risk: "晦涩难懂的金融专业术语导致潜在受众在理解价值前便直接离开。",
+                action: "使用通俗开场钩子、30–90 秒短视频切片及聚焦单一核心观点的着陆页。"
+              },
+              {
+                num: "02",
+                name: "升级考量",
+                goal: "评估付费研报是否值得升级；态度审慎，积极寻找实力佐证。",
+                risk: "Free List、BBB、PSE 与 Boom Bust Insider 之间的权益差异不够清晰。",
+                action: "制作可视化会员权益对比表，清晰展示各层级之间的具体价值差异。"
+              },
+              {
+                num: "03",
+                name: "购买与新手引导",
+                goal: "顺畅完成支付并立即查阅高级报告；满怀期待。",
+                risk: "支付网关延迟、欢迎邮件误入垃圾箱、密码问题或登录失败。",
+                action: "发送邮箱白名单指引、快捷密码重置链接及分层级定制欢迎邮件。"
+              },
+              {
+                num: "04",
+                name: "数字化内容交付",
+                goal: "准时收到具有时效性的市场预警；渴望依据数据采取行动。",
+                risk: "邮件落入推广/垃圾箱，或新升级会员误以为错过了此前的基础研报。",
+                action: "提供送达率设置指引，并在常规邮件中嵌入“往期精选”专栏替代额外补发邮件。"
+              },
+              {
+                num: "05",
+                name: "内容深度消费",
+                goal: "理解并应用 18.6 年周期数据；兴奋但可能因信息量大而感到吃力。",
+                risk: "研报、研讨会或音频内容过于密集；研讨会或音频播放权限异常。",
+                action: "添加时间戳、核心摘要，并为高阶会员开通 VIP 问答通道。"
+              },
+              {
+                num: "06",
+                name: "寻求客服支持",
+                goal: "希望快速获得权限或账单协助；感到沮丧或焦虑。",
+                risk: "订阅者因未看到邮件或误解扣款而直接要求取消订阅。",
+                action: "表达共情，核查后台打开/点击活跃度，并在结案前协助排查收件箱过滤规则。"
+              },
+              {
+                num: "07",
+                name: "问题高效解决",
+                goal: "获得公平、迅速的解决方案；顺畅则宽慰，复杂则不满。",
+                risk: "降级、退款或账户权限变更耗时过长，削弱用户信任。",
+                action: "清晰透明地解释变更规则，避免对支付机构处理周期作出过度承诺。"
+              },
+              {
+                num: "08",
+                name: "忠诚与年度续费",
+                goal: "自信续费；对自身掌握的市场先发优势感到安心与笃定。",
+                risk: "后续跟进薄弱让高价值订阅者感觉自己“只是冷冰冰的数字”。",
+                action: "使用 Insider Action Prompts、续费前价值回顾及客服解决后的致谢结案信。"
+              }
+            ]
+          },
+          // SLIDE 9
+          {
+            tag: "06 & 07 • 实施节奏与优先级评估",
+            title: "六个月实施路线图 & 核心举措优先级矩阵",
+            subtitle: "切换查看 Q3–Q4 按月推进计划，以及基于“影响力/投入度”的七大举措优先级排名。",
+            roadmap: [
+              {
+                period: "Q3 • 第 1 个月",
+                focus: "夯实底座与清晰度",
+                actions: "定稿会员权益对比表，优化分层欢迎信，建立问题追踪器分类，锁定核心基线指标（打开率、转化率、社媒、流失率、工单量）。",
+                signal: "管理层清晰掌握当前基线数据并批准运营仪表盘。"
+              },
+              {
+                period: "Q3 • 第 2 个月",
+                focus: "送达率治理与社媒激活",
+                actions: "启动 90 天零打开名单复核，发送再确认邮件，在头部邮件植入社媒 CTA，启动短视频批量剪辑。",
+                signal: "打开率趋势回升，社媒渠道开始获得来自邮件的可量化流量。"
+              },
+              {
+                period: "Q3 • 第 3 个月",
+                focus: "研讨会转化漏斗试点",
+                actions: "试点 10–15 分钟免费研讨会预览、分级回放与三封再营销序列，启动研讨会钩子与升级 CTA 的 A/B 测试。",
+                signal: "研讨会驱动的升级量可被精准衡量并与历史场次对比。"
+              },
+              {
+                period: "Q4 • 第 1 个月",
+                focus: "放大高转化获客内容",
+                actions: "加码产出表现最佳的短视频选题，结合专家 IP 包装及各国实时热点事件提升吸引力。",
+                signal: "点击率 (CTR)、观看时长与评论互动量较基线显著提升。"
+              },
+              {
+                period: "Q4 • 第 2 个月",
+                focus: "高阶会员留存攻坚",
+                actions: "上线 PSE 七日抢先特权，嵌入“往期精选”专栏，发送续费价值提醒与 Insider Action Prompts。",
+                signal: "付费会员反馈“漏领价值”的问题减少，续费沟通更加顺畅。"
+              },
+              {
+                period: "Q4 • 第 3 个月",
+                focus: "复盘沉淀 2027 常态机制",
+                actions: "全面复盘 KPI 仪表盘，识别最高效的增长飞轮，将成功战役固化为 2027 年度常规运营节奏。",
+                signal: "公司拥有可复制的长效增长系统，而非零散的单次营销活动。"
+              }
+            ],
+            priorities: [
+              { name: "邮件送达率清理治理", impact: "高", effort: "中", score: 9, why: "保护整个邮件增长引擎，防止优质投研内容石沉大海。" },
+              { name: "研讨会预览升级漏斗", impact: "高", effort: "中", score: 9, why: "将现有的高互动直播活动转化为可量化的付费升级通道。" },
+              { name: "分层级新手引导体系", impact: "高", effort: "中低", score: 8, why: "减少购后权限困惑，让付费会员从首日便感受到专属认可。" },
+              { name: "长内容短视频化二创", impact: "中高", effort: "中", score: 8, why: "将密集的长篇专业内容转化为适合公域传播的发现型资产。" },
+              { name: "邮件向社媒交叉导流", impact: "中", effort: "低", score: 7, why: "借助现有高黏性邮件受众加速社交媒体账号曝光。" },
+              { name: "往期精选专栏 (From the Vault)", impact: "中", effort: "中低", score: 7, why: "在不增加额外群发邮件疲劳的前提下解决升级会员的历史内容困惑。" },
+              { name: "订阅制专属问题追踪器", impact: "中", effort: "低", score: 6, why: "提升对高频摩擦点与客服团队工作负荷的可视化管理能力。" }
+            ]
+          },
+          // SLIDE 10
+          {
+            tag: "04.4, 08 & 09 • 运营治理与分析",
+            title: "运营工单架构、KPI 衡量框架与风险护栏",
+            subtitle: "查看 7 字段问题追踪表、6 大维度 KPI 衡量体系以及 6 项运营风险缓释预案。",
+            schema: [
+              { field: "订阅者层级 (Subscriber Tier)", purpose: "标明问题涉及 Free、BBB、PSE 还是 Boom Bust Insider 会员。" },
+              { field: "问题类别 (Issue Category)", purpose: "登录、账单、漏收简报、研讨会权限、升降级、退款、取消订阅、其他。" },
+              { field: "活跃状态 (Engagement Status)", purpose: "最近打开时间、最近点击时间、近期未打开邮件数或 90 天零互动。" },
+              { field: "根本原因 (Root Cause)", purpose: "进垃圾箱、邮箱填错、权限未开通、支付延迟、层级预期模糊、内容困惑。" },
+              { field: "解决动作 (Resolution Action)", purpose: "重置密码、白名单指引、权限确认、发送标准模板、升级处理、退款说明、留存挽回。" },
+              { field: "解决时长 (Time to Resolution)", purpose: "精准识别消耗订阅运营团队最多精力的核心摩擦点。" },
+              { field: "流失风险标记 (Churn Risk Flag)", purpose: "标记表现出强烈取消意向或高度沮丧情绪的高风险工单。" }
+            ],
+            kpis: [
+              { cat: "邮件健康度", primary: "邮件打开率 (%)", secondary: "退信率、垃圾邮件投诉、沉睡订阅者数", source: "邮件营销平台仪表盘" },
+              { cat: "渠道获客", primary: "YouTube 与 Twitter/X 增长", secondary: "邮件导流点击量、主页访问、曝光量", source: "社媒分析后台与 UTM 追踪" },
+              { cat: "内容互动", primary: "观看时长与点击率 (CTR)", secondary: "评论数、分享数、预览完整观看率", source: "YouTube 分析与活动报告" },
+              { cat: "付费转化", primary: "免费转付费升级率", secondary: "研讨会预览升级率、再营销序列转化率", source: "CRM、支付及研讨会平台" },
+              { cat: "会员留存", primary: "续费率与流失率", secondary: "退订原因分类统计、客服满意度反馈", source: "计费系统与客服追踪表" },
+              { cat: "客服运营", primary: "工单平均解决时长", secondary: "各问题类别工单量、工单重开率", source: "客服收件箱与问题追踪器" }
+            ],
+            cadenceNote: "汇报节奏 — 每周：邮件送达率、高频客服问题、研讨会报名量、近期短视频表现 • 每月：付费转化率、流失原因分布、付费层级投诉趋势 • 每季度：整体订阅者增长、付费升级率、续费率、社媒受众增长与内容 ROI。",
+            risks: [
+              { risk: "过度设置付费墙引发反感", why: "免费用户可能觉得内容价值被生硬截断。", mitigation: "保持 10–15 分钟预览具备独立教育价值与尊重感，透明说明付费解锁内容。" },
+              { risk: "邮件疲劳 (Email fatigue)", why: "过多群发活动会拉低互动率并推高退订率。", mitigation: "在现有常规邮件底部嵌入 From the Vault 专栏，避免额外发送补发邮件。" },
+              { risk: "高阶会员感觉服务不足", why: "高层级会员期望优先响应与清晰指引。", mitigation: "严格执行分层欢迎信、工单优先路由以及主动式门户使用指引。" },
+              { risk: "社媒内容过度简化", why: "若专业观点被过度稀释，品牌权威性将受损。", mitigation: "只简化入门切入钩子，绝不稀释研报内核，始终引导回流深度研报与研讨会。" },
+              { risk: "缺乏基线数据", why: "若无上线前基准指标，将难以量化验证增长成效。", mitigation: "Q3 正式启动前按群组锁定当前打开率、转化率、流失率与工单量基线。" },
+              { risk: "新漏斗上线导致客服过载", why: "新转化漏斗可能引发更多权限与账单咨询。", mitigation: "在战役启动前提前备好标准回复模板、问题分类标签与升级规则。" }
+            ]
+          },
+          // SLIDE 11
+          {
+            tag: "10, 11 & 12 • 可直接部署的话术资产与行动计划",
+            title: "沟通话术手册、分层欢迎信范本与下一步行动",
+            subtitle: "查看四大标准沟通话术框架、四级会员欢迎信全文草稿以及 Q3 启动的五项具体行动。",
+            comms: [
+              {
+                label: "10.1 零打开沉睡用户激活信",
+                subject: "邮件主题：我们是否应该继续向您发送周期市场更新？",
+                body: "您好 |FNAME|，请问我们是否应该继续向您发送 18.6 年周期市场更新？如果您希望继续接收，请回复“yes”或点击此处保持订阅。如果我们未收到您的回复，我们可能会暂停后续发送以保护您的收件箱体验。祝好，Ester 及您的 Property Sharemarket Economics 团队。",
+                purpose: "确认 90 天零打开用户的真实订阅意愿，清理无效地址以保护域名发件信誉。"
+              },
+              {
+                label: "10.2 研讨会预览升级提示",
+                subject: "10–15 分钟预览截断处的过渡与升级话术",
+                body: "在本段预览中，我们已经剖析了宏观背景以及这一周期阶段的重要性。接下来的部分将进入具体投资策略与会员专属路线图。如需继续观看完整场次，请升级至 BBB 或 PSE 权限。BBB 会员可观看完整简报，而 PSE 会员还可获得高阶路线图更新与优先 VIP 问答机会。",
+                purpose: "在观众好奇心达到顶峰时，建立清晰、得体且非强迫性的价值边界。"
+              },
+              {
+                label: "10.3 高表现邮件内嵌社媒 CTA",
+                subject: "植入于高打开率简报中的社媒导流模块",
+                body: "想要这一观点的精简版吗？我们在 YouTube 发布了 90 秒深度拆解短片，并在 Twitter/X 开启了讨论。点击此处观看视频，然后告诉我们您是否认同这一周期信号。",
+                purpose: "为高黏性邮件读者提供具体理由，引导其向社交媒体平台迁移互动。"
+              },
+              {
+                label: "10.4 付费会员支持结案确认",
+                subject: "面向付费订阅者的工单解决结案通知",
+                body: "我已确认您的账户权限，现在您的账号应当可以正常查看会员专属资料了。感谢您在我们核查期间的耐心等待。我们深知不间断访问的重要性，尤其是在市场更新具有高度时效性的时候。如果仍有任何显示未达预期，请随时直接回复此邮件。",
+                purpose: "展现真诚关怀，完成服务闭环，强化“付费权益受高度重视”的信任感。"
+              }
+            ],
+            onboarding: [
+              {
+                tier: "PCI / 免费名单 ($0)",
+                subject: "邮件主题：欢迎开启 18.6 年周期之旅，|FNAME|",
+                body: "感谢您的订阅，欢迎加入 Property Cycle Investor 社群。我是 Ester，在接下来的订阅旅程中，我将协助您一起探索 18.6 年经济周期及塑造宏观经济的深层规律。如果您起初觉得这一主题略显陌生或专业，这完全正常。本免费名单的目标就是循序渐进地让周期理论变得通俗易懂。明天，我们将为您发送一份简短的新手指南，助您掌握周期基础知识。",
+                purpose: "基调：友好亲切、易于接近且具教育性 —— 为新手设定合理预期。"
+              },
+              {
+                tier: "Boom Bust Bulletin ($47/年)",
+                subject: "邮件主题：欢迎加入 Boom Bust Bulletin，|FNAME|",
+                body: "感谢您升级至 Boom Bust Bulletin，您的年度访问权限现已激活。作为 BBB 会员，您将定期收到我们的核心月度宏观分析，旨在帮助您穿透短期市场噪音，把握更宏大的周期图景。您的会员权益包括月度 Boom Bust Bulletin 报告、适时的周期拐点预警、精选独家视频以及持续更新的市场评论档案库会员访问权限。",
+                purpose: "基调：尊重务实、条理清晰 —— 确认核心月度报告的稳定交付。"
+              },
+              {
+                tier: "PSE 旗舰会员 ($1,440/年)",
+                subject: "邮件主题：欢迎尊享您的 PSE 会员权益，|FNAME|",
+                body: "欢迎加入您的 PSE 旗舰会员体系。该会员资格为您开启我们旗舰级的市场简报层，涵盖高阶周期研究、路线图更新及高级投资者资源。鉴于时机与访问稳定性至关重要，我们的运营首要任务是确保您的会员体验清晰且顺畅无阻。您的权限包括《大周期投资者行动计划》、年度经济与市场预测、精选独家研报、江恩分析（适用时）以及账号与权限问题的优先运营路由。",
+                purpose: "基调：专业严谨、令人安心且高度信任 —— 强调优先路由与快速上手清晰度。"
+              },
+              {
+                tier: "Boom Bust Insider ($5,040/年)",
+                subject: "邮件主题：权限已确认：欢迎加入 Boom Bust Insider，|FNAME|",
+                body: "谨代表全体团队，热烈欢迎您加入 Boom Bust Insider。您的加入使您跻身我们最全面的顶级权限层级。在此级别，我们的运营职责是为您提供高触达、零摩擦的订阅体验，让您能够全神贯注于专属课程、直播场次与海量资源。您的权限涵盖 Boom Bust Insider 完整课程、闭门直播问答、完整图表与资源库、高阶投资者行动计划、专属运营支持以及随附的实体欢迎礼包。",
+                purpose: "基调：白手套礼宾级、直接高效 —— 保障零摩擦的高管级专属服务。"
+              }
+            ],
+            nextSteps: [
+              { num: "01", title: "确认当前运营基线", desc: "锁定当前的邮件打开率、沉睡订阅者数量、免费转付费转化率、研讨会升级率、YouTube 观看时长、社媒粉丝增长率、流失率及高频客服问题类别。" },
+              { num: "02", title: "批准 Q3 试点范围", desc: "正式批复四大核心 Q3 试点：90 天送达率名单清理、分层新手引导焕新、邮件向社媒 CTA 测试以及一场核心研讨会转化漏斗试点。" },
+              { num: "03", title: "明确各支柱负责人", desc: "为五大职能模块指定清晰责任人：内容与社媒、邮件与 CRM、订阅运营、研讨会策划以及数据分析与汇报。" },
+              { num: "04", title: "首月复盘与 Q4 扩量", desc: "在完整执行首月后评估试点数据，决定哪些高转化增长飞轮将在 Q4 全面放大规模。" },
+              { num: "05", title: "建立月度管理层常设报告", desc: "将分层级订阅问题追踪器与 KPI 仪表盘固化为每月定期向管理层汇报的标准机制。" }
+            ]
+          }
+        ]
+      }
+    };
+
+    // =========================================================================
+    // STATE MANAGEMENT
+    // =========================================================================
+    let currentLang = 'en';
+    let currentSlide = 0;
+    let activeChallengeIdx = 0;
+    let activePillarIdx = 0;
+    let activeJourneyIdx = 0;
+    let activeSlide9Tab = 'roadmap'; // 'roadmap' | 'priority'
+    let activeSlide10Tab = 'schema'; // 'schema' | 'kpi' | 'risk'
+    let activeSlide11Tab = 'comms';  // 'comms' | 'onboarding' | 'nextSteps'
+    let activeDocItemIdx = 0;
+
+    // =========================================================================
+    // NAVIGATION & LANGUAGE CONTROLS
+    // =========================================================================
+    function setLanguage(lang) {
+      currentLang = lang;
+      ['en', 'id', 'zh'].forEach(code => {
+        const btn = document.getElementById(`lang-btn-${code}`);
+        if (code === lang) {
+          btn.className = "px-3 py-1 rounded-full text-xs font-bold bg-amber-500 text-slate-950 shadow-xs transition-all cursor-pointer";
+        } else {
+          btn.className = "px-3 py-1 rounded-full text-xs font-bold text-slate-300 hover:text-white transition-all cursor-pointer";
+        }
+      });
+      renderDeck();
+    }
+
+    function goToSlide(idx) {
+      const total = deckData[currentLang].slides.length;
+      currentSlide = Math.max(0, Math.min(total - 1, idx));
+      toggleOverview(false);
+      renderDeck();
+    }
+
+    function nextSlide() { goToSlide(currentSlide + 1); }
+    function prevSlide() { goToSlide(currentSlide - 1); }
+
+    function handleProgressClick(e) {
+      const rect = e.currentTarget.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      const total = deckData[currentLang].slides.length;
+      goToSlide(Math.min(total - 1, Math.floor(ratio * total)));
+    }
+
+    function toggleOverview(show) {
+      const modal = document.getElementById('overview-modal');
+      if (show) {
+        renderOverviewGrid();
+        modal.classList.remove('hidden');
+      } else {
+        modal.classList.add('hidden');
+      }
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    function exportPDF() {
+      buildPrintSlides();
+      window.print();
+    }
+
+    // Keyboard & Touch Swipe Support
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') nextSlide();
+      if (e.key === 'ArrowLeft') prevSlide();
+      if (e.key === 'Escape') toggleOverview(false);
+    });
+
+    let touchStartX = 0;
+    const stageEl = document.getElementById('presentation-stage');
+    stageEl.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    stageEl.addEventListener('touchend', (e) => {
+      const diff = touchStartX - e.changedTouches[0].screenX;
+      if (Math.abs(diff) > 55) diff > 0 ? nextSlide() : prevSlide();
+    }, { passive: true });
+
+    // =========================================================================
+    // RENDER ENGINE
+    // =========================================================================
+    function renderDeck() {
+      const d = deckData[currentLang];
+      const total = d.slides.length;
+
+      document.getElementById('hdr-badge').textContent = d.ui.headerBadge;
+      document.getElementById('hdr-title').textContent = d.ui.headerTitle;
+      document.getElementById('lbl-pdf').textContent = d.ui.savePdf;
+      document.getElementById('lbl-overview').textContent = d.ui.slidesBtn;
+      document.getElementById('lbl-prev').textContent = d.ui.prev;
+      document.getElementById('lbl-next').textContent = d.ui.next;
+      document.getElementById('nav-hint').textContent = d.ui.hint;
+
+      document.getElementById('slide-counter').textContent =
+        `${String(currentSlide + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+      document.getElementById('progress-bar').style.width = `${((currentSlide + 1) / total) * 100}%`;
+      document.getElementById('btn-prev').disabled = currentSlide === 0;
+      document.getElementById('btn-next').disabled = currentSlide === total - 1;
+
+      const container = document.getElementById('slide-content');
+      container.classList.remove('animate-slide');
+      void container.offsetWidth;
+      container.classList.add('animate-slide');
+      container.innerHTML = renderSingleSlideHTML(currentSlide, false);
+    }
+
+    function renderOverviewGrid() {
+      const d = deckData[currentLang];
+      document.getElementById('modal-title').textContent = d.ui.modalTitle;
+      document.getElementById('modal-subtitle').textContent = d.ui.modalSubtitle;
+      document.getElementById('overview-grid').innerHTML = d.slides.map((s, idx) => {
+        const active = idx === currentSlide;
+        return `
+          <button onclick="goToSlide(${idx})" class="text-left p-4 rounded-xl border transition-all cursor-pointer flex flex-col justify-between gap-2.5 ${active ? 'border-amber-500 bg-amber-50/50 ring-2 ring-amber-500/20' : 'border-slate-200 hover:border-slate-300 hover:bg-slate-50'}">
+            <div class="flex items-center justify-between gap-2 w-full">
+              <span class="font-mono-num text-xs font-bold px-2 py-0.5 rounded bg-slate-900 text-amber-400">${String(idx + 1).padStart(2, '0')}</span>
+              <span class="text-[10px] font-bold text-slate-500 uppercase truncate">${s.tag}</span>
+            </div>
+            <div>
+              <h4 class="font-bold text-sm text-slate-900 line-clamp-2 leading-snug">${s.title}</h4>
+              <p class="text-xs text-slate-500 mt-1 line-clamp-2">${s.subtitle}</p>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function headerBlock(s) {
+      return `
+        <div class="mb-5">
+          <div class="font-mono-num text-xs font-bold tracking-wider uppercase text-amber-700 mb-1">${s.tag}</div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight leading-tight">${s.title}</h2>
+          <p class="text-sm sm:text-base text-slate-600 mt-1 max-w-4xl leading-relaxed">${s.subtitle}</p>
+        </div>
+      `;
+    }
+
+    function renderSingleSlideHTML(slideIdx, isPrint = false) {
+      const d = deckData[currentLang];
+      const s = d.slides[slideIdx];
+
+      switch (slideIdx) {
+        // SLIDE 1: COVER
+        case 0:
+          return `
+            <div class="flex-1 flex flex-col justify-between bg-slate-950 text-white ${isPrint ? 'p-8 rounded-xl' : '-m-5 sm:-m-8 md:-m-10 p-6 sm:p-10 md:p-12 rounded-2xl'} relative overflow-hidden">
+              <div class="absolute -right-20 -top-20 w-80 h-80 rounded-full bg-amber-500/15 blur-3xl pointer-events-none"></div>
+              <div class="absolute -left-20 -bottom-20 w-80 h-80 rounded-full bg-emerald-500/15 blur-3xl pointer-events-none"></div>
+
+              <div class="relative z-10 flex flex-wrap items-center justify-between gap-3">
+                <span class="font-mono-num text-xs font-bold tracking-widest uppercase px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30">
+                  ${s.tag}
+                </span>
+                <div class="flex flex-wrap gap-2">
+                  ${s.meta.map(m => `
+                    <span class="text-xs px-3 py-1 rounded-lg bg-slate-900 border border-slate-800 text-slate-300">
+                      <strong class="text-slate-400 font-medium">${m.label}:</strong> ${m.value}
+                    </span>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div class="relative z-10 my-6 max-w-4xl">
+                <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.12] text-white">
+                  ${s.title}
+                </h1>
+                <p class="text-base sm:text-xl text-slate-300 mt-4 leading-relaxed max-w-3xl">
+                  ${s.subtitle}
+                </p>
+              </div>
+
+              <div class="relative z-10 p-5 sm:p-6 rounded-2xl bg-slate-900/90 border border-amber-500/30">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div>
+                    <div class="font-mono-num text-xs font-bold tracking-widest text-amber-400 mb-1.5">${s.coreBoxTitle}</div>
+                    <p class="text-sm sm:text-base text-slate-200 leading-relaxed">${s.coreProposal}</p>
+                  </div>
+                  ${!isPrint ? `
+                    <button onclick="nextSlide()" class="shrink-0 px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs sm:text-sm transition cursor-pointer shadow-lg">
+                      ${d.ui.startBtn}
+                    </button>
+                  ` : ''}
+                </div>
+              </div>
+            </div>
+          `;
+
+        // SLIDE 2: STRATEGIC CONTEXT & CORE THESIS
+        case 1:
+          return `
+            ${headerBlock(s)}
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-5">
+              ${s.cards.map((c, i) => `
+                <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-2xs">
+                  <span class="font-mono-num text-[11px] font-bold px-2.5 py-0.5 rounded-full ${i === 0 ? 'bg-indigo-50 text-indigo-700 border border-indigo-200' : 'bg-amber-50 text-amber-800 border border-amber-200'}">
+                    ${c.badge}
+                  </span>
+                  <h3 class="text-lg font-extrabold text-slate-900 mt-3">${c.title}</h3>
+                  <p class="text-sm text-slate-600 mt-2 leading-relaxed">${c.body}</p>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-5">
+              ${s.pillarsPreview.map((p, i) => `
+                <button onclick="goToSlide(4); activePillarIdx=${i}; renderDeck();" class="p-3 rounded-xl bg-slate-100 hover:bg-amber-50 border border-slate-200 hover:border-amber-300 text-xs sm:text-sm font-bold text-slate-800 text-left transition cursor-pointer">
+                  ${p}
+                </button>
+              `).join('')}
+            </div>
+
+            <div class="p-5 rounded-2xl bg-slate-900 text-white border border-slate-800 mt-auto">
+              <div class="font-mono-num text-xs font-bold tracking-widest text-emerald-400 mb-1">${s.thesisLabel}</div>
+              <p class="text-sm sm:text-base text-slate-100 leading-relaxed font-medium">${s.thesisText}</p>
+            </div>
+          `;
+
+        // SLIDE 3: RECOMMENDED HEADLINE TARGETS
+        case 2:
+          return `
+            ${headerBlock(s)}
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-5 flex-1 items-stretch">
+              ${s.targets.map((t, idx) => `
+                <div class="p-4 sm:p-5 rounded-2xl bg-white border ${idx < 3 ? 'border-amber-200' : 'border-emerald-200'} shadow-2xs flex flex-col justify-between">
+                  <div>
+                    <div class="text-xs font-extrabold uppercase tracking-wider ${idx < 3 ? 'text-amber-700' : 'text-emerald-700'}">${t.area}</div>
+                    <div class="font-mono-num text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">${t.metric}</div>
+                    <div class="text-xs font-bold text-slate-500 mt-0.5">${t.unit}</div>
+                    <p class="text-xs text-slate-700 mt-3 leading-relaxed">${t.detail}</p>
+                  </div>
+                  <div class="mt-4 pt-3 border-t border-slate-100 text-[11px] font-medium text-slate-600">
+                    ${t.why}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+            <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-950 font-medium">
+              ${s.calibrationNote}
+            </div>
+          `;
+
+        // SLIDE 4: CURRENT CHALLENGES & BUSINESS RISKS
+        case 3:
+          return `
+            ${headerBlock(s)}
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 flex-1">
+              ${s.challenges.map((ch, idx) => {
+                const selected = !isPrint && idx === activeChallengeIdx;
+                return `
+                  <div onclick="activeChallengeIdx=${idx}; renderDeck();" class="p-4 rounded-xl border transition-all cursor-pointer flex flex-col justify-between ${idx === 6 ? 'md:col-span-2' : ''} ${selected ? 'bg-slate-900 text-white border-slate-900 shadow-md' : 'bg-white hover:bg-slate-100/70 border-slate-200 text-slate-900'}">
+                    <div>
+                      <div class="flex items-center justify-between gap-2">
+                        <h3 class="font-extrabold text-sm ${selected ? 'text-amber-400' : 'text-slate-900'}">${ch.title}</h3>
+                      </div>
+                      <p class="text-xs mt-1.5 leading-relaxed ${selected ? 'text-slate-200' : 'text-slate-600'}">
+                        <strong class="${selected ? 'text-white' : 'text-slate-800'}">${d.ui.whatHappening}:</strong> ${ch.happening}
+                      </p>
+                    </div>
+                    <div class="mt-2.5 pt-2 border-t ${selected ? 'border-slate-700 text-rose-300' : 'border-slate-100 text-rose-700'} text-xs font-semibold">
+                      ⚠ ${d.ui.businessRisk}: ${ch.risk}
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `;
+
+        // SLIDE 5: THE 4 STRATEGIC PILLARS
+        case 4: {
+          const list = isPrint ? s.pillars : [s.pillars[activePillarIdx]];
+          return `
+            ${headerBlock(s)}
+            ${!isPrint ? `
+              <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 mb-5">
+                ${s.pillars.map((p, idx) => {
+                  const active = idx === activePillarIdx;
+                  return `
+                    <button onclick="activePillarIdx=${idx}; renderDeck();" class="py-3 px-4 rounded-xl text-xs sm:text-sm font-extrabold border transition-all cursor-pointer text-left ${active ? 'bg-slate-900 text-amber-400 border-slate-900 shadow-md' : 'bg-white hover:bg-slate-100 text-slate-700 border-slate-200'}">
+                      ${p.short}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            ` : ''}
+
+            <div class="space-y-4 flex-1 flex flex-col justify-between">
+              ${list.map(pil => `
+                <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-2xs flex-1 flex flex-col justify-between">
+                  <div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+                      <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">${pil.title}</h3>
+                      <span class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
+                        ${d.ui.primaryOutcome}: ${pil.outcome}
+                      </span>
+                    </div>
+
+                    <div class="mt-3 p-3 rounded-xl bg-amber-50/70 border border-amber-200 text-xs sm:text-sm text-slate-900">
+                      <strong class="text-amber-800 uppercase text-xs mr-1.5">${d.ui.objective}:</strong> ${pil.objective}
+                    </div>
+
+                    <div class="mt-3.5">
+                      <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">${d.ui.initiatives}</div>
+                      <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+                        ${pil.initiatives.map(ini => `
+                          <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 text-xs text-slate-800 leading-relaxed flex items-start gap-2">
+                            <span class="text-amber-600 font-bold">•</span>
+                            <span>${ini}</span>
+                          </div>
+                        `).join('')}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-4 pt-3 border-t border-slate-100">
+                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                      <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">${d.ui.cadence}</div>
+                      <div class="text-xs font-semibold text-slate-800 mt-0.5">${pil.cadence}</div>
+                    </div>
+                    <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+                      <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-700">${d.ui.kpis}</div>
+                      <div class="text-xs font-bold text-emerald-950 mt-0.5">${pil.kpis}</div>
+                    </div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          `;
+        }
+
+        // SLIDE 6: TIER EXPERIENCE & PRICING MATRIX
+        case 5:
+          return `
+            ${headerBlock(s)}
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 flex-1 items-stretch">
+              ${s.tiers.map((tr, idx) => {
+                const isTop = idx === 3;
+                const isPSE = idx === 2;
+                return `
+                  <div class="p-5 rounded-2xl border flex flex-col justify-between ${isTop ? 'bg-slate-900 text-white border-slate-900 shadow-lg' : isPSE ? 'bg-white border-amber-400 ring-2 ring-amber-400/20 shadow-sm' : 'bg-white border-slate-200'}">
+                    <div>
+                      <span class="font-mono-num text-[10px] font-bold px-2.5 py-0.5 rounded-full ${isTop ? 'bg-amber-500 text-slate-950' : isPSE ? 'bg-amber-100 text-amber-900' : 'bg-slate-100 text-slate-700'}">
+                        ${tr.tag}
+                      </span>
+                      <h3 class="text-lg font-extrabold mt-3 ${isTop ? 'text-white' : 'text-slate-900'}">${tr.name}</h3>
+                      <div class="font-mono-num text-2xl font-extrabold mt-1 ${isTop ? 'text-amber-400' : isPSE ? 'text-amber-700' : 'text-emerald-600'}">
+                        ${tr.price}
+                      </div>
+
+                      <div class="mt-4 pt-3 border-t ${isTop ? 'border-slate-800' : 'border-slate-100'} space-y-3 text-xs">
+                        <div>
+                          <div class="font-bold uppercase text-[10px] ${isTop ? 'text-slate-400' : 'text-slate-400'}">${d.ui.expectation}</div>
+                          <p class="mt-0.5 leading-relaxed ${isTop ? 'text-slate-200' : 'text-slate-700'}">${tr.expectation}</p>
+                        </div>
+                        <div>
+                          <div class="font-bold uppercase text-[10px] ${isTop ? 'text-slate-400' : 'text-slate-400'}">${d.ui.tone}</div>
+                          <p class="mt-0.5 font-semibold ${isTop ? 'text-amber-300' : 'text-indigo-700'}">${tr.tone}</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="mt-4 pt-3 border-t ${isTop ? 'border-slate-800' : 'border-slate-100'} text-xs">
+                      <div class="font-bold uppercase text-[10px] ${isTop ? 'text-emerald-400' : 'text-emerald-700'}">${d.ui.promise}</div>
+                      <p class="mt-1 leading-relaxed ${isTop ? 'text-slate-100' : 'text-slate-800'}">${tr.promise}</p>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `;
+
+        // SLIDE 7: WEBINAR-TO-PAID CONVERSION FUNNEL
+        case 6:
+          return `
+            ${headerBlock(s)}
+            <div class="grid grid-cols-1 md:grid-cols-5 gap-3.5 flex-1 items-stretch">
+              ${s.steps.map((st, idx) => `
+                <div class="p-4 rounded-2xl bg-white border ${idx === 1 || idx === 2 ? 'border-amber-300 bg-amber-50/20' : 'border-slate-200'} flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-center justify-between">
+                      <span class="font-mono-num text-[11px] font-bold px-2.5 py-0.5 rounded bg-slate-900 text-amber-400">${st.num}</span>
+                    </div>
+                    <h3 class="text-base font-extrabold text-slate-900 mt-3">${st.title}</h3>
+
+                    <div class="mt-3 space-y-2.5 text-xs">
+                      <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                        <span class="font-bold text-[10px] uppercase text-slate-400 block">${d.ui.audienceAct}</span>
+                        <span class="text-slate-800 mt-0.5 block">${st.audience}</span>
+                      </div>
+                      <div class="p-2.5 rounded-xl bg-indigo-50/50 border border-indigo-100">
+                        <span class="font-bold text-[10px] uppercase text-indigo-700 block">${d.ui.companyAct}</span>
+                        <span class="text-slate-800 mt-0.5 block">${st.company}</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="mt-3 pt-2.5 border-t border-slate-100 text-xs">
+                    <span class="font-bold text-[10px] uppercase text-emerald-700 block">${d.ui.convPurpose}</span>
+                    <span class="font-bold text-slate-900 mt-0.5 block">${st.purpose}</span>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          `;
+
+        // SLIDE 8: REFINED 8-STAGE DIGITAL SUBSCRIBER JOURNEY
+        case 7: {
+          const curSt = s.stages[activeJourneyIdx];
+          return `
+            ${headerBlock(s)}
+            ${!isPrint ? `
+              <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2 mb-5">
+                ${s.stages.map((st, idx) => {
+                  const active = idx === activeJourneyIdx;
+                  return `
+                    <button onclick="activeJourneyIdx=${idx}; renderDeck();" class="p-3 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between ${active ? 'bg-slate-900 text-white border-slate-900 shadow-md scale-[1.02]' : 'bg-white hover:bg-amber-50/60 text-slate-800 border-slate-200'}">
+                      <span class="font-mono-num text-[11px] font-bold ${active ? 'text-amber-400' : 'text-amber-700'}">${st.num}</span>
+                      <span class="text-xs font-bold leading-tight mt-1">${st.name}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+              <div class="p-6 rounded-2xl bg-white border border-slate-200 shadow-2xs flex-1 flex flex-col justify-between">
+                <div class="flex items-center gap-3 pb-4 border-b border-slate-100">
+                  <span class="font-mono-num text-sm font-bold px-3 py-1 rounded-lg bg-amber-500 text-slate-950">${curSt.num}</span>
+                  <h3 class="text-xl font-extrabold text-slate-900">${curSt.name}</h3>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-5 flex-1 items-stretch">
+                  <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
+                    <div class="text-xs font-extrabold uppercase tracking-wider text-indigo-700 mb-2">${d.ui.goalEmotion}</div>
+                    <p class="text-sm text-slate-800 leading-relaxed font-medium">${curSt.goal}</p>
+                  </div>
+                  <div class="p-5 rounded-xl bg-rose-50/70 border border-rose-200">
+                    <div class="text-xs font-extrabold uppercase tracking-wider text-rose-700 mb-2">${d.ui.mainRisk}</div>
+                    <p class="text-sm text-slate-800 leading-relaxed">${curSt.risk}</p>
+                  </div>
+                  <div class="p-5 rounded-xl bg-emerald-50/70 border border-emerald-200">
+                    <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 mb-2">${d.ui.recAction}</div>
+                    <p class="text-sm text-slate-900 font-semibold leading-relaxed">${curSt.action}</p>
+                  </div>
+                </div>
+              </div>
+            ` : `
+              <div class="grid grid-cols-2 gap-2.5">
+                ${s.stages.map(st => `
+                  <div class="p-3 rounded-xl bg-white border border-slate-200 text-xs">
+                    <div class="font-extrabold text-slate-900">${st.num}. ${st.name}</div>
+                    <div class="text-slate-600 mt-1">${st.goal}</div>
+                    <div class="text-rose-700 mt-1">⚠ ${st.risk}</div>
+                    <div class="text-emerald-800 font-semibold mt-1">✓ ${st.action}</div>
+                  </div>
+                `).join('')}
+              </div>
+            `}
+          `;
+        }
+
+        // SLIDE 9: ROADMAP & INITIATIVE PRIORITIZATION
+        case 8: {
+          const showRoadmap = isPrint || activeSlide9Tab === 'roadmap';
+          const showPriority = isPrint || activeSlide9Tab === 'priority';
+          return `
+            ${headerBlock(s)}
+            ${!isPrint ? `
+              <div class="flex flex-wrap gap-2.5 mb-5">
+                <button onclick="activeSlide9Tab='roadmap'; renderDeck();" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold border transition cursor-pointer ${activeSlide9Tab === 'roadmap' ? 'bg-slate-900 text-amber-400 border-slate-900' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'}">
+                  ${d.ui.roadmapTab}
+                </button>
+                <button onclick="activeSlide9Tab='priority'; renderDeck();" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold border transition cursor-pointer ${activeSlide9Tab === 'priority' ? 'bg-slate-900 text-amber-400 border-slate-900' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'}">
+                  ${d.ui.priorityTab}
+                </button>
+              </div>
+            ` : ''}
+
+            ${showRoadmap ? `
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 ${isPrint ? 'mb-4' : 'flex-1'}">
+                ${s.roadmap.map((rm, idx) => `
+                  <div class="p-4 rounded-2xl bg-white border ${idx < 3 ? 'border-amber-200' : 'border-emerald-200'} flex flex-col justify-between">
+                    <div>
+                      <span class="font-mono-num text-[11px] font-bold px-2.5 py-0.5 rounded ${idx < 3 ? 'bg-amber-500 text-slate-950' : 'bg-emerald-600 text-white'}">
+                        ${rm.period}
+                      </span>
+                      <h3 class="font-extrabold text-sm sm:text-base text-slate-900 mt-2">${rm.focus}</h3>
+                      <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${rm.actions}</p>
+                    </div>
+                    <div class="mt-3 pt-2 border-t border-slate-100 text-[11px] font-semibold text-emerald-800">
+                      ✓ ${rm.signal}
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
+
+            ${showPriority ? `
+              <div class="space-y-2.5 flex-1">
+                ${s.priorities.map(pr => `
+                  <div class="p-3.5 rounded-xl bg-white border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="sm:w-5/12">
+                      <div class="font-extrabold text-sm text-slate-900">${pr.name}</div>
+                      <div class="text-xs text-slate-600 mt-0.5">${pr.why}</div>
+                    </div>
+                    <div class="sm:w-3/12 flex items-center gap-2 text-xs">
+                      <span class="px-2.5 py-1 rounded-lg bg-slate-100 font-semibold text-slate-700">${d.ui.impactLbl}: ${pr.impact}</span>
+                      <span class="px-2.5 py-1 rounded-lg bg-slate-100 font-semibold text-slate-700">${d.ui.effortLbl}: ${pr.effort}</span>
+                    </div>
+                    <div class="sm:w-4/12 flex items-center gap-3">
+                      <div class="flex-1 bg-slate-200 h-2.5 rounded-full overflow-hidden">
+                        <div class="h-full rounded-full ${pr.score >= 9 ? 'bg-amber-500' : pr.score >= 8 ? 'bg-emerald-600' : 'bg-slate-600'}" style="width: ${pr.score * 10}%"></div>
+                      </div>
+                      <span class="font-mono-num text-sm font-extrabold text-slate-900 w-10 text-right">${pr.score}/10</span>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
+          `;
+        }
+
+        // SLIDE 10: OPERATIONS SCHEMA, MEASUREMENT FRAMEWORK & RISKS
+        case 9:
+          return `
+            ${headerBlock(s)}
+            ${!isPrint ? `
+              <div class="flex flex-wrap gap-2 mb-5">
+                <button onclick="activeSlide10Tab='schema'; renderDeck();" class="px-3.5 py-2 rounded-xl text-xs font-extrabold border transition cursor-pointer ${activeSlide10Tab === 'schema' ? 'bg-slate-900 text-amber-400 border-slate-900' : 'bg-white text-slate-700 border-slate-200'}">
+                  ${d.ui.schemaTab}
+                </button>
+                <button onclick="activeSlide10Tab='kpi'; renderDeck();" class="px-3.5 py-2 rounded-xl text-xs font-extrabold border transition cursor-pointer ${activeSlide10Tab === 'kpi' ? 'bg-slate-900 text-amber-400 border-slate-900' : 'bg-white text-slate-700 border-slate-200'}">
+                  ${d.ui.kpiTab}
+                </button>
+                <button onclick="activeSlide10Tab='risk'; renderDeck();" class="px-3.5 py-2 rounded-xl text-xs font-extrabold border transition cursor-pointer ${activeSlide10Tab === 'risk' ? 'bg-slate-900 text-amber-400 border-slate-900' : 'bg-white text-slate-700 border-slate-200'}">
+                  ${d.ui.riskTab}
+                </button>
+              </div>
+            ` : ''}
+
+            ${(isPrint || activeSlide10Tab === 'schema') ? `
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 ${isPrint ? 'mb-3' : 'flex-1'}">
+                ${s.schema.map((sc, i) => `
+                  <div class="p-4 rounded-xl bg-white border border-slate-200 ${i === 6 ? 'sm:col-span-2' : ''}">
+                    <div class="font-mono-num text-[11px] font-bold text-amber-700">0${i + 1}</div>
+                    <h4 class="font-extrabold text-sm text-slate-900 mt-1">${sc.field}</h4>
+                    <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${sc.purpose}</p>
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
+
+            ${(!isPrint && activeSlide10Tab === 'kpi') ? `
+              <div class="flex-1 flex flex-col justify-between gap-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                  ${s.kpis.map(k => `
+                    <div class="p-4 rounded-xl bg-white border border-slate-200">
+                      <div class="text-[11px] font-extrabold uppercase text-amber-700">${k.cat}</div>
+                      <div class="text-sm font-extrabold text-slate-900 mt-1">${k.primary}</div>
+                      <div class="text-xs text-slate-600 mt-1">${k.secondary}</div>
+                      <div class="text-[11px] font-semibold text-emerald-700 mt-2 pt-2 border-t border-slate-100">${k.source}</div>
+                    </div>
+                  `).join('')}
+                </div>
+                <div class="p-4 rounded-xl bg-slate-900 text-slate-100 text-xs sm:text-sm leading-relaxed">
+                  ${s.cadenceNote}
+                </div>
+              </div>
+            ` : ''}
+
+            ${(!isPrint && activeSlide10Tab === 'risk') ? `
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 flex-1">
+                ${s.risks.map(r => `
+                  <div class="p-4 rounded-xl bg-white border border-slate-200 flex flex-col justify-between">
+                    <div>
+                      <div class="font-extrabold text-sm text-rose-700">⚠ ${r.risk}</div>
+                      <div class="text-xs text-slate-500 mt-1">${r.why}</div>
+                    </div>
+                    <div class="mt-2.5 pt-2 border-t border-slate-100 text-xs font-semibold text-emerald-800">
+                      ✓ ${r.mitigation}
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
+          `;
+
+        // SLIDE 11: COMMUNICATION PLAYBOOK, TIERED ONBOARDING & NEXT STEPS
+        case 10: {
+          const isComms = activeSlide11Tab === 'comms';
+          const isOnboard = activeSlide11Tab === 'onboarding';
+          const activeList = isComms ? s.comms : s.onboarding;
+          const activeDoc = activeList[activeDocItemIdx] || activeList[0];
+
+          return `
+            ${headerBlock(s)}
+            ${!isPrint ? `
+              <div class="flex flex-wrap gap-2 mb-4">
+                <button onclick="activeSlide11Tab='comms'; activeDocItemIdx=0; renderDeck();" class="px-3.5 py-2 rounded-xl text-xs font-extrabold border transition cursor-pointer ${isComms ? 'bg-slate-900 text-amber-400 border-slate-900' : 'bg-white text-slate-700 border-slate-200'}">
+                  ${d.ui.commTab}
+                </button>
+                <button onclick="activeSlide11Tab='onboarding'; activeDocItemIdx=0; renderDeck();" class="px-3.5 py-2 rounded-xl text-xs font-extrabold border transition cursor-pointer ${isOnboard ? 'bg-slate-900 text-amber-400 border-slate-900' : 'bg-white text-slate-700 border-slate-200'}">
+                  ${d.ui.onboardTab}
+                </button>
+                <button onclick="activeSlide11Tab='nextSteps'; renderDeck();" class="px-3.5 py-2 rounded-xl text-xs font-extrabold border transition cursor-pointer ${activeSlide11Tab === 'nextSteps' ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-slate-700 border-slate-200'}">
+                  ${d.ui.nextStepsTab}
+                </button>
+              </div>
+            ` : ''}
+
+            ${(!isPrint && (isComms || isOnboard)) ? `
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 mb-4">
+                ${activeList.map((item, idx) => {
+                  const sel = idx === activeDocItemIdx;
+                  const lbl = isComms ? item.label : item.tier;
+                  return `
+                    <button onclick="activeDocItemIdx=${idx}; renderDeck();" class="p-3 rounded-xl text-xs font-extrabold border text-left transition cursor-pointer ${sel ? 'bg-amber-50 border-amber-500 text-slate-950 ring-2 ring-amber-400/20' : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-100'}">
+                      ${lbl}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+
+              <div class="p-5 sm:p-6 rounded-2xl bg-white border border-slate-200 flex-1 flex flex-col justify-between">
+                <div>
+                  <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">${d.ui.subjectLbl}</div>
+                  <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mt-0.5 pb-3 border-b border-slate-100">${activeDoc.subject}</h3>
+
+                  <div class="mt-4">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">${d.ui.bodyLbl}</div>
+                    <div class="p-4 sm:p-5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 leading-relaxed">
+                      “${activeDoc.body}”
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mt-4 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm text-emerald-950">
+                  <strong class="uppercase text-xs text-emerald-800 mr-1.5">${d.ui.purposeLbl}:</strong> ${activeDoc.purpose}
+                </div>
+              </div>
+            ` : ''}
+
+            ${(isPrint || activeSlide11Tab === 'nextSteps') ? `
+              <div class="space-y-3 flex-1">
+                ${s.nextSteps.map(ns => `
+                  <div class="p-4 rounded-xl bg-white border border-slate-200 flex items-start gap-3.5">
+                    <span class="font-mono-num text-xs font-extrabold px-2.5 py-1 rounded-lg bg-slate-900 text-amber-400 shrink-0 mt-0.5">${ns.num}</span>
+                    <div>
+                      <h4 class="font-extrabold text-sm sm:text-base text-slate-900">${ns.title}</h4>
+                      <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">${ns.desc}</p>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
+          `;
+        }
+      }
+    }
+
+    function buildPrintSlides() {
+      const total = deckData[currentLang].slides.length;
+      const printEl = document.getElementById('print-container');
+      let allHtml = '';
+      for (let i = 0; i < total; i++) {
+        allHtml += `<div class="print-page">${renderSingleSlideHTML(i, true)}</div>`;
+      }
+      printEl.innerHTML = allHtml;
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      setLanguage('en');
+    });
+  </script>
+</body>
+</html>
