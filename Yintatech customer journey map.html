@@ -1,0 +1,2287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer Journey Map: E-Commerce Marketplace Customer Experience</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+SC:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #E2E8F0;
+      color: #0F172A;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, .font-heading {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans SC', sans-serif;
+    }
+    .font-mono-num {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .slide-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .slide-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .slide-scroll::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    .slide-scroll::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-slide {
+      animation: fadeSlide 0.22s ease-out forwards;
+    }
+
+    /* Clean Landscape PDF Export */
+    #print-container { display: none; }
+    @media print {
+      @page {
+        size: landscape;
+        margin: 0.35in;
+      }
+      body {
+        background: #FFFFFF !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      header, main, footer, #overview-modal {
+        display: none !important;
+      }
+      #print-container {
+        display: block !important;
+      }
+      .print-page {
+        page-break-after: always;
+        break-after: page;
+        background: #F8FAFC;
+        border: 1px solid #CBD5E1;
+        border-radius: 16px;
+        padding: 26px 32px;
+        margin-bottom: 16px;
+        min-height: 6.8in;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .print-page:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+  <!-- TOP EXECUTIVE TOOLBAR -->
+  <header class="sticky top-0 z-30 bg-slate-900 text-white border-b border-slate-800 px-4 sm:px-6 py-3 shadow-md">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <!-- Deck Identity -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-teal-500 text-slate-950 flex items-center justify-center font-extrabold text-xs tracking-tight shrink-0 shadow-sm">
+          CX·10
+        </div>
+        <div class="truncate">
+          <div class="flex items-center gap-2">
+            <span id="hdr-badge" class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-teal-500/20 text-teal-300 border border-teal-400/30">
+              E-COMMERCE CX
+            </span>
+            <span id="hdr-title" class="text-sm font-bold text-slate-100 truncate">
+              Customer Journey Map: E-Commerce Marketplace CX
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Controls: Language Switcher + Save PDF + Overview + Fullscreen -->
+      <div class="flex items-center gap-2 sm:gap-2.5 ml-auto">
+        <!-- Trilingual Toggle -->
+        <div class="inline-flex items-center bg-slate-950 p-1 rounded-full border border-slate-700" role="group" aria-label="Language Switcher">
+          <button onclick="setLanguage('en')" id="lang-btn-en" class="px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer">EN</button>
+          <button onclick="setLanguage('id')" id="lang-btn-id" class="px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer">ID</button>
+          <button onclick="setLanguage('zh')" id="lang-btn-zh" class="px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer">中文</button>
+        </div>
+
+        <!-- Export / Print PDF -->
+        <button onclick="exportPDF()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-teal-500 hover:bg-teal-400 text-slate-950 transition cursor-pointer shadow-xs" title="Save all slides as PDF in current language">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+          </svg>
+          <span id="lbl-pdf" class="hidden md:inline">Save PDF</span>
+        </button>
+
+        <!-- Slide Overview Modal Trigger -->
+        <button onclick="toggleOverview(true)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer">
+          <svg class="w-3.5 h-3.5 text-teal-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+          </svg>
+          <span id="lbl-overview" class="hidden sm:inline">Slides</span>
+        </button>
+
+        <!-- Fullscreen Toggle -->
+        <button onclick="toggleFullscreen()" class="inline-flex items-center justify-center p-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer" title="Toggle Fullscreen">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN PRESENTATION STAGE -->
+  <main id="presentation-stage" class="flex-1 flex items-center justify-center p-3 sm:p-6 md:p-8">
+    <div id="slide-viewport" class="w-full max-w-6xl bg-[#F8FAFC] rounded-2xl shadow-xl border border-slate-300/80 overflow-hidden min-h-[560px] lg:min-h-[630px] flex flex-col justify-between">
+      <div id="slide-content" class="flex-1 flex flex-col p-5 sm:p-8 md:p-10 slide-scroll overflow-y-auto animate-slide"></div>
+    </div>
+  </main>
+
+  <!-- BOTTOM NAVIGATION CONTROLS -->
+  <footer class="sticky bottom-0 z-20 bg-white/95 backdrop-blur border-t border-slate-300 px-4 sm:px-6 py-3">
+    <div class="max-w-6xl mx-auto flex flex-col gap-2">
+      <!-- Clickable Progress Track -->
+      <div class="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden cursor-pointer" onclick="handleProgressClick(event)">
+        <div id="progress-bar" class="bg-teal-600 h-full transition-all duration-300 rounded-full" style="width: 9.09%"></div>
+      </div>
+
+      <div class="flex items-center justify-between gap-4">
+        <button onclick="prevSlide()" id="btn-prev" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 disabled:opacity-40 disabled:pointer-events-none text-slate-800 transition cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path>
+          </svg>
+          <span id="lbl-prev">Previous</span>
+        </button>
+
+        <div class="flex items-center gap-3">
+          <span id="slide-counter" class="font-mono-num text-xs sm:text-sm font-bold text-slate-900 bg-slate-100 px-3.5 py-1 rounded-lg border border-slate-300">
+            01 / 11
+          </span>
+          <span id="nav-hint" class="hidden sm:inline text-xs text-slate-500">
+            Use ← → keys or swipe
+          </span>
+        </div>
+
+        <button onclick="nextSlide()" id="btn-next" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 hover:bg-slate-800 disabled:opacity-40 disabled:pointer-events-none text-white transition cursor-pointer">
+          <span id="lbl-next">Next</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SLIDE INDEX OVERVIEW MODAL -->
+  <div id="overview-modal" class="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs hidden flex items-center justify-center p-4 sm:p-6">
+    <div class="bg-white rounded-2xl max-w-5xl w-full max-h-[88vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+        <div>
+          <h3 id="modal-title" class="text-lg font-extrabold text-slate-900">Deck Index (11 Slides)</h3>
+          <p id="modal-subtitle" class="text-xs text-slate-500">Select any slide card to jump directly</p>
+        </div>
+        <button onclick="toggleOverview(false)" class="p-2 rounded-xl hover:bg-slate-200 text-slate-600 hover:text-slate-900 transition cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <div id="overview-grid" class="p-6 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 slide-scroll"></div>
+    </div>
+  </div>
+
+  <!-- PRINT EXPORT CONTAINER -->
+  <div id="print-container"></div>
+
+  <script>
+    // =========================================================================
+    // TRILINGUAL CONTENT DICTIONARY (EN / ID / ZH) — 100% DOCUMENT 2 COVERAGE
+    // =========================================================================
+    const deckData = {
+      en: {
+        ui: {
+          headerBadge: "E-COMMERCE CX",
+          headerTitle: "Customer Journey Map: E-Commerce Marketplace CX",
+          savePdf: "Save PDF",
+          slidesBtn: "Slides",
+          prev: "Previous",
+          next: "Next",
+          hint: "Use ← → keys or swipe",
+          modalTitle: "Presentation Index (11 Slides)",
+          modalSubtitle: "Click any slide card to navigate immediately",
+          startBtn: "Explore CX Map →",
+          clickCurvePrompt: "Click any node on the curve below to inspect stage emotion, touchpoint & primary risk:",
+          emotionLbl: "Customer Emotion",
+          touchpointLbl: "Key Touchpoint",
+          riskLbl: "Main Risk",
+          goalLbl: "Customer Goal",
+          touchpointsLbl: "Touchpoints",
+          actionsLbl: "Customer Actions",
+          feelingsLbl: "Customer Feelings",
+          painLbl: "Pain Points",
+          csActionLbl: "Recommended CS / Company Actions",
+          tblStage: "Stage",
+          tblTouchpoints: "Core Touchpoints",
+          tblFriction: "Primary Friction / Pain Points",
+          tblCsAction: "Standard CS Action",
+          filterAll: "All (11)",
+          filterPre: "Pre-Purchase (3)",
+          filterFulfill: "Fulfillment & Transit (3)",
+          filterSupport: "Inspection & Support (4)",
+          filterPost: "Post-Purchase (1)",
+          issueLbl: "Recurring Issue",
+          improvLbl: "Recommended Operational Improvement",
+          evidenceTitle: "Mandatory 4-Point Evidence Checklist (Root-Cause Triage)",
+          rootCauseNote: "Use collected evidence to pinpoint whether the defect stems from Warehouse, Courier, Supplier, or Listing.",
+          riskCol: "Risk Point",
+          whyCol: "Why It Matters",
+          actionCol: "Suggested Action",
+          toneBadgeLbl: "Recommended Tone",
+          approachLbl: "Operational Approach & Guardrails",
+          templateLbl: "Ready-to-Use CS Response Template",
+          closingTitle: "Handover Executive Takeaway"
+        },
+        slides: [
+          // SLIDE 1: COVER SLIDE
+          {
+            tag: "OPERATIONAL HANDOVER REFERENCE DOCUMENT",
+            title: "Customer Journey Map: E-Commerce Marketplace Customer Experience",
+            subtitle: "From Pre-Purchase Inquiry to After-Sales Support — Standardizing Touchpoints, Triage & CS Resolution",
+            pills: [
+              { label: "Global Marketplaces", value: "Amazon • TikTok Shop • Shein" },
+              { label: "Multi-Carrier Logistics", value: "DHL • DPD • FedEx • UPS • EVRi • Yodel • XDP" },
+              { label: "End-to-End Scope", value: "10 Lifecycle Stages • 11 Touchpoints" }
+            ],
+            flowLabel: "MAIN JOURNEY FLOW",
+            flowSteps: [
+              "Awareness", "Consideration", "Purchase", "Order Processing", "Shipping",
+              "Delivery", "Product Check", "Support Request", "Resolution", "Loyalty"
+            ]
+          },
+          // SLIDE 2: EXECUTIVE PURPOSE & CORE CX THESIS
+          {
+            tag: "01 • HANDOVER PURPOSE & SYSTEMIC DIAGNOSIS",
+            title: "Customer Support Begins Before a Ticket Is Opened",
+            subtitle: "Synthesized from recurring marketplace support cases across pre-purchase inquiries, courier exceptions, and post-delivery disputes.",
+            purposeCard: {
+              badge: "DOCUMENT PURPOSE",
+              title: "Operational Reference for Consistent CS Execution",
+              body: "This customer journey map was created as a practical handover reference based on recurring marketplace support cases. It aligns the team on customer expectations, emotional shifts, operational pain points, and standardized CS responses from initial product discovery through post-purchase loyalty."
+            },
+            thesisBanner: "CORE CX INSIGHT: Many customer complaints are not caused by product defects alone—they originate from five upstream operational gaps across listing clarity, platform rules, warehouse sync, courier transit, and supplier response speed.",
+            sourcesTitle: "5 Systemic Friction Sources Driving Preventable Complaints",
+            sources: [
+              { num: "01", title: "Unclear Product Listings", desc: "Missing size, compatibility, material, or quantity details spark wrong expectations before checkout." },
+              { num: "02", title: "Marketplace Platform Limits", desc: "Buyers expect sellers to cancel orders or refund manually where platform policy restricts action." },
+              { num: "03", title: "Warehouse & Stock Delays", desc: "Delayed tracking generation or sudden out-of-stock items trigger early post-payment anxiety." },
+              { num: "04", title: "Courier Transit Exceptions", desc: "Carrier delays, invalid addresses, pickup points, and multi-parcel splits confuse buyers." },
+              { num: "05", title: "Slow Supplier & Weak Closing", desc: "Delayed replacement part confirmation and cold ticket closings turn solved cases into bad reviews." }
+            ]
+          },
+          // SLIDE 3: INTERACTIVE EMOTION & FRICTION CURVE (SVG VISUAL MAP)
+          {
+            tag: "02 • VISUAL JOURNEY & SENTIMENT CURVE",
+            title: "End-to-End Customer Emotion & Friction Curve",
+            subtitle: "Visualizing buyer sentiment peaks and operational risk valleys across all ten marketplace stages.",
+            nodes: [
+              { num: "01", name: "Awareness", action: "Discover product", touchpoint: "Search / ads", emotion: "Curious", risk: "Unclear listing", score: 68 },
+              { num: "02", name: "Consideration", action: "Check details", touchpoint: "Listing / reviews", emotion: "Cautious", risk: "Incomplete details", score: 52 },
+              { num: "03", name: "Purchase", action: "Place order", touchpoint: "Checkout", emotion: "Hopeful", risk: "Wrong variant", score: 50 },
+              { num: "04", name: "Processing", action: "Order prepared", touchpoint: "Order status", emotion: "Anxious", risk: "No tracking update", score: 62 },
+              { num: "05", name: "Shipping", action: "Track package", touchpoint: "Courier tracking", emotion: "Worried", risk: "Courier exception", score: 80 },
+              { num: "06", name: "Delivery", action: "Receive item", touchpoint: "Doorstep / pickup", emotion: "Relieved / confused", risk: "Missing package", score: 88 },
+              { num: "07", name: "Check", action: "Open / assemble", touchpoint: "Manual / SKU label", emotion: "Excited / disappointed", risk: "Damage / missing parts", score: 78 },
+              { num: "08", name: "Support", action: "Report issue", touchpoint: "Chat / dispute", emotion: "Frustrated", risk: "Incomplete evidence", score: 58 },
+              { num: "09", name: "Resolve", action: "Resolve case", touchpoint: "Refund system", emotion: "Relieved / upset", risk: "Policy limitations", score: 46 },
+              { num: "10", name: "Loyalty", action: "Review / buy again", touchpoint: "Review / coupon", emotion: "Reassured", risk: "Weak follow-up", score: 54 }
+            ]
+          },
+          // SLIDE 4: INTERACTIVE 10-STAGE JOURNEY DEEP-DIVE EXPLORER
+          {
+            tag: "03 • COMPLETE 10-STAGE OPERATIONAL BREAKDOWN",
+            title: "Interactive 10-Stage Journey Deep-Dive Explorer",
+            subtitle: "Select any stage (01–10) to inspect all six operational dimensions: Goal, Touchpoints, Actions, Feelings, Pain Points, and CS Actions.",
+            stages: [
+              {
+                num: "01",
+                name: "Awareness",
+                goal: "Find a product that matches their needs.",
+                touchpoints: "Marketplace search; TikTok Shop; Amazon; Shein; ads; product listing; product photos/videos.",
+                actions: "Discovers product through search, recommendation, ads, or browsing.",
+                feelings: "Curious and interested",
+                pain: "Unclear product title or image; low brand trust; customer may not fully understand product details.",
+                csAction: "Keep listing accurate; use clear photos; make title, size, quantity, and compatibility easy to understand."
+              },
+              {
+                num: "02",
+                name: "Consideration / Pre-Purchase",
+                goal: "Confirm product details before buying.",
+                touchpoints: "Product page; description; reviews; Q&A; customer chat.",
+                actions: "Asks about size, compatibility, color, material, quantity, stock, delivery time, or function.",
+                feelings: "Interested but cautious",
+                pain: "Incomplete listing information; unclear compatibility; customer may not mention exact item or SKU.",
+                csAction: "Ask clarifying questions; check SKU/listing; provide clear answers; avoid overpromising."
+              },
+              {
+                num: "03",
+                name: "Purchase / Checkout",
+                goal: "Place an order smoothly.",
+                touchpoints: "Marketplace checkout; payment method; coupon/promo page; order page.",
+                actions: "Selects item/variant, applies coupon, enters address, and completes payment.",
+                feelings: "Hopeful and expecting a smooth process",
+                pain: "Wrong item/variant selected; incorrect address; coupon issue; cancellation after payment.",
+                csAction: "Guide customer based on platform flow; explain cancellation limits; ask customer to cancel from their side if required."
+              },
+              {
+                num: "04",
+                name: "Order Processing",
+                goal: "Know the order is being prepared and shipped.",
+                touchpoints: "Seller center; warehouse system; order status; tracking generation.",
+                actions: "Waits for tracking update or asks when the order will ship.",
+                feelings: "Impatient or anxious if there is no update",
+                pain: "Tracking not generated immediately; item out of stock; warehouse/system delay.",
+                csAction: "Give clear order status; provide realistic timeline; escalate to warehouse/internal team if needed."
+              },
+              {
+                num: "05",
+                name: "Shipping / In Transit",
+                goal: "Receive the package within estimated delivery time.",
+                touchpoints: "Marketplace tracking; courier tracking; DPD; DHL; FedEx; UPS; Yodel; EVRi; XDP.",
+                actions: "Checks tracking and contacts CS if there is delay or exception.",
+                feelings: "Worried or frustrated if delayed",
+                pain: "Unclear tracking; delay; invalid address; customer unavailable; pickup point; courier exception.",
+                csAction: "Explain tracking in simple language; provide standard delivery timeframe; advise carrier contact if needed; escalate courier inquiry when possible."
+              },
+              {
+                num: "06",
+                name: "Delivery",
+                goal: "Receive the package safely and completely.",
+                touchpoints: "Courier delivery; doorstep; pickup location; delivery confirmation.",
+                actions: "Receives package or sees tracking marked as delivered.",
+                feelings: "Relieved, confused, or worried",
+                pain: "Marked delivered but not received; damaged box; partial package received; multi-package confusion.",
+                csAction: "Check tracking; confirm if another package is still in transit; request packaging photos if damaged; advise customer to check surrounding area if appropriate."
+              },
+              {
+                num: "07",
+                name: "Product Check / Assembly",
+                goal: "Confirm item is correct, complete, and usable.",
+                touchpoints: "Package; product parts; manual; SKU label; assembly process; customer chat.",
+                actions: "Opens package, checks parts, assembles, or starts using product.",
+                feelings: "Excited first, disappointed if issue appears",
+                pain: "Missing parts; damaged item; wrong item; missing manual; size mismatch; assembly difficulty.",
+                csAction: "Apologize sincerely; request photos/videos; ask for SKU label and part number; validate issue before solution."
+              },
+              {
+                num: "08",
+                name: "Support Request / Complaint",
+                goal: "Get fast and fair assistance.",
+                touchpoints: "Customer chat; return/refund request; marketplace dispute; review section.",
+                actions: "Reports issue, sends evidence, opens return/refund request, or leaves review.",
+                feelings: "Frustrated, disappointed, sometimes angry",
+                pain: "Customer may request full refund immediately; evidence incomplete; platform flow may limit partial refund or seller action.",
+                csAction: "Show empathy; explain process clearly; request complete evidence; review case carefully; offer suitable solution."
+              },
+              {
+                num: "09",
+                name: "Resolution",
+                goal: "Receive a fair solution.",
+                touchpoints: "Platform refund system; replacement shipment; coupon; supplier confirmation.",
+                actions: "Accepts or negotiates refund, replacement, part replacement, coupon, or return.",
+                feelings: "Relieved if fair; upset if slow or compensation feels low",
+                pain: "Refund must return to original payment; partial refund may need return request closure; replacement parts may take time.",
+                csAction: "Explain options clearly; avoid overpromising; provide timeline; coordinate with internal/supplier team."
+              },
+              {
+                num: "10",
+                name: "Post-Purchase / Loyalty",
+                goal: "Feel reassured after the issue is resolved.",
+                touchpoints: "Final chat; review update; repeat purchase; coupon follow-up.",
+                actions: "Confirms issue solved, gives feedback, updates review, or asks future purchase questions.",
+                feelings: "Appreciated, reassured, or still cautious",
+                pain: "Poor closing may leave customer dissatisfied; unresolved follow-up can lead to bad review.",
+                csAction: "Thank customer; reassure them; provide warm closing; invite future contact if assistance is needed."
+              }
+            ]
+          },
+          // SLIDE 5: PRE-PURCHASE TO TRANSIT MATRIX (STAGES 1-5)
+          {
+            tag: "03A • QUICK-REFERENCE OPERATIONAL MATRIX (PART 1)",
+            title: "Pre-Purchase to Transit Operational Matrix (Stages 1–5)",
+            subtitle: "Side-by-side reference covering discovery, pre-sale Q&A, checkout, warehouse fulfillment, and carrier transit.",
+            rows: [
+              {
+                stage: "1. Awareness",
+                touchpoints: "Marketplace search, TikTok Shop, Amazon, Shein, ads, photos/videos",
+                friction: "Unclear product title or image; low brand trust; incomplete understanding of details",
+                csAction: "Keep listing accurate; use clear photos; make title, size, quantity & compatibility easy to understand"
+              },
+              {
+                stage: "2. Consideration",
+                touchpoints: "Product page, description, reviews, Q&A, customer chat",
+                friction: "Incomplete listing info; unclear compatibility; buyer omits exact item or SKU",
+                csAction: "Ask clarifying questions; check SKU/listing; provide clear answers; avoid overpromising"
+              },
+              {
+                stage: "3. Purchase",
+                touchpoints: "Marketplace checkout, payment method, coupon/promo page, order page",
+                friction: "Wrong variant selected; incorrect address; coupon issue; cancellation after payment",
+                csAction: "Guide buyer via platform flow; explain cancellation limits; ask customer to cancel on their side if required"
+              },
+              {
+                stage: "4. Order Processing",
+                touchpoints: "Seller center, warehouse system, order status, tracking generation",
+                friction: "Tracking not generated immediately; item out of stock; warehouse/system delay",
+                csAction: "Give clear order status; provide realistic timeline; escalate to warehouse/internal team if needed"
+              },
+              {
+                stage: "5. Shipping / Transit",
+                touchpoints: "Marketplace tracking, DPD, DHL, FedEx, UPS, Yodel, EVRi, XDP",
+                friction: "Unclear tracking; delay; invalid address; buyer unavailable; pickup point; courier exception",
+                csAction: "Explain tracking simply; give standard delivery timeframe; advise carrier contact or escalate inquiry"
+              }
+            ]
+          },
+          // SLIDE 6: DELIVERY TO POST-PURCHASE MATRIX (STAGES 6-10)
+          {
+            tag: "03B • QUICK-REFERENCE OPERATIONAL MATRIX (PART 2)",
+            title: "Delivery to Post-Purchase Operational Matrix (Stages 6–10)",
+            subtitle: "Side-by-side reference covering doorstep delivery, unboxing inspection, complaint triage, resolution, and loyalty.",
+            rows: [
+              {
+                stage: "6. Delivery",
+                touchpoints: "Courier delivery, doorstep, pickup location, delivery confirmation",
+                friction: "Marked delivered but not received; damaged box; partial parcel; multi-package confusion",
+                csAction: "Check tracking; confirm if another parcel is in transit; request box photos if damaged; check surroundings"
+              },
+              {
+                stage: "7. Product Check",
+                touchpoints: "Package, product parts, manual, SKU label, assembly, customer chat",
+                friction: "Missing parts; damaged or wrong item; missing manual; size mismatch; assembly difficulty",
+                csAction: "Apologize sincerely; request photos/videos; ask for SKU label & part number; validate before solution"
+              },
+              {
+                stage: "8. Support Request",
+                touchpoints: "Customer chat, return/refund request, marketplace dispute, review section",
+                friction: "Demands immediate full refund; incomplete evidence; platform limits partial refund/seller action",
+                csAction: "Show empathy; explain process clearly; request complete evidence; review case & offer suitable solution"
+              },
+              {
+                stage: "9. Resolution",
+                touchpoints: "Platform refund system, replacement shipment, coupon, supplier confirmation",
+                friction: "Refund must return to original payment; partial refund needs return closure; replacement parts take time",
+                csAction: "Explain options clearly; avoid overpromising; provide timeline; coordinate with internal/supplier team"
+              },
+              {
+                stage: "10. Loyalty",
+                touchpoints: "Final chat, review update, repeat purchase, coupon follow-up",
+                friction: "Poor closing leaves dissatisfaction; unresolved follow-up leads to bad review",
+                csAction: "Thank customer; reassure them; provide warm closing; invite future contact if assistance is needed"
+              }
+            ]
+          },
+          // SLIDE 7: 11 CRITICAL MARKETPLACE TOUCHPOINTS MAP
+          {
+            tag: "04 • TOUCHPOINT ARCHITECTURE",
+            title: "11 Critical Marketplace Touchpoints Map",
+            subtitle: "Filter by journey phase to inspect every customer interaction point and operational control requirement.",
+            touchpoints: [
+              { name: "Product Listing", phase: "pre", stage: "Awareness / Consideration", note: "Product title, photos, size, quantity, material, and compatibility must be clear." },
+              { name: "Product Reviews", phase: "pre", stage: "Consideration", note: "Reviews strongly influence customer expectations before purchase." },
+              { name: "Customer Chat", phase: "support", stage: "Pre-Purchase / Support", note: "Used for product questions, order issues, delivery concerns, and complaints." },
+              { name: "Checkout Page", phase: "pre", stage: "Purchase", note: "Customer selects item, variant, coupon, address, and payment method." },
+              { name: "Order Status Page", phase: "fulfill", stage: "Processing / Shipping", note: "Customer monitors order progress and tracking number generation." },
+              { name: "Courier Tracking", phase: "fulfill", stage: "Shipping / Delivery", note: "Customer checks delivery status and courier transit exceptions." },
+              { name: "Product Packaging", phase: "fulfill", stage: "Delivery / Product Check", note: "Damaged packaging affects customer trust and supports courier claims." },
+              { name: "SKU Label", phase: "support", stage: "Product Check / Complaint", note: "Important for verifying wrong item, missing parts, or SKU mismatch." },
+              { name: "Manual / Part List", phase: "support", stage: "Product Check / Assembly", note: "Needed when customer reports missing parts or assembly difficulty." },
+              { name: "Return / Refund Request", phase: "support", stage: "Support / Resolution", note: "Platform process may limit what the seller can execute manually." },
+              { name: "Review Section", phase: "post", stage: "Post-Purchase", note: "Poor support experience can directly lead to negative marketplace reviews." }
+            ]
+          },
+          // SLIDE 8: TOP 5 RECURRING PAIN POINTS & ROOT-CAUSE SOLUTIONS (A-E)
+          {
+            tag: "05 • RECURRING CASE CLUSTERS (CATEGORIES A–E)",
+            title: "Top 5 Recurring Pain Points & Root-Cause Solutions",
+            subtitle: "Select a problem cluster (A–E) to inspect the recurring friction pattern, operational remedy, and 4-point evidence rule.",
+            categories: [
+              {
+                code: "A",
+                name: "Product Information Issues",
+                issue: "Customers misunderstand the product due to unclear listing information, incomplete compatibility details, misleading images, or unclear quantity descriptions.",
+                improvement: "Regularly audit and review product titles, photos, descriptions, size charts, compatibility information, and included accessories across all listings.",
+                evidence: ["Listing Title & Size Chart Check", "Compatibility Spec Verification", "Included Accessories Audit", "Variant Photo Alignment"]
+              },
+              {
+                code: "B",
+                name: "Order & Platform Flow Issues",
+                issue: "Customers expect sellers to cancel orders, change delivery addresses, or issue refunds directly, whereas marketplace platform rules require buyer-initiated actions.",
+                improvement: "Use clear, step-by-step explanations distinguishing what can be executed from the seller side versus what must be submitted by the customer through the platform.",
+                evidence: ["Platform Order Status Check", "Cancellation Window Rules", "Buyer-Side Action Guide", "Address Change Cutoff Check"]
+              },
+              {
+                code: "C",
+                name: "Shipping & Courier Issues",
+                issue: "Customers frequently contact CS for delivery delays, invalid address updates, failed delivery attempts, pickup point routing, or confusing carrier tracking statuses.",
+                improvement: "Provide plain-language tracking explanations, advise customers to contact the carrier for local pickup/redelivery when needed, and escalate courier inquiries internally.",
+                evidence: ["Carrier Tracking Scan Log", "Estimated Delivery Window", "Pickup Point / Redelivery Link", "Internal Logistics Escalation"]
+              },
+              {
+                code: "D",
+                name: "Damaged, Missing, or Wrong Item Issues",
+                issue: "Customers receive damaged goods, missing assembly parts, wrong variants, or incomplete packages after waiting for delivery.",
+                improvement: "Mandate complete 4-point evidence collection to validate the claim and identify whether the root cause sits with Warehouse, Courier, Supplier, or Listing.",
+                evidence: ["1. Photos / Videos of Item", "2. Outer Packaging Photos", "3. Carton / Product SKU Label", "4. Manual Part Number"]
+              },
+              {
+                code: "E",
+                name: "Refund & Replacement Limitations",
+                issue: "Customers demand immediate full refunds, refunds to an alternative payment method, or free replacements without returning the original item despite platform limits.",
+                improvement: "Explain available refund options, processing timelines, and marketplace policy limitations transparently—never promise refund methods prohibited by the platform.",
+                evidence: ["Original Payment Method Rule", "Return Request Closure Status", "Supplier Part Lead Time", "Tiered Compensation Options"]
+              }
+            ]
+          },
+          // SLIDE 9: KEY RISK POINTS & MITIGATION MATRIX (7 RISKS)
+          {
+            tag: "06 • OPERATIONAL RISK REGISTER",
+            title: "Seven Key Risk Points & Suggested Mitigation Actions",
+            subtitle: "Proactive controls preventing escalation, courier claim loss, and post-purchase review penalties.",
+            risks: [
+              {
+                risk: "1. Unclear product listing",
+                why: "Causes wrong buyer expectations and avoidable return/refund requests.",
+                action: "Improve title, description, photos, quantity, and compatibility details."
+              },
+              {
+                risk: "2. SKU or quantity mismatch",
+                why: "Customer believes the delivered item is incomplete or incorrect.",
+                action: "Create SKU issue tracker and escalate repeated warehouse/listing cases."
+              },
+              {
+                risk: "3. Courier exception",
+                why: "Customer blames the seller for third-party delivery failure or delay.",
+                action: "Explain tracking status clearly and coordinate with the logistics team."
+              },
+              {
+                risk: "4. Damaged packaging",
+                why: "Indicates courier transit damage and creates immediate customer concern.",
+                action: "Request outer packaging photos for evidence and carrier claim support."
+              },
+              {
+                risk: "5. Slow supplier confirmation",
+                why: "Replacement part approval and dispatch take longer than expected.",
+                action: "Set clear, realistic expectations and follow up actively with supplier/internal team."
+              },
+              {
+                risk: "6. Platform refund limitation",
+                why: "Customer does not understand why a refund cannot be sent manually.",
+                action: "Explain clearly that refunds must follow original payment and platform rules."
+              },
+              {
+                risk: "7. Weak final closing",
+                why: "Customer remains dissatisfied or anxious even after a fair solution is given.",
+                action: "Provide warm reassurance and clear final confirmation before closing the chat."
+              }
+            ]
+          },
+          // SLIDE 10: STAGE-BY-STAGE CS COMMUNICATION & TONE PLAYBOOK
+          {
+            tag: "07 • CS COMMUNICATION & TONE STANDARDS",
+            title: "Stage-by-Stage CS Support Approach & Sample Scripts",
+            subtitle: "Select a support phase to inspect recommended tone, operational guardrails, and ready-to-use CS response copy.",
+            phases: [
+              {
+                short: "1. Pre-Purchase",
+                title: "Pre-Purchase Inquiry Phase",
+                tone: "Helpful & Informative",
+                approach: "Confirm the exact item/SKU if unclear; verify size, compatibility, color, material, and quantity; and strictly avoid uncertain or speculative claims.",
+                script: "Thank you for reaching out! To make sure this fits your setup properly, could you confirm your exact model/size requirement? For this SKU, the package includes [X units] in [Material/Color] with [Dimensions]. Please let me know if you need any other details before ordering!"
+              },
+              {
+                short: "2. Shipping / Delivery",
+                title: "Shipping & Delivery Phase",
+                tone: "Calm & Reassuring",
+                approach: "Translate courier status codes into simple language, provide estimated delivery timeframes if available, and advise carrier contact for local address or pickup arrangements.",
+                script: "I checked your tracking with [Carrier], and your parcel is currently in transit at the local distribution hub with an estimated delivery window of [Date Range]. If you need to arrange a safe place or pickup point, you can also contact [Carrier] directly using tracking #[Number]—and I will keep monitoring this with you."
+              },
+              {
+                short: "3. Product Complaint",
+                title: "Product Issue / Complaint Phase",
+                tone: "Empathetic & Solution-Oriented",
+                approach: "Apologize sincerely first, then request clear photos/videos of the issue, the SKU label, outer packaging photos, and the exact part number from the manual when needed.",
+                script: "I am truly sorry that your item arrived with [missing parts / damage]—I completely understand how frustrating that is. So I can arrange the fastest fix for you right away, could you please share: (1) a clear photo/video of the issue, (2) the outer box & SKU label, and (3) the part number shown in the manual?"
+              },
+              {
+                short: "4. Refund / Replacement",
+                title: "Refund & Replacement Phase",
+                tone: "Clear & Careful",
+                approach: "Offer a suitable solution based on case severity, explain supplier confirmation or platform refund timelines clearly, and never overpromise prohibited methods.",
+                script: "Thank you for sharing those photos. Based on your case, we can either ship replacement part #[Number] (estimated [X–Y] business days for supplier dispatch) or process a refund via the platform back to your original payment method once the return step is completed. Which option works best for you?"
+              },
+              {
+                short: "5. Post-Resolution",
+                title: "Post-Resolution & Closing Phase",
+                tone: "Warm & Appreciative",
+                approach: "Confirm that the solution is complete, thank the customer sincerely for their patience, and reassure them that they can contact support anytime if further help is needed.",
+                script: "I am glad we could get this resolved for you! Thank you so much for your patience and cooperation while we sorted everything out. Please feel free to reach back out anytime if you have questions—wishing you a wonderful experience with your product!"
+              }
+            ]
+          },
+          // SLIDE 11: 6-PILLAR OPERATIONAL IMPROVEMENT ROADMAP & TAKEAWAY
+          {
+            tag: "08 & 09 • OPERATIONAL IMPROVEMENTS & HANDOVER SUMMARY",
+            title: "Six Operational Upgrades & Handover Key Takeaway",
+            subtitle: "Turning frontline support insights into upstream product, warehouse, courier, and template improvements.",
+            pillars: [
+              {
+                num: "01",
+                title: "Improve Product Listing Accuracy",
+                desc: "Regularly review titles, photos, product descriptions, quantity details, size charts, compatibility notes, and included accessories."
+              },
+              {
+                num: "02",
+                title: "Create Recurring Issue Tracker by SKU",
+                desc: "Track repeated defects—missing parts, wrong item received, unclear quantity, or listing mismatch—by SKU to trigger root fixes."
+              },
+              {
+                num: "03",
+                title: "Prepare Stage-Based Response Templates",
+                desc: "Build standardized templates for pre-purchase specs, shipping delays, damaged/missing parts, wrong items, refund limits, and OOS cases."
+              },
+              {
+                num: "04",
+                title: "Improve Internal Escalation Flow",
+                desc: "Accelerate handoffs across Warehouse, Logistics, Supplier, and Listing teams to shorten resolution turnaround time."
+              },
+              {
+                num: "05",
+                title: "Monitor Courier-Related Complaints",
+                desc: "Track carrier-specific exception trends (DPD, DHL, FedEx, EVRi, etc.) to substantiate claims and improve delivery performance."
+              },
+              {
+                num: "06",
+                title: "Strengthen Post-Resolution Follow-Up",
+                desc: "A warm, reassuring closing message reduces negative reviews and rebuilds trust—even when the initial issue was unpleasant."
+              }
+            ],
+            summaryText: "HANDOVER SUMMARY: Customer support is involved at nearly every stage of the e-commerce experience. By understanding the full 10-stage journey, the team responds more consistently, detects recurring SKU and courier pain points earlier, and prevents avoidable complaints before they happen."
+          }
+        ]
+      },
+
+      // =========================================================================
+      // BAHASA INDONESIA (ID)
+      // =========================================================================
+      id: {
+        ui: {
+          headerBadge: "CX E-COMMERCE",
+          headerTitle: "Peta Perjalanan Pelanggan: Pengalaman Marketplace E-Commerce",
+          savePdf: "Simpan PDF",
+          slidesBtn: "Daftar Slide",
+          prev: "Sebelumnya",
+          next: "Berikutnya",
+          hint: "Gunakan tombol ← → atau geser layar",
+          modalTitle: "Indeks Presentasi (11 Slide)",
+          modalSubtitle: "Klik kartu slide mana saja untuk melompat langsung",
+          startBtn: "Eksplorasi Peta CX →",
+          clickCurvePrompt: "Klik titik mana saja pada kurva di bawah untuk melihat emosi, touchpoint & risiko utama:",
+          emotionLbl: "Emosi Pelanggan",
+          touchpointLbl: "Titik Kontak Utama",
+          riskLbl: "Risiko Utama",
+          goalLbl: "Tujuan Pelanggan",
+          touchpointsLbl: "Titik Kontak (Touchpoints)",
+          actionsLbl: "Tindakan Pelanggan",
+          feelingsLbl: "Perasaan Pelanggan",
+          painLbl: "Hambatan / Pain Points",
+          csActionLbl: "Rekomendasi Aksi CS / Perusahaan",
+          tblStage: "Tahap",
+          tblTouchpoints: "Touchpoint Inti",
+          tblFriction: "Friksi / Pain Points Utama",
+          tblCsAction: "Aksi Standar CS",
+          filterAll: "Semua (11)",
+          filterPre: "Pra-Pembelian (3)",
+          filterFulfill: "Pemenuhan & Transit (3)",
+          filterSupport: "Pengecekan & Support (4)",
+          filterPost: "Purnajual (1)",
+          issueLbl: "Masalah Berulang",
+          improvLbl: "Rekomendasi Perbaikan Operasional",
+          evidenceTitle: "Daftar Periksa Wajib 4 Bukti (Triase Akar Masalah)",
+          rootCauseNote: "Gunakan bukti yang terkumpul untuk menentukan apakah sumber masalah berasal dari Gudang, Kurir, Supplier, atau Listing.",
+          riskCol: "Titik Risiko",
+          whyCol: "Mengapa Penting",
+          actionCol: "Tindakan yang Disarankan",
+          toneBadgeLbl: "Nada Komunikasi yang Disarankan",
+          approachLbl: "Pendekatan Operasional & Batasan",
+          templateLbl: "Template Balasan CS Siap Pakai",
+          closingTitle: "Ringkasan Utama Serah Terima (Handover)"
+        },
+        slides: [
+          // SLIDE 1
+          {
+            tag: "DOKUMEN REFERENSI SERAH TERIMA OPERASIONAL",
+            title: "Peta Perjalanan Pelanggan: Pengalaman Marketplace E-Commerce",
+            subtitle: "Dari Pertanyaan Pra-Pembelian hingga Dukungan Purnajual — Standardisasi Touchpoint, Triase & Resolusi CS",
+            pills: [
+              { label: "Marketplace Global", value: "Amazon • TikTok Shop • Shein" },
+              { label: "Logistik Multi-Kurir", value: "DHL • DPD • FedEx • UPS • EVRi • Yodel • XDP" },
+              { label: "Cakupan End-to-End", value: "10 Tahap Siklus • 11 Titik Kontak" }
+            ],
+            flowLabel: "ALUR PERJALANAN UTAMA",
+            flowSteps: [
+              "Kesadaran", "Pertimbangan", "Pembelian", "Pemrosesan", "Pengiriman",
+              "Penerimaan", "Cek Produk", "Keluhan CS", "Resolusi", "Loyalitas"
+            ]
+          },
+          // SLIDE 2
+          {
+            tag: "01 • TUJUAN SERAH TERIMA & DIAGNOSIS SISTEMIK",
+            title: "Dukungan Pelanggan Dimulai Sebelum Tiket Dibuka",
+            subtitle: "Disusun berdasarkan kasus layanan pelanggan berulang di kanal marketplace mulai dari pertanyaan pra-beli, kendala kurir, hingga sengketa purnajual.",
+            purposeCard: {
+              badge: "TUJUAN DOKUMEN",
+              title: "Referensi Operasional untuk Eksekusi CS yang Konsisten",
+              body: "Peta perjalanan pelanggan ini disusun sebagai referensi serah terima praktis berdasarkan kasus-kasus CS yang sering terjadi di marketplace. Dokumen ini menyelaraskan tim mengenai ekspektasi pelanggan, perubahan emosi, hambatan operasional, dan tindakan standar CS dari penemuan produk hingga loyalitas purnajual."
+            },
+            thesisBanner: "WAWASAN INTI CX: Banyak keluhan pelanggan tidak hanya disebabkan oleh cacat produk—melainkan berakar dari lima celah operasional di hulu: kejelasan listing, aturan platform, sinkronisasi gudang, transit kurir, dan kecepatan konfirmasi supplier.",
+            sourcesTitle: "5 Sumber Friksi Sistemik Pemicu Keluhan yang Dapat Dicegah",
+            sources: [
+              { num: "01", title: "Listing Produk Kurang Jelas", desc: "Informasi ukuran, kompatibilitas, bahan, atau jumlah yang tidak lengkap memicu ekspektasi keliru sebelum checkout." },
+              { num: "02", title: "Batasan Alur Platform Marketplace", desc: "Pembeli mengira penjual bisa membatalkan pesanan atau refund manual padahal kebijakan platform membatasinya." },
+              { num: "03", title: "Keterlambatan Gudang & Stok", desc: "Nomor resi yang lambat terbit atau barang mendadak habis memicu kecemasan segera setelah pembayaran." },
+              { num: "04", title: "Kendala Transit Ekspedisi", desc: "Keterlambatan kurir, alamat tidak valid, titik pengambilan, dan pengiriman multi-paket membingungkan pembeli." },
+              { num: "05", title: "Supplier Lambat & Penutupan Dingin", desc: "Konfirmasi suku cadang pengganti yang lambat dan pesan penutup yang kaku mengubah kasus selesai menjadi ulasan buruk." }
+            ]
+          },
+          // SLIDE 3
+          {
+            tag: "02 • KURVA VISUAL PERJALANAN & SENTIMEN",
+            title: "Kurva Emosi & Friksi Pelanggan End-to-End",
+            subtitle: "Memvisualisasikan puncak emosi pembeli dan titik rawan risiko operasional di seluruh sepuluh tahap marketplace.",
+            nodes: [
+              { num: "01", name: "Kesadaran", action: "Temukan produk", touchpoint: "Pencarian / iklan", emotion: "Penasaran", risk: "Listing kurang jelas", score: 68 },
+              { num: "02", name: "Pertimbangan", action: "Cek detail", touchpoint: "Listing / ulasan", emotion: "Berhati-hati", risk: "Detail tidak lengkap", score: 52 },
+              { num: "03", name: "Pembelian", action: "Buat pesanan", touchpoint: "Checkout", emotion: "Penuh harap", risk: "Salah varian", score: 50 },
+              { num: "04", name: "Pemrosesan", action: "Pesanan disiapkan", touchpoint: "Status pesanan", emotion: "Cemas", risk: "Resi belum update", score: 62 },
+              { num: "05", name: "Pengiriman", action: "Lacak paket", touchpoint: "Pelacakan kurir", emotion: "Khawatir", risk: "Kendala kurir", score: 80 },
+              { num: "06", name: "Penerimaan", action: "Terima barang", touchpoint: "Depan pintu / pickup", emotion: "Lega / bingung", risk: "Paket hilang", score: 88 },
+              { num: "07", name: "Cek Produk", action: "Buka / rakit", touchpoint: "Manual / label SKU", emotion: "Antusias / kecewa", risk: "Rusak / kurang part", score: 78 },
+              { num: "08", name: "Keluhan CS", action: "Laporkan masalah", touchpoint: "Chat / sengketa", emotion: "Frustrasi", risk: "Bukti tidak lengkap", score: 58 },
+              { num: "09", name: "Resolusi", action: "Selesaikan kasus", touchpoint: "Sistem refund", emotion: "Lega / kesal", risk: "Batasan kebijakan", score: 46 },
+              { num: "10", name: "Loyalitas", action: "Ulasan / beli lagi", touchpoint: "Ulasan / kupon", emotion: "Tenang & yakin", risk: "Tindak lanjut lemah", score: 54 }
+            ]
+          },
+          // SLIDE 4
+          {
+            tag: "03 • RINCIAN OPERASIONAL 10 TAHAP LENGKAP",
+            title: "Eksplorasi Interaktif 10 Tahap Perjalanan Pelanggan",
+            subtitle: "Pilih tahap mana saja (01–10) untuk meninjau enam dimensi operasional: Tujuan, Touchpoint, Tindakan, Perasaan, Hambatan, dan Aksi CS.",
+            stages: [
+              {
+                num: "01",
+                name: "Kesadaran (Awareness)",
+                goal: "Menemukan produk yang sesuai dengan kebutuhan mereka.",
+                touchpoints: "Pencarian marketplace; TikTok Shop; Amazon; Shein; iklan; listing produk; foto/video produk.",
+                actions: "Menemukan produk melalui pencarian, rekomendasi, iklan, atau penjelajahan.",
+                feelings: "Penasaran dan tertarik",
+                pain: "Judul atau gambar produk kurang jelas; kepercayaan merek rendah; pelanggan belum memahami detail produk sepenuhnya.",
+                csAction: "Jaga keakuratan listing; gunakan foto yang jelas; buat judul, ukuran, jumlah, dan kompatibilitas mudah dipahami."
+              },
+              {
+                num: "02",
+                name: "Pertimbangan / Pra-Pembelian",
+                goal: "Memastikan detail produk sebelum membeli.",
+                touchpoints: "Halaman produk; deskripsi; ulasan; tanya jawab (Q&A); chat pelanggan.",
+                actions: "Menanyakan ukuran, kompatibilitas, warna, bahan, jumlah, stok, waktu pengiriman, atau fungsi.",
+                feelings: "Tertarik tetapi berhati-hati",
+                pain: "Informasi listing tidak lengkap; kompatibilitas tidak jelas; pelanggan tidak menyebut barang atau SKU pasti.",
+                csAction: "Ajukan pertanyaan klarifikasi; periksa SKU/listing; berikan jawaban jelas; hindari janji berlebihan."
+              },
+              {
+                num: "03",
+                name: "Pembelian / Checkout",
+                goal: "Menyelesaikan pesanan dengan lancar.",
+                touchpoints: "Checkout marketplace; metode pembayaran; halaman kupon/promo; halaman pesanan.",
+                actions: "Memilih barang/varian, memakai kupon, memasukkan alamat, dan menyelesaikan pembayaran.",
+                feelings: "Penuh harap dan mengharapkan proses yang mulus",
+                pain: "Salah memilih barang/varian; alamat keliru; kendala kupon; pembatalan setelah pembayaran.",
+                csAction: "Pandu pelanggan sesuai alur platform; jelaskan batas pembatalan; minta pelanggan membatalkan dari sisinya jika diperlukan."
+              },
+              {
+                num: "04",
+                name: "Pemrosesan Pesanan",
+                goal: "Mengetahui bahwa pesanan sedang disiapkan dan dikirim.",
+                touchpoints: "Seller center; sistem gudang; status pesanan; pembuatan nomor resi.",
+                actions: "Menunggu pembaruan pelacakan atau menanyakan kapan pesanan akan dikirim.",
+                feelings: "Tidak sabar atau cemas jika tidak ada pembaruan",
+                pain: "Nomor resi tidak langsung muncul; barang habis (out of stock); keterlambatan gudang/sistem.",
+                csAction: "Berikan status pesanan yang jelas; sampaikan estimasi waktu realistis; eskalasi ke tim gudang/internal bila perlu."
+              },
+              {
+                num: "05",
+                name: "Pengiriman / Dalam Transit",
+                goal: "Menerima paket dalam estimasi waktu pengiriman.",
+                touchpoints: "Pelacakan marketplace; pelacakan kurir; DPD; DHL; FedEx; UPS; Yodel; EVRi; XDP.",
+                actions: "Memeriksa pelacakan dan menghubungi CS jika terjadi keterlambatan atau kendala.",
+                feelings: "Khawatir atau frustrasi jika terlambat",
+                pain: "Status pelacakan tidak jelas; terlambat; alamat tidak valid; pelanggan tidak di tempat; titik pengambilan; kendala kurir.",
+                csAction: "Jelaskan pelacakan dengan bahasa sederhana; berikan rentang waktu pengiriman standar; sarankan hubungi kurir atau eskalasi."
+              },
+              {
+                num: "06",
+                name: "Penerimaan (Delivery)",
+                goal: "Menerima paket dengan aman dan lengkap.",
+                touchpoints: "Pengantaran kurir; depan pintu; lokasi pengambilan; konfirmasi terkirim.",
+                actions: "Menerima paket atau melihat status pelacakan sudah ditandai terkirim.",
+                feelings: "Lega, bingung, atau khawatir",
+                pain: "Tercatat terkirim tetapi belum diterima; dus rusak; paket parsial diterima; kebingungan multi-paket.",
+                csAction: "Periksa pelacakan; konfirmasi apakah ada paket lain yang masih dalam perjalanan; minta foto kemasan jika rusak; sarankan cek area sekitar."
+              },
+              {
+                num: "07",
+                name: "Cek Produk / Perakitan",
+                goal: "Memastikan barang benar, lengkap, dan dapat digunakan.",
+                touchpoints: "Kemasan; komponen produk; manual; label SKU; proses perakitan; chat pelanggan.",
+                actions: "Membuka paket, mengecek komponen, merakit, atau mulai menggunakan produk.",
+                feelings: "Antusias di awal, kecewa jika muncul masalah",
+                pain: "Komponen kurang; barang rusak; barang salah kirim; manual hilang; ukuran tidak sesuai; kesulitan perakitan.",
+                csAction: "Minta maaf dengan tulus; minta foto/video; minta label SKU dan nomor komponen; validasi masalah sebelum memberi solusi."
+              },
+              {
+                num: "08",
+                name: "Permintaan Support / Keluhan",
+                goal: "Mendapatkan bantuan yang cepat dan adil.",
+                touchpoints: "Chat pelanggan; pengajuan retur/refund; sengketa marketplace; bagian ulasan.",
+                actions: "Melaporkan masalah, mengirim bukti, membuka pengajuan retur/refund, atau meninggalkan ulasan.",
+                feelings: "Frustrasi, kecewa, terkadang marah",
+                pain: "Pelanggan menuntut refund penuh segera; bukti tidak lengkap; alur platform membatasi refund parsial atau tindakan penjual.",
+                csAction: "Tunjukkan empati; jelaskan proses dengan jelas; minta bukti lengkap; tinjau kasus secara saksama; tawarkan solusi yang tepat."
+              },
+              {
+                num: "09",
+                name: "Resolusi",
+                goal: "Menerima penyelesaian yang adil.",
+                touchpoints: "Sistem refund platform; pengiriman pengganti; kupon; konfirmasi supplier.",
+                actions: "Menerima atau menegosiasikan refund, penggantian barang, penggantian komponen, kupon, atau retur.",
+                feelings: "Lega jika adil; kesal jika lambat atau kompensasi terasa rendah",
+                pain: "Refund harus kembali ke metode bayar awal; refund parsial perlu penutupan retur; komponen pengganti butuh waktu.",
+                csAction: "Jelaskan opsi secara jelas; hindari janji berlebihan; berikan estimasi waktu; koordinasi dengan tim internal/supplier."
+              },
+              {
+                num: "10",
+                name: "Purnajual / Loyalitas",
+                goal: "Merasa tenang setelah masalah terselesaikan.",
+                touchpoints: "Chat penutup; pembaruan ulasan; pembelian berulang; tindak lanjut kupon.",
+                actions: "Mengonfirmasi masalah selesai, memberi masukan, memperbarui ulasan, atau bertanya soal pembelian berikutnya.",
+                feelings: "Dihargai, tenang, atau masih berhati-hati",
+                pain: "Penutupan yang buruk meninggalkan ketidakpuasan; tindak lanjut yang tidak tuntas memicu ulasan buruk.",
+                csAction: "Ucapkan terima kasih; tenangkan pelanggan; berikan penutupan yang hangat; persilakan menghubungi kembali jika butuh bantuan."
+              }
+            ]
+          },
+          // SLIDE 5
+          {
+            tag: "03A • MATRIKS OPERASIONAL REFERENSI CEPAT (BAGIAN 1)",
+            title: "Matriks Operasional Pra-Pembelian hingga Transit (Tahap 1–5)",
+            subtitle: "Referensi berdampingan yang mencakup penemuan produk, tanya jawab pra-beli, checkout, pemenuhan gudang, dan transit kurir.",
+            rows: [
+              {
+                stage: "1. Kesadaran",
+                touchpoints: "Pencarian marketplace, TikTok Shop, Amazon, Shein, iklan, foto/video",
+                friction: "Judul atau gambar kurang jelas; kepercayaan merek rendah; detail kurang dipahami",
+                csAction: "Pastikan listing akurat; gunakan foto jelas; buat judul, ukuran, jumlah & kompatibilitas mudah dipahami"
+              },
+              {
+                stage: "2. Pertimbangan",
+                touchpoints: "Halaman produk, deskripsi, ulasan, Q&A, chat pelanggan",
+                friction: "Info listing tidak lengkap; kompatibilitas kabur; pembeli tidak menyebut item/SKU pasti",
+                csAction: "Ajukan pertanyaan klarifikasi; cek SKU/listing; beri jawaban jelas; hindari janji berlebihan"
+              },
+              {
+                stage: "3. Pembelian",
+                touchpoints: "Checkout marketplace, metode pembayaran, halaman kupon/promo, halaman pesanan",
+                friction: "Salah pilih varian; alamat keliru; kendala kupon; pembatalan setelah bayar",
+                csAction: "Pandu pembeli sesuai alur platform; jelaskan batas pembatalan; minta batal dari sisi pembeli jika wajib"
+              },
+              {
+                stage: "4. Pemrosesan",
+                touchpoints: "Seller center, sistem gudang, status pesanan, pembuatan resi",
+                friction: "Resi tidak langsung terbit; stok habis (OOS); keterlambatan gudang/sistem",
+                csAction: "Berikan status pesanan yang jelas; sampaikan estimasi realistis; eskalasi ke gudang/internal bila perlu"
+              },
+              {
+                stage: "5. Pengiriman / Transit",
+                touchpoints: "Pelacakan marketplace, DPD, DHL, FedEx, UPS, Yodel, EVRi, XDP",
+                friction: "Pelacakan membingungkan; terlambat; alamat tidak valid; penerima absen; titik pickup; kendala kurir",
+                csAction: "Jelaskan resi dengan sederhana; beri estimasi pengiriman standar; sarankan kontak kurir atau eskalasi"
+              }
+            ]
+          },
+          // SLIDE 6
+          {
+            tag: "03B • MATRIKS OPERASIONAL REFERENSI CEPAT (BAGIAN 2)",
+            title: "Matriks Operasional Penerimaan hingga Purnajual (Tahap 6–10)",
+            subtitle: "Referensi berdampingan yang mencakup pengantaran paket, pengecekan produk, triase keluhan, resolusi, dan loyalitas.",
+            rows: [
+              {
+                stage: "6. Penerimaan",
+                touchpoints: "Pengantaran kurir, depan pintu, lokasi pengambilan, konfirmasi terkirim",
+                friction: "Tercatat terkirim tapi tidak diterima; dus rusak; paket parsial; kebingungan multi-paket",
+                csAction: "Cek resi; pastikan apakah ada paket lain dalam perjalanan; minta foto dus jika rusak; cek area sekitar"
+              },
+              {
+                stage: "7. Cek Produk",
+                touchpoints: "Kemasan, komponen produk, manual, label SKU, perakitan, chat pelanggan",
+                friction: "Komponen kurang; barang rusak atau salah kirim; manual hilang; salah ukuran; sulit dirakit",
+                csAction: "Minta maaf tulus; minta foto/video; minta label SKU & nomor part; validasi masalah sebelum solusi"
+              },
+              {
+                stage: "8. Keluhan CS",
+                touchpoints: "Chat pelanggan, pengajuan retur/refund, sengketa marketplace, bagian ulasan",
+                friction: "Menuntut refund penuh segera; bukti tidak lengkap; platform membatasi refund parsial/aksi penjual",
+                csAction: "Tunjukkan empati; jelaskan proses dengan jelas; minta bukti lengkap; tinjau kasus & beri solusi tepat"
+              },
+              {
+                stage: "9. Resolusi",
+                touchpoints: "Sistem refund platform, pengiriman pengganti, kupon, konfirmasi supplier",
+                friction: "Refund harus ke metode bayar awal; refund parsial butuh penutupan retur; part pengganti butuh waktu",
+                csAction: "Jelaskan opsi secara jelas; hindari janji berlebihan; berikan estimasi waktu; koordinasi dengan supplier"
+              },
+              {
+                stage: "10. Loyalitas",
+                touchpoints: "Chat penutup, pembaruan ulasan, pembelian berulang, tindak lanjut kupon",
+                friction: "Penutupan buruk meninggalkan ketidakpuasan; tindak lanjut tidak tuntas memicu ulasan buruk",
+                csAction: "Ucapkan terima kasih; tenangkan pelanggan; beri penutupan hangat; persilakan menghubungi kembali"
+              }
+            ]
+          },
+          // SLIDE 7
+          {
+            tag: "04 • ARSITEKTUR TITIK KONTAK",
+            title: "Peta 11 Titik Kontak Kritis Marketplace",
+            subtitle: "Filter berdasarkan fase perjalanan untuk meninjau setiap titik interaksi pelanggan dan kontrol operasionalnya.",
+            touchpoints: [
+              { name: "Listing Produk", phase: "pre", stage: "Kesadaran / Pertimbangan", note: "Judul produk, foto, ukuran, jumlah, bahan, dan kompatibilitas harus jelas." },
+              { name: "Ulasan Produk", phase: "pre", stage: "Pertimbangan", note: "Ulasan sangat memengaruhi ekspektasi pelanggan sebelum membeli." },
+              { name: "Chat Pelanggan", phase: "support", stage: "Pra-Pembelian / Support", note: "Digunakan untuk pertanyaan produk, kendala pesanan, pengiriman, dan keluhan." },
+              { name: "Halaman Checkout", phase: "pre", stage: "Pembelian", note: "Pelanggan memilih barang, varian, kupon, alamat, dan metode pembayaran." },
+              { name: "Halaman Status Pesanan", phase: "fulfill", stage: "Pemrosesan / Pengiriman", note: "Pelanggan memantau progres pesanan dan pembuatan nomor resi." },
+              { name: "Pelacakan Kurir", phase: "fulfill", stage: "Pengiriman / Penerimaan", note: "Pelanggan mengecek status pengantaran dan kendala transit kurir." },
+              { name: "Kemasan Produk", phase: "fulfill", stage: "Penerimaan / Cek Produk", note: "Kemasan rusak menurunkan kepercayaan dan menjadi bukti klaim kurir." },
+              { name: "Label SKU", phase: "support", stage: "Cek Produk / Keluhan", note: "Penting untuk memverifikasi barang salah, komponen kurang, atau salah SKU." },
+              { name: "Manual / Daftar Part", phase: "support", stage: "Cek Produk / Perakitan", note: "Diperlukan saat pelanggan melaporkan komponen hilang atau kesulitan perakitan." },
+              { name: "Pengajuan Retur / Refund", phase: "support", stage: "Keluhan / Resolusi", note: "Proses platform dapat membatasi tindakan yang bisa dilakukan penjual." },
+              { name: "Bagian Ulasan", phase: "post", stage: "Purnajual", note: "Pengalaman support yang buruk dapat langsung memicu ulasan negatif." }
+            ]
+          },
+          // SLIDE 8
+          {
+            tag: "05 • KLASTER KASUS BERULANG (KATEGORI A–E)",
+            title: "5 Hambatan Pelanggan Teratas & Solusi Akar Masalah",
+            subtitle: "Pilih klaster masalah (A–E) untuk melihat pola friksi berulang, perbaikan operasional, dan aturan wajib 4 bukti.",
+            categories: [
+              {
+                code: "A",
+                name: "Masalah Informasi Produk",
+                issue: "Pelanggan salah memahami produk karena informasi listing yang tidak jelas, detail kompatibilitas tidak lengkap, gambar menyesatkan, atau keterangan jumlah yang ambigu.",
+                improvement: "Tinjau secara berkala judul, foto, deskripsi, panduan ukuran, informasi kompatibilitas, dan aksesori yang disertakan di seluruh listing.",
+                evidence: ["Audit Judul & Panduan Ukuran", "Verifikasi Spesifikasi Kompatibilitas", "Cek Daftar Aksesori Bawaan", "Keselarasan Foto Varian"]
+              },
+              {
+                code: "B",
+                name: "Masalah Alur Pesanan & Platform",
+                issue: "Pelanggan mengharapkan penjual membatalkan pesanan, mengubah alamat pengiriman, atau melakukan refund langsung, sementara aturan platform mewajibkan tindakan dari sisi pembeli.",
+                improvement: "Gunakan penjelasan langkah demi langkah yang jelas antara apa yang dapat dilakukan penjual dan apa yang harus diajukan pelanggan melalui platform.",
+                evidence: ["Cek Status Pesanan di Platform", "Aturan Batas Waktu Pembatalan", "Panduan Aksi dari Sisi Pembeli", "Cek Batas Ubah Alamat"]
+              },
+              {
+                code: "C",
+                name: "Masalah Pengiriman & Kurir",
+                issue: "Pelanggan sering menghubungi CS terkait keterlambatan kirim, pembaruan alamat tidak valid, gagal antar, pengiriman ke titik jemput, atau status pelacakan yang membingungkan.",
+                improvement: "Berikan penjelasan pelacakan dalam bahasa sederhana, sarankan pelanggan menghubungi kurir untuk pengambilan lokal bila perlu, dan eskalasi keluhan kurir secara internal.",
+                evidence: ["Log Pemindaian Pelacakan Kurir", "Estimasi Rentang Waktu Tiba", "Tautan Titik Jemput / Antar Ulang", "Eskalasi Logistik Internal"]
+              },
+              {
+                code: "D",
+                name: "Masalah Barang Rusak, Kurang, atau Salah",
+                issue: "Pelanggan menerima barang rusak, komponen perakitan kurang, varian salah, atau paket tidak lengkap setelah menunggu pengiriman.",
+                improvement: "Wajibkan pengumpulan 4 bukti lengkap untuk memvalidasi klaim dan mengidentifikasi apakah akar masalah berasal dari Gudang, Kurir, Supplier, atau Listing.",
+                evidence: ["1. Foto / Video Barang", "2. Foto Kemasan Luar (Dus)", "3. Label SKU pada Dus / Produk", "4. Nomor Part dari Manual"]
+              },
+              {
+                code: "E",
+                name: "Batasan Refund & Penggantian",
+                issue: "Pelanggan menuntut refund penuh segera, refund ke metode pembayaran lain, atau penggantian tanpa pengembalian barang meskipun dibatasi kebijakan platform.",
+                improvement: "Jelaskan opsi refund yang tersedia, estimasi waktu pemrosesan, dan batasan kebijakan marketplace secara transparan—jangan pernah menjanjikan metode yang dilarang platform.",
+                evidence: ["Aturan Metode Pembayaran Awal", "Status Penutupan Pengajuan Retur", "Waktu Tunggu Part dari Supplier", "Opsi Kompensasi Bertingkat"]
+              }
+            ]
+          },
+          // SLIDE 9
+          {
+            tag: "06 • REGISTER RISIKO OPERASIONAL",
+            title: "Tujuh Titik Risiko Utama & Tindakan Mitigasi",
+            subtitle: "Kontrol proaktif untuk mencegah eskalasi, kerugian klaim kurir, dan penalti ulasan purnajual.",
+            risks: [
+              {
+                risk: "1. Listing produk kurang jelas",
+                why: "Menimbulkan ekspektasi pembeli yang keliru serta pengajuan retur/refund.",
+                action: "Perbaiki judul, deskripsi, foto, keterangan jumlah, dan detail kompatibilitas."
+              },
+              {
+                risk: "2. Ketidakcocokan SKU atau jumlah",
+                why: "Pelanggan mengira barang yang diterima tidak lengkap atau salah kirim.",
+                action: "Buat pelacak isu SKU dan eskalasi kasus berulang ke tim gudang/listing."
+              },
+              {
+                risk: "3. Kendala kurir (Courier exception)",
+                why: "Pelanggan menyalahkan penjual atas kegagalan atau keterlambatan pengiriman pihak ketiga.",
+                action: "Jelaskan status pelacakan dengan jernih dan koordinasikan dengan tim logistik."
+              },
+              {
+                risk: "4. Kemasan luar rusak",
+                why: "Mengindikasikan kerusakan saat transit kurir dan memicu kekhawatiran pelanggan.",
+                action: "Minta foto kemasan luar sebagai bukti dan dukungan pengajuan klaim ke kurir."
+              },
+              {
+                risk: "5. Konfirmasi supplier lambat",
+                why: "Proses persetujuan dan pengiriman komponen pengganti memakan waktu lebih lama.",
+                action: "Tetapkan ekspektasi yang realistis dan tindak lanjuti aktif dengan tim supplier/internal."
+              },
+              {
+                risk: "6. Batasan refund platform",
+                why: "Pelanggan tidak memahami mengapa dana refund tidak dapat dikirim secara manual.",
+                action: "Jelaskan bahwa refund wajib mengikuti metode pembayaran awal dan proses platform."
+              },
+              {
+                risk: "7. Penutupan akhir yang lemah",
+                why: "Pelanggan tetap merasa tidak puas atau ragu meskipun solusi yang adil telah diberikan.",
+                action: "Berikan pesan penenang yang hangat dan konfirmasi akhir yang jelas sebelum menutup chat."
+              }
+            ]
+          },
+          // SLIDE 10
+          {
+            tag: "07 • STANDAR KOMUNIKASI & NADA CS",
+            title: "Pendekatan Layanan CS per Tahap & Contoh Skrip",
+            subtitle: "Pilih fase layanan untuk melihat nada komunikasi yang disarankan, panduan operasional, dan contoh balasan siap pakai.",
+            phases: [
+              {
+                short: "1. Pra-Pembelian",
+                title: "Fase Pertanyaan Pra-Pembelian",
+                tone: "Membantu & Informatif",
+                approach: "Konfirmasikan item/SKU yang pasti jika belum jelas; cek ukuran, kompatibilitas, warna, bahan, dan jumlah; serta hindari informasi yang belum pasti.",
+                script: "Terima kasih telah menghubungi kami! Agar produk ini sesuai dengan kebutuhan Anda, boleh konfirmasi model atau ukuran yang Anda perlukan? Untuk SKU ini, kemasan berisi [X unit] berbahan [Bahan/Warna] dengan dimensi [Ukuran]. Silakan beri tahu jika ada detail lain yang ingin ditanyakan sebelum memesan!"
+              },
+              {
+                short: "2. Pengiriman",
+                title: "Fase Pengiriman & Penerimaan",
+                tone: "Tenang & Menenangkan",
+                approach: "Terjemahkan status kurir ke dalam bahasa sederhana, berikan estimasi waktu tiba jika tersedia, dan sarankan hubungi kurir untuk pengaturan alamat atau pengambilan.",
+                script: "Saya sudah mengecek pelacakan paket Anda di [Kurir], dan saat ini paket sedang dalam transit di pusat distribusi lokal dengan estimasi tiba pada [Rentang Tanggal]. Jika Anda perlu mengatur titik jemput atau jadwal antar ulang, Anda juga dapat menghubungi [Kurir] langsung dengan nomor resi #[Nomor]—kami akan terus memantaunya bersama Anda."
+              },
+              {
+                short: "3. Keluhan Produk",
+                title: "Fase Masalah Produk / Keluhan",
+                tone: "Empatik & Solutif",
+                approach: "Minta maaf dengan tulus terlebih dahulu, lalu minta foto/video yang jelas, label SKU, foto kemasan luar, dan nomor komponen dari buku manual bila diperlukan.",
+                script: "Saya sungguh meminta maaf karena pesanan Anda tiba dalam kondisi [komponen kurang / rusak]—saya sangat memahami ketidaknyamanan ini. Agar saya dapat segera memproses solusi tercepat untuk Anda, mohon bantu kirimkan: (1) foto/video bagian yang bermasalah, (2) foto dus luar & label SKU, serta (3) nomor komponen pada buku manual."
+              },
+              {
+                short: "4. Refund / Pengganti",
+                title: "Fase Refund & Penggantian",
+                tone: "Jelas & Hati-hati",
+                approach: "Tawarkan solusi yang sesuai berdasarkan tingkat masalah, jelaskan durasi konfirmasi supplier atau proses refund, dan hindari janji berlebihan.",
+                script: "Terima kasih telah mengirimkan foto-foto tersebut. Berdasarkan kasus Anda, kami dapat mengirimkan komponen pengganti #[Nomor] (estimasi pengiriman dari supplier [X–Y] hari kerja) atau memproses pengembalian dana melalui platform ke metode pembayaran awal Anda setelah tahap retur selesai. Opsi mana yang paling sesuai untuk Anda?"
+              },
+              {
+                short: "5. Pasca-Resolusi",
+                title: "Fase Pasca-Resolusi & Penutupan",
+                tone: "Hangat & Apresiatif",
+                approach: "Konfirmasikan bahwa solusi telah selesai, ucapkan terima kasih atas kesabaran pelanggan, dan yakinkan bahwa mereka dapat menghubungi support kembali kapan saja.",
+                script: "Senang sekali masalah ini sudah berhasil terselesaikan untuk Anda! Terima kasih banyak atas kesabaran dan kerja sama Anda selama proses penanganan berlangsung. Jangan ragu untuk menghubungi kami kembali kapan saja jika membutuhkan bantuan—semoga Anda puas menggunakan produk kami!"
+              }
+            ]
+          },
+          // SLIDE 11
+          {
+            tag: "08 & 09 • PERBAIKAN OPERASIONAL & RINGKASAN SERAH TERIMA",
+            title: "Enam Peningkatan Operasional & Kesimpulan Utama",
+            subtitle: "Mengubah wawasan lini depan CS menjadi perbaikan nyata pada katalog produk, gudang, kurir, dan template respons.",
+            pillars: [
+              {
+                num: "01",
+                title: "Tingkatkan Akurasi Listing Produk",
+                desc: "Tinjau judul, foto, deskripsi produk, detail jumlah, panduan ukuran, catatan kompatibilitas, dan aksesori yang disertakan."
+              },
+              {
+                num: "02",
+                title: "Buat Pelacak Isu Berulang per SKU",
+                desc: "Catat masalah berulang—komponen kurang, salah kirim, jumlah ambigu, atau ketidaksesuaian listing—per SKU untuk perbaikan akar masalah."
+              },
+              {
+                num: "03",
+                title: "Siapkan Template Respons per Tahap",
+                desc: "Susun template standar untuk pertanyaan pra-beli, kendala kirim, barang rusak/kurang, salah kirim, batas refund, dan stok habis."
+              },
+              {
+                num: "04",
+                title: "Percepat Alur Eskalasi Internal",
+                desc: "Percepat koordinasi lintas tim Gudang, Logistik, Supplier, dan Listing untuk memangkas waktu penyelesaian kasus."
+              },
+              {
+                num: "05",
+                title: "Pantau Keluhan Terkait Kurir",
+                desc: "Lacak tren masalah ekspedisi yang berulang (DPD, DHL, FedEx, EVRi, dll.) untuk mendukung klaim dan meningkatkan performa pengiriman."
+              },
+              {
+                num: "06",
+                title: "Perkuat Tindak Lanjut Pasca-Resolusi",
+                desc: "Pesan penutup yang hangat dan meyakinkan menekan ulasan negatif dan memulihkan kepercayaan pelanggan meski awalnya sempat kecewa."
+              }
+            ],
+            summaryText: "RINGKASAN SERAH TERIMA: Customer support terlibat di hampir setiap tahap pengalaman e-commerce. Dengan memahami keseluruhan perjalanan 10 tahap ini, tim dapat merespons lebih konsisten, mendeteksi titik friksi SKU dan kurir lebih dini, serta mencegah keluhan yang sebenarnya dapat dihindari."
+          }
+        ]
+      },
+
+      // =========================================================================
+      // MANDARIN CHINESE (ZH)
+      // =========================================================================
+      zh: {
+        ui: {
+          headerBadge: "电商客户体验",
+          headerTitle: "客户旅程地图：跨境电商平台全链路客户体验",
+          savePdf: "导出 PDF",
+          slidesBtn: "幻灯片目录",
+          prev: "上一页",
+          next: "下一页",
+          hint: "使用键盘 ← → 方向键或左右滑动翻页",
+          modalTitle: "演示文稿目录（共 11 页）",
+          modalSubtitle: "点击任意幻灯片卡片即可快速跳转",
+          startBtn: "探索 CX 旅程图 →",
+          clickCurvePrompt: "点击下方情绪曲线上的任意节点，查看对应阶段的情绪波动、核心触点与主要风险：",
+          emotionLbl: "客户情绪状态",
+          touchpointLbl: "关键触点",
+          riskLbl: "主要风险点",
+          goalLbl: "客户核心目标",
+          touchpointsLbl: "关键触点 (Touchpoints)",
+          actionsLbl: "客户行为动作",
+          feelingsLbl: "客户情绪感受",
+          painLbl: "核心痛点 (Pain Points)",
+          csActionLbl: "客服 / 企业应对建议",
+          tblStage: "旅程阶段",
+          tblTouchpoints: "核心触点",
+          tblFriction: "主要摩擦与痛点",
+          tblCsAction: "标准客服应对动作",
+          filterAll: "全部触点 (11)",
+          filterPre: "购前阶段 (3)",
+          filterFulfill: "履约与物流 (3)",
+          filterSupport: "验货与售后 (4)",
+          filterPost: "售后复购 (1)",
+          issueLbl: "高频客诉痛点",
+          improvLbl: "建议运营改进措施",
+          evidenceTitle: "强制四项取证清单（根因定责标准）",
+          rootCauseNote: "依据收集到的完整凭证，精准判定问题根源归属于：仓库漏发、物流破损、供应商缺陷还是详情页描述歧义。",
+          riskCol: "关键风险点",
+          whyCol: "业务影响与重要性",
+          actionCol: "建议防范措施",
+          toneBadgeLbl: "建议沟通基调",
+          approachLbl: "运营处理原则与边界",
+          templateLbl: "可直接复用的标准客服回复模板",
+          closingTitle: "工作交接核心总结 (Handover Takeaway)"
+        },
+        slides: [
+          // SLIDE 1
+          {
+            tag: "运营工作交接参考手册 (HANDOVER REFERENCE)",
+            title: "客户旅程地图：跨境电商平台全链路客户体验",
+            subtitle: "从购前咨询到售后支持 —— 标准化全链路触点、客诉分级取证与客服响应规范",
+            pills: [
+              { label: "覆盖主流跨境平台", value: "Amazon • TikTok Shop • Shein" },
+              { label: "多承运商物流体系", value: "DHL • DPD • FedEx • UPS • EVRi • Yodel • XDP" },
+              { label: "端到端运营范围", value: "10 大生命周期阶段 • 11 个核心触点" }
+            ],
+            flowLabel: "主干客户旅程流向 (MAIN JOURNEY FLOW)",
+            flowSteps: [
+              "认知发现", "购前考量", "下单结账", "订单处理", "物流运输",
+              "包裹签收", "开箱验货", "售后申诉", "问题解决", "售后忠诚"
+            ]
+          },
+          // SLIDE 2
+          {
+            tag: "01 • 交接文档目的与系统性归因",
+            title: "卓越的客户支持，始于买家发起工单之前",
+            subtitle: "基于多平台高频真实客诉案例提炼，系统梳理从购前咨询、物流异常到售后纠纷的全链路标准动作。",
+            purposeCard: {
+              badge: "文档核心目的",
+              title: "打造口径一致的客服运营交接标准",
+              body: "本客户旅程地图基于跨境电商平台高频客诉案例编制，旨在作为团队日常作业与新人交接的权威参考。它系统归纳了从商品发现到售后复购各阶段的客户预期、情绪起伏、典型痛点及标准客服应对策略。"
+            },
+            thesisBanner: "核心 CX 洞察：大量客户投诉并非单纯由商品本身质量引起——而是源于上游五大运营断层：详情页信息模糊、平台规则限制、仓储发货延迟、物流追踪异常以及供应商响应滞后。",
+            sourcesTitle: "引发可预防客诉的五大系统性摩擦源",
+            sources: [
+              { num: "01", title: "商品详情页描述模糊", desc: "尺寸、兼容性、材质或包装件数说明缺失，导致买家在结账前便产生错误预期。" },
+              { num: "02", title: "平台流程与退款权限限制", desc: "买家期望卖家直接取消订单、改地址或线下退款，却不了解平台系统的操作边界。" },
+              { num: "03", title: "仓库拣货与库存同步延迟", desc: "运单号未及时生成或临时缺货（OOS），在付款后第一时间引发买家焦急不安。" },
+              { num: "04", title: "跨境物流与派送异常", desc: "运输延误、地址无效、自提点滞留及多包裹分箱派送极易引发买家误解与担忧。" },
+              { num: "05", title: "供应商确认慢与结案敷衍", desc: "补发配件审批周期长以及生硬的结案话术，往往将“已解决的案例”变成“店铺差评”。" }
+            ]
+          },
+          // SLIDE 3
+          {
+            tag: "02 • 可视化旅程与情绪波动曲线",
+            title: "端到端客户情绪与运营摩擦曲线",
+            subtitle: "直观呈现买家在十大电商阶段中的心理预期起伏以及各环节最易触发的业务风险。",
+            nodes: [
+              { num: "01", name: "认知发现", action: "发现商品", touchpoint: "搜索 / 广告", emotion: "好奇", risk: "详情页不清晰", score: 68 },
+              { num: "02", name: "购前考量", action: "核对参数", touchpoint: "详情页 / 评价", emotion: "谨慎", risk: "规格信息缺失", score: 52 },
+              { num: "03", name: "下单结账", action: "提交订单", touchpoint: "结账页", emotion: "充满期待", risk: "选错规格变体", score: 50 },
+              { num: "04", name: "订单处理", action: "仓库备货", touchpoint: "订单状态页", emotion: "焦急不安", risk: "轨迹未及时更新", score: 62 },
+              { num: "05", name: "物流运输", action: "追踪包裹", touchpoint: "物流追踪页", emotion: "担忧", risk: "承运商派送异常", score: 80 },
+              { num: "06", name: "包裹签收", action: "签收快递", touchpoint: "家门口 / 自提点", emotion: "宽慰 / 困惑", risk: "显示妥投未收到", score: 88 },
+              { num: "07", name: "开箱验货", action: "拆箱组装", touchpoint: "说明书 / SKU标签", emotion: "兴奋 / 失望", risk: "破损或缺少配件", score: 78 },
+              { num: "08", name: "售后申诉", action: "反馈问题", touchpoint: "在线客服 / 纠纷", emotion: "沮丧愤怒", risk: "举证凭证不完整", score: 58 },
+              { num: "09", name: "问题解决", action: "协商方案", touchpoint: "平台退款系统", emotion: "宽慰 / 不满", risk: "平台退款规则限制", score: 46 },
+              { num: "10", name: "售后忠诚", action: "追评复购", touchpoint: "评价区 / 优惠券", emotion: "安心信任", risk: "结案回访薄弱", score: 54 }
+            ]
+          },
+          // SLIDE 4
+          {
+            tag: "03 • 十大旅程阶段全维度拆解",
+            title: "交互式 10 阶段客户旅程深度浏览器",
+            subtitle: "点击任意阶段编号（01–10），深入查看该阶段的六大核心维度：目标、触点、行为、情绪、痛点与客服动作。",
+            stages: [
+              {
+                num: "01",
+                name: "认知发现 (Awareness)",
+                goal: "找到符合自身使用需求的商品。",
+                touchpoints: "平台搜索；TikTok Shop；Amazon；Shein；信息流广告；商品详情页；主图与演示视频。",
+                actions: "通过关键词搜索、算法推荐、广告投放或日常浏览发现商品。",
+                feelings: "好奇且充满兴趣",
+                pain: "商品标题或主图表达模糊；品牌信任度尚低；买家未能全面理解商品规格细节。",
+                csAction: "保持 Listing 描述准确；使用高清实拍图；确保标题、尺寸、包装件数与兼容性一目了然。"
+              },
+              {
+                num: "02",
+                name: "购前考量 (Consideration)",
+                goal: "在正式下单付款前确认所有关键参数。",
+                touchpoints: "商品详情页；参数描述；历史买家评价；问答区 (Q&A)；在线客服对话。",
+                actions: "咨询尺寸、设备兼容性、颜色、材质、件数、现货库存、预计送达时间或具体功能。",
+                feelings: "感兴趣但保持审慎观望",
+                pain: "详情页规格信息不完整；适配兼容性说明不清；买家咨询时未指明具体款式或 SKU。",
+                csAction: "主动提出澄清性问题；核对后台 SKU 与详情页；给出清晰准确的答复；切忌过度承诺。"
+              },
+              {
+                num: "03",
+                name: "下单结账 (Purchase)",
+                goal: "顺畅无阻地完成订单支付。",
+                touchpoints: "平台结账页；支付方式选择；优惠券/促销页；订单确认页。",
+                actions: "选择商品规格变体、核销优惠券、填写收货地址并完成付款。",
+                feelings: "满怀期待，希望结账流程顺畅",
+                pain: "误选错误规格或颜色变体；收货地址填写有误；优惠券失效；付款后立即申请取消订单。",
+                csAction: "依据平台交易流程引导买家；清晰说明订单取消时限；必要时引导买家从客户端自主发起取消。"
+              },
+              {
+                num: "04",
+                name: "订单处理 (Order Processing)",
+                goal: "确认订单正在仓库打包并即将发出。",
+                touchpoints: "卖家中心后台；仓储管理系统 (WMS)；订单状态页；物流运单号生成。",
+                actions: "等待物流单号更新，或主动咨询订单何时正式发货。",
+                feelings: "若长时间无状态更新则感到焦急不安",
+                pain: "运单号未立即生成；商品临时缺货 (OOS)；仓库拣货或系统同步出现延迟。",
+                csAction: "同步清晰准确的订单状态；提供切合实际的发货时间表；必要时升级至仓库或内部团队跟进。"
+              },
+              {
+                num: "05",
+                name: "物流运输 (Shipping / In Transit)",
+                goal: "在预计送达时效内顺利收到包裹。",
+                touchpoints: "平台物流追踪；承运商官网追踪（DPD、DHL、FedEx、UPS、Yodel、EVRi、XDP）。",
+                actions: "查询物流轨迹，遇到派送延误或异常状态时联系客服。",
+                feelings: "若发生运输延误则感到担忧或沮丧",
+                pain: "物流轨迹状态晦涩难懂；运输延误；收货地址无效；派送时收件人不在家；自提点滞留；承运商异常。",
+                csAction: "用通俗易懂的语言解读物流状态；提供标准派送时效参考；指导联系承运商或在条件允许时发起物流查询。"
+              },
+              {
+                num: "06",
+                name: "包裹签收 (Delivery)",
+                goal: "安全、完整地收到全部包裹。",
+                touchpoints: "快递员派送；家门口放置；自提代收点；平台妥投确认通知。",
+                actions: "实际签收包裹，或看到物流轨迹标记为“已妥投 (Delivered)”。",
+                feelings: "顺利收到则宽慰，异常则困惑或担忧",
+                pain: "系统显示已妥投但实际未收到；外包装箱破损；仅收到部分商品；多包裹分批派送引发误解。",
+                csAction: "核查详细物流轨迹；确认是否存在另一件分箱包裹仍在途中；外箱破损时索要包装照片；建议排查周边代收点。"
+              },
+              {
+                num: "07",
+                name: "开箱验货与组装 (Product Check)",
+                goal: "确认商品款式正确、配件齐全且可正常使用。",
+                touchpoints: "包裹内物；产品零配件；安装说明书；SKU 条码标签；组装过程；在线客服。",
+                actions: "拆开包装、清点零配件、查阅说明书进行组装或开始使用商品。",
+                feelings: "拆箱初期充满兴奋，一旦发现问题迅速转为失望",
+                pain: "缺少零配件；商品运输破损；发错款式或颜色；缺少说明书；尺寸不匹配；组装困难。",
+                csAction: "第一时间诚恳致歉；索要清晰照片或视频；要求提供 SKU 标签与说明书零件编号；核实问题后再给出解决方案。"
+              },
+              {
+                num: "08",
+                name: "售后申诉与客诉 (Support Request)",
+                goal: "获得快速、透明且公正的售后协助。",
+                touchpoints: "在线客服对话；平台退货/退款申请；平台纠纷仲裁；店铺评价区。",
+                actions: "反馈具体问题、上传凭证、发起退货/退款申请或发表买家评论。",
+                feelings: "沮丧、失望，有时伴随愤怒情绪",
+                pain: "买家要求立即全额退款；提交的凭证不完整；平台系统流程限制部分退款或卖家直接操作权限。",
+                csAction: "充分表达共情；清晰解释处理流程；引导补充完整取证材料；审慎评估案例并提供最适配的解决方案。"
+              },
+              {
+                num: "09",
+                name: "问题解决 (Resolution)",
+                goal: "获得公平合理的最终解决方案。",
+                touchpoints: "平台退款系统；补发包裹单号；补偿优惠券；供应商核实确认。",
+                actions: "接受或协商全额/部分退款、整机换新、补发零配件、优惠券补偿或退货。",
+                feelings: "方案公平则如释重负；处理拖沓或补偿过低则不满",
+                pain: "退款必须原路退回至原支付方式；部分退款需先关闭退货单；供应商补发零配件周期较长。",
+                csAction: "清晰透明地说明各项可选方案；切忌过度承诺；提供明确时间表；积极协调内部及供应商团队推进。"
+              },
+              {
+                num: "10",
+                name: "售后忠诚与复购 (Post-Purchase)",
+                goal: "问题解决后感到安心、被尊重并重建信任。",
+                touchpoints: "结案对话；买家追评更新；二次复购；优惠券回访。",
+                actions: "确认问题已圆满解决、给出服务反馈、修改原有差评或咨询后续选购建议。",
+                feelings: "感到被重视、安心，或仍持一定谨慎态度",
+                pain: "草率生硬的结案话术会留下不满情绪；缺乏跟进容易最终演变为负面评价。",
+                csAction: "真诚感谢客户的理解与配合；给予暖心安抚；发送热情专业的结案确认；欢迎随时再次联系。"
+              }
+            ]
+          },
+          // SLIDE 5
+          {
+            tag: "03A • 快速参考运营矩阵（上半程）",
+            title: "购前发现至物流运输运营矩阵（第 1–5 阶段）",
+            subtitle: "横向对照购前浏览、参数咨询、结账支付、仓储履约与在途追踪的标准作业规范。",
+            rows: [
+              {
+                stage: "1. 认知发现",
+                touchpoints: "平台搜索、TikTok Shop、Amazon、Shein、广告、主图/视频",
+                friction: "标题或主图表达模糊；品牌信任度低；买家未充分理解规格细节",
+                csAction: "保持 Listing 准确；使用高清实拍图；确保标题、尺寸、数量与兼容性清晰易懂"
+              },
+              {
+                stage: "2. 购前考量",
+                touchpoints: "商品详情页、参数描述、评价区、Q&A、在线客服",
+                friction: "详情页信息缺失；兼容性说明不清；买家咨询时未指明具体商品或 SKU",
+                csAction: "主动提问澄清；核对后台 SKU 与详情页；给出明确答复；严禁过度承诺"
+              },
+              {
+                stage: "3. 下单结账",
+                touchpoints: "平台结账页、支付方式、优惠券/促销页、订单详情页",
+                friction: "选错规格变体；收货地址错误；优惠券异常；付款后申请取消订单",
+                csAction: "按平台规则引导操作；说明取消时限；必要时引导买家自主发起取消"
+              },
+              {
+                stage: "4. 订单处理",
+                touchpoints: "卖家中心、仓储系统 (WMS)、订单状态页、运单号生成",
+                friction: "运单号未及时生成；商品临时缺货；仓库或系统处理延迟",
+                csAction: "同步清晰订单状态；给出切合实际的时效预期；必要时升级至仓库团队"
+              },
+              {
+                stage: "5. 物流运输",
+                touchpoints: "平台追踪、DPD、DHL、FedEx、UPS、Yodel、EVRi、XDP",
+                friction: "轨迹晦涩；运输延误；地址无效；收件人不在家；自提点滞留；承运商异常",
+                csAction: "用通俗语言解读轨迹；提供标准派送时效；指导联系承运商或发起物流查询"
+              }
+            ]
+          },
+          // SLIDE 6
+          {
+            tag: "03B • 快速参考运营矩阵（下半程）",
+            title: "包裹签收至售后忠诚运营矩阵（第 6–10 阶段）",
+            subtitle: "横向对照包裹签收、开箱验货、客诉分级取证、方案落地与售后留存的标准作业规范。",
+            rows: [
+              {
+                stage: "6. 包裹签收",
+                touchpoints: "快递派送、家门口、自提代收点、妥投确认通知",
+                friction: "显示已妥投但未收到；外箱破损；部分商品缺失；多包裹分箱误解",
+                csAction: "核查物流详情；确认是否有分箱在途包裹；破损时索要外箱照片；建议排查周边"
+              },
+              {
+                stage: "7. 开箱验货",
+                touchpoints: "包裹内物、零配件、说明书、SKU 标签、组装过程、在线客服",
+                friction: "缺少配件；商品破损或发错货；缺少说明书；尺寸不符；组装困难",
+                csAction: "诚恳致歉；索要照片/视频；要求提供 SKU 标签与零件编号；核实后再给方案"
+              },
+              {
+                stage: "8. 售后申诉",
+                touchpoints: "在线客服、退换货/退款申请、平台纠纷仲裁、评价区",
+                friction: "要求立即全额退款；举证不完整；平台流程限制部分退款或卖家直接操作",
+                csAction: "表达共情；清晰解释流程；引导补充完整凭证；审慎评估并提供适配方案"
+              },
+              {
+                stage: "9. 问题解决",
+                touchpoints: "平台退款系统、补发包裹、补偿优惠券、供应商确认",
+                friction: "退款必须原路退回；部分退款需先关闭退货单；补发零配件周期较长",
+                csAction: "透明说明各方案；切忌过度承诺；提供时间表；协调内部及供应商团队推进"
+              },
+              {
+                stage: "10. 售后忠诚",
+                touchpoints: "结案对话、追评更新、二次复购、优惠券回访",
+                friction: "结案话术生硬留下不满；缺乏后续跟进导致负面评价",
+                csAction: "真诚感谢客户；给予暖心安抚；发送热情结案确认；欢迎随时再次联系"
+              }
+            ]
+          },
+          // SLIDE 7
+          {
+            tag: "04 • 关键触点治理架构",
+            title: "跨境电商 11 个关键运营触点全景图",
+            subtitle: "按旅程阶段筛选查看每一个客户交互触点及其对应的运营质量控制要点。",
+            touchpoints: [
+              { name: "商品详情页 (Product Listing)", phase: "pre", stage: "认知发现 / 购前考量", note: "商品标题、实拍图、尺寸、包装件数、材质与兼容性必须清晰准确。" },
+              { name: "商品评价区 (Product Reviews)", phase: "pre", stage: "购前考量", note: "历史买家评价直接影响新客户下单前的心理预期。" },
+              { name: "在线客服对话 (Customer Chat)", phase: "support", stage: "购前咨询 / 售后支持", note: "承接产品参数咨询、订单异常、物流查询与客诉的核心窗口。" },
+              { name: "结账支付页 (Checkout Page)", phase: "pre", stage: "下单结账", note: "买家在此选择商品规格、使用优惠券、填写地址并完成付款。" },
+              { name: "订单状态页 (Order Status)", phase: "fulfill", stage: "订单处理 / 物流运输", note: "买家用于实时监控仓库履约进度与运单号生成状态。" },
+              { name: "物流追踪页 (Courier Tracking)", phase: "fulfill", stage: "物流运输 / 包裹签收", note: "买家查询具体派送节点与承运商异常提醒的主要依据。" },
+              { name: "商品外包装 (Packaging)", phase: "fulfill", stage: "包裹签收 / 开箱验货", note: "外包装完好度直接影响客户信任，也是向承运商索赔的重要凭证。" },
+              { name: "SKU 条码标签 (SKU Label)", phase: "support", stage: "开箱验货 / 售后申诉", note: "核实发错款式、漏发配件或 SKU 错配的核心物理依据。" },
+              { name: "说明书 / 配件表 (Manual)", phase: "support", stage: "开箱验货 / 组装", note: "当买家反馈缺件或组装困难时，用于精准定位具体零件编号。" },
+              { name: "退货 / 退款申请 (Return Flow)", phase: "support", stage: "售后申诉 / 问题解决", note: "受平台资金与售后规则严格限制，决定卖家可执行的操作范围。" },
+              { name: "店铺评价区 (Review Section)", phase: "post", stage: "售后复购", note: "若售后体验不佳或结案生硬，将直接转化为店铺中差评。" }
+            ]
+          },
+          // SLIDE 8
+          {
+            tag: "05 • 高频客诉聚类分析（A–E 五大类别）",
+            title: "五大高频客诉痛点与根因级解决方案",
+            subtitle: "点击切换五大问题类别（A–E），查看典型摩擦成因、运营改进方案及四项强制取证标准。",
+            categories: [
+              {
+                code: "A",
+                name: "商品信息认知问题",
+                issue: "由于详情页描述模糊、兼容性说明不完整、主图存在误导或包装数量标注不清，导致买家对商品产生误解。",
+                improvement: "建立常态化巡检机制，定期审核全店商品标题、实拍图、参数描述、尺码表、兼容性说明及随附配件清单。",
+                evidence: ["标题与尺码表准确性核查", "设备/型号兼容性参数校验", "随附零配件清单核对", "规格变体主图一致性检查"]
+              },
+              {
+                code: "B",
+                name: "订单与平台流程限制问题",
+                issue: "买家期望卖家直接取消订单、修改收货地址或线下直接退款，但平台系统规则要求部分操作必须由买家端发起。",
+                improvement: "使用清晰的分步指引话术，明确区分“卖家后台可执行的操作”与“必须由买家在平台端提交的操作”。",
+                evidence: ["平台订单实时状态核验", "平台自动取消时间窗口规则", "买家端自主操作步骤指引", "发货前修改地址截止节点"]
+              },
+              {
+                code: "C",
+                name: "物流与承运商派送问题",
+                issue: "买家频繁因运输延误、无效地址更新、派送失败、包裹转入自提点或物流轨迹晦涩难懂而联系客服。",
+                improvement: "用通俗易懂的语言解读物流状态，必要时指导买家直接联系当地承运商安排自提或二次派送，并在内部同步升级物流查询。",
+                evidence: ["承运商官网扫描轨迹日志", "标准预计送达时间窗口", "自提点查询 / 二次派送链接", "内部物流团队异常升级单"]
+              },
+              {
+                code: "D",
+                name: "商品破损、缺件或发错货问题",
+                issue: "买家在等待送达后，开箱发现商品运输破损、缺少组装零配件、发错规格款式或包裹内物不完整。",
+                improvement: "严格执行“四项完整取证标准”以核实问题真伪，并依据证据精准定位根因归属于仓库、承运商、供应商还是详情页。",
+                evidence: ["1. 故障/破损商品照片或视频", "2. 快递外包装箱全貌照片", "3. 外箱或商品上的 SKU 标签", "4. 说明书对应的具体零件编号"]
+              },
+              {
+                code: "E",
+                name: "退款与补发规则限制问题",
+                issue: "买家要求立即全额退款、退款至其他收款账户，或在受平台规则限制的情况下要求免退货直接补发整机。",
+                improvement: "透明解释可选的退款方案、预计到账周期及平台政策限制，绝不向买家承诺平台规则不允许的退款方式。",
+                evidence: ["资金原路退回至原支付方式规则", "部分退款需先关闭退货单条件", "供应商补发零配件预计周期", "分级补偿与解决方案对照表"]
+              }
+            ]
+          },
+          // SLIDE 9
+          {
+            tag: "06 • 运营风险控制矩阵",
+            title: "七大核心运营风险点与防范措施",
+            subtitle: "通过前置化风险管控，有效降低客诉升级率、物流索赔损失及售后差评风险。",
+            risks: [
+              {
+                risk: "1. 商品详情页描述模糊",
+                why: "极易引发买家预期落差，进而导致可避免的退货与退款申请。",
+                action: "全面优化商品标题、参数描述、实拍图、包装数量及兼容性说明。"
+              },
+              {
+                risk: "2. SKU 或包装数量标注不符",
+                why: "买家签收后会误以为商品缺件、漏发或发错款式。",
+                action: "建立 SKU 级异常追踪台账，并将高频重复案例升级至仓库与运营团队整改。"
+              },
+              {
+                risk: "3. 承运商派送异常 (Courier Exception)",
+                why: "买家往往将第三方物流延误或派送失败的责任归咎于卖家。",
+                action: "清晰解读物流状态，缓解买家焦虑并积极协调物流团队介入处理。"
+              },
+              {
+                risk: "4. 外包装箱破损",
+                why: "直接反映运输途中可能存在暴力分拣，并引发买家对内部商品的担忧。",
+                action: "第一时间索要外包装破损照片作为取证材料，用于向承运商发起索赔。"
+              },
+              {
+                risk: "5. 供应商确认响应缓慢",
+                why: "导致补发零配件的审批与发货周期被迫拉长，引发二次催促。",
+                action: "提前向买家设定切合实际的时间预期，并主动跟进催促供应商及内部团队。"
+              },
+              {
+                risk: "6. 平台退款机制限制",
+                why: "买家不理解为何卖家无法绕过平台系统直接手动转账退款。",
+                action: "耐心解释所有退款均须遵循原支付渠道与平台统一审核流程。"
+              },
+              {
+                risk: "7. 结案收尾沟通薄弱",
+                why: "即便给出了公平的解决方案，生硬的结案仍可能让买家心存不满。",
+                action: "发送温暖真诚的安抚话术与明确的结案确认，筑牢最终服务口碑。"
+              }
+            ]
+          },
+          // SLIDE 10
+          {
+            tag: "07 • 分阶段客服沟通基调与话术手册",
+            title: "五大服务阶段沟通基调与标准回复范本",
+            subtitle: "点击切换不同服务阶段，查看推荐沟通语气、作业边界以及可直接使用的客服回复模板。",
+            phases: [
+              {
+                short: "1. 购前咨询",
+                title: "购前参数与选购咨询阶段",
+                tone: "热情专业 • 信息透明",
+                approach: "若买家未指明具体商品，先核实确切款式或 SKU；仔细核对尺寸、兼容性、颜色、材质与件数；严禁传递未经核实的模糊信息。",
+                script: "您好，感谢您的咨询！为确保这款商品完全适配您的使用需求，请问方便确认一下您所需的具体型号或尺寸吗？该 SKU 包装内包含 [X 件] [材质/颜色] 商品，尺寸为 [具体参数]。下单前如有任何其他疑问，随时欢迎告诉我！"
+              },
+              {
+                short: "2. 物流派送",
+                title: "在途运输与签收异常阶段",
+                tone: "沉稳冷静 • 缓解焦虑",
+                approach: "将复杂的物流轨迹代码转化为通俗语言；同步预计送达时间范围；如需更改派送地址或安排自提点取件，指导买家联系当地承运商。",
+                script: "我已为您核查了 [承运商名称] 的最新物流轨迹，您的包裹目前正在当地分拨中心中转，预计将于 [日期范围] 送达。如果您需要安排指定放置点或前往自提点取件，也可以凭运单号 #[单号] 直接联系 [承运商] 预约——我们也会持续为您跟进！"
+              },
+              {
+                short: "3. 商品客诉",
+                title: "商品破损、缺件或发错货申诉阶段",
+                tone: "真诚共情 • 结果导向",
+                approach: "第一时间诚恳致歉；随后系统收集故障商品的清晰照片/视频、SKU 条码标签、外包装箱照片以及说明书上的具体零件编号。",
+                script: "非常抱歉让您收到了存在 [缺件 / 破损] 问题的商品——我完全理解您此刻的心情。为了能第一时间为您安排最快捷的解决方案，麻烦您协助提供以下信息：(1) 问题部位的清晰照片或视频；(2) 快递外箱及 SKU 标签照片；(3) 说明书中对应的具体零件编号。"
+              },
+              {
+                short: "4. 退款补发",
+                title: "退款协商与配件补发阶段",
+                tone: "清晰严谨 • 信守承诺",
+                approach: "根据问题严重程度匹配恰当方案；清晰告知供应商备货周期或平台退款到账时间；绝不承诺平台规则禁止的操作方式。",
+                script: "感谢您提供的清晰凭证。针对您当前的情况，我们可以为您免费补发 #[编号] 号零配件（供应商预计 [X–Y] 个工作日内发出），或者在完成退货步骤后通过平台将款项原路退回至您的原支付账户。请问您更倾向于哪种处理方式？"
+              },
+              {
+                short: "5. 结案回访",
+                title: "问题解决后的结案回访阶段",
+                tone: "温暖真诚 • 表达感谢",
+                approach: "明确确认问题已圆满解决；真诚感谢买家的耐心与配合；传递随时欢迎再次联系的服务温度，降低差评率。",
+                script: "很高兴能够为您顺利解决这一问题！非常感谢您在处理过程中的耐心与配合。后续使用中如有任何需要协助的地方，随时欢迎再次联系我们——祝您使用愉快，生活顺心！"
+              }
+            ]
+          },
+          // SLIDE 11
+          {
+            tag: "08 & 09 • 运营改进路线图与交接总结",
+            title: "六项运营升级举措 & 工作交接核心结论",
+            subtitle: "将一线客服洞察转化为商品详情页、仓储质检、物流管理与标准话术的系统性升级。",
+            pillars: [
+              {
+                num: "01",
+                title: "全面提升商品详情页准确性",
+                desc: "定期审核并优化商品标题、实拍图、参数描述、包装件数说明、尺码表、兼容性提示及随附配件清单。"
+              },
+              {
+                num: "02",
+                title: "建立 SKU 级高频问题追踪台账",
+                desc: "按 SKU 归集缺件、发错货、数量标注歧义或图文不符等重复客诉，推动仓库与供应链从源头整改。"
+              },
+              {
+                num: "03",
+                title: "沉淀分阶段标准回复话术模板",
+                desc: "围绕购前咨询、物流延误、破损缺件、发错货、退款规则限制及临时缺货场景建立统一话术库。"
+              },
+              {
+                num: "04",
+                title: "优化跨部门内部升级流转机制",
+                desc: "打通客服与仓库、物流、供应商及运营团队之间的快速协同通道，显著缩短复杂工单处理周期。"
+              },
+              {
+                num: "05",
+                title: "专项监控承运商物流异常率",
+                desc: "持续追踪各物流商（DPD、DHL、FedEx、EVRi 等）的破损与延误投诉，为索赔及渠道优化提供数据依据。"
+              },
+              {
+                num: "06",
+                title: "强化结案后情感回访机制",
+                desc: "高质量的结案确认能够有效化解客户负面情绪、减少店铺差评并重建品牌信任，即便初始问题颇为棘手。"
+              }
+            ],
+            summaryText: "工作交接核心总结：客户支持贯穿于跨境电商体验的几乎每一个阶段。通过深入理解完整的 10 阶段客户旅程，团队能够保持高度一致的专业响应，更早识别 SKU 与物流环节的高频痛点，从而在未来大幅减少可预防的客户投诉。"
+          }
+        ]
+      }
+    };
+
+    // =========================================================================
+    // STATE MANAGEMENT
+    // =========================================================================
+    let currentLang = 'en';
+    let currentSlide = 0;
+    let activeCurveIdx = 5;     // Default highlight on Stage 06 (Delivery peak friction)
+    let activeStageIdx = 0;     // Slide 4 stage explorer (0..9)
+    let activeTpFilter = 'all'; // Slide 7 touchpoint filter ('all' | 'pre' | 'fulfill' | 'support' | 'post')
+    let activePainCatIdx = 3;   // Default highlight on Category D (4-point evidence checklist)
+    let activeToneIdx = 2;      // Default highlight on Phase 3 (Product Complaint)
+
+    // =========================================================================
+    // LANGUAGE & NAVIGATION HANDLERS
+    // =========================================================================
+    function setLanguage(lang) {
+      currentLang = lang;
+      ['en', 'id', 'zh'].forEach(code => {
+        const btn = document.getElementById(`lang-btn-${code}`);
+        if (code === lang) {
+          btn.className = "px-3 py-1 rounded-full text-xs font-bold bg-teal-500 text-slate-950 shadow-xs transition-all cursor-pointer";
+        } else {
+          btn.className = "px-3 py-1 rounded-full text-xs font-bold text-slate-300 hover:text-white transition-all cursor-pointer";
+        }
+      });
+      renderDeck();
+    }
+
+    function goToSlide(idx) {
+      const total = deckData[currentLang].slides.length;
+      currentSlide = Math.max(0, Math.min(total - 1, idx));
+      toggleOverview(false);
+      renderDeck();
+    }
+
+    function nextSlide() { goToSlide(currentSlide + 1); }
+    function prevSlide() { goToSlide(currentSlide - 1); }
+
+    function handleProgressClick(e) {
+      const rect = e.currentTarget.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      const total = deckData[currentLang].slides.length;
+      goToSlide(Math.min(total - 1, Math.floor(ratio * total)));
+    }
+
+    function toggleOverview(show) {
+      const modal = document.getElementById('overview-modal');
+      if (show) {
+        renderOverviewGrid();
+        modal.classList.remove('hidden');
+      } else {
+        modal.classList.add('hidden');
+      }
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    function exportPDF() {
+      buildPrintSlides();
+      window.print();
+    }
+
+    // Keyboard & Swipe Support
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') nextSlide();
+      if (e.key === 'ArrowLeft') prevSlide();
+      if (e.key === 'Escape') toggleOverview(false);
+    });
+
+    let touchStartX = 0;
+    const stageEl = document.getElementById('presentation-stage');
+    stageEl.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    stageEl.addEventListener('touchend', (e) => {
+      const diff = touchStartX - e.changedTouches[0].screenX;
+      if (Math.abs(diff) > 55) diff > 0 ? nextSlide() : prevSlide();
+    }, { passive: true });
+
+    // =========================================================================
+    // RENDER ENGINE
+    // =========================================================================
+    function renderDeck() {
+      const d = deckData[currentLang];
+      const total = d.slides.length;
+
+      document.getElementById('hdr-badge').textContent = d.ui.headerBadge;
+      document.getElementById('hdr-title').textContent = d.ui.headerTitle;
+      document.getElementById('lbl-pdf').textContent = d.ui.savePdf;
+      document.getElementById('lbl-overview').textContent = d.ui.slidesBtn;
+      document.getElementById('lbl-prev').textContent = d.ui.prev;
+      document.getElementById('lbl-next').textContent = d.ui.next;
+      document.getElementById('nav-hint').textContent = d.ui.hint;
+
+      document.getElementById('slide-counter').textContent =
+        `${String(currentSlide + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+      document.getElementById('progress-bar').style.width = `${((currentSlide + 1) / total) * 100}%`;
+      document.getElementById('btn-prev').disabled = currentSlide === 0;
+      document.getElementById('btn-next').disabled = currentSlide === total - 1;
+
+      const container = document.getElementById('slide-content');
+      container.classList.remove('animate-slide');
+      void container.offsetWidth;
+      container.classList.add('animate-slide');
+      container.innerHTML = renderSingleSlideHTML(currentSlide, false);
+    }
+
+    function renderOverviewGrid() {
+      const d = deckData[currentLang];
+      document.getElementById('modal-title').textContent = d.ui.modalTitle;
+      document.getElementById('modal-subtitle').textContent = d.ui.modalSubtitle;
+      document.getElementById('overview-grid').innerHTML = d.slides.map((s, idx) => {
+        const active = idx === currentSlide;
+        return `
+          <button onclick="goToSlide(${idx})" class="text-left p-4 rounded-xl border transition-all cursor-pointer flex flex-col justify-between gap-2.5 ${active ? 'border-teal-600 bg-teal-50/50 ring-2 ring-teal-500/20' : 'border-slate-200 hover:border-slate-300 hover:bg-slate-50'}">
+            <div class="flex items-center justify-between gap-2 w-full">
+              <span class="font-mono-num text-xs font-bold px-2 py-0.5 rounded bg-slate-900 text-teal-400">${String(idx + 1).padStart(2, '0')}</span>
+              <span class="text-[10px] font-bold text-slate-500 uppercase truncate">${s.tag}</span>
+            </div>
+            <div>
+              <h4 class="font-bold text-sm text-slate-900 line-clamp-2 leading-snug">${s.title}</h4>
+              <p class="text-xs text-slate-500 mt-1 line-clamp-2">${s.subtitle}</p>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function headerBlock(s) {
+      return `
+        <div class="mb-5">
+          <div class="font-mono-num text-xs font-bold tracking-wider uppercase text-teal-700 mb-1">${s.tag}</div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight leading-tight">${s.title}</h2>
+          <p class="text-sm sm:text-base text-slate-600 mt-1 max-w-4xl leading-relaxed">${s.subtitle}</p>
+        </div>
+      `;
+    }
+
+    function renderSingleSlideHTML(slideIdx, isPrint = false) {
+      const d = deckData[currentLang];
+      const s = d.slides[slideIdx];
+
+      switch (slideIdx) {
+        // -------------------------------------------------------------------
+        // SLIDE 1: COVER SLIDE
+        // -------------------------------------------------------------------
+        case 0:
+          return `
+            <div class="flex-1 flex flex-col justify-between bg-slate-900 text-white ${isPrint ? 'p-8 rounded-xl' : '-m-5 sm:-m-8 md:-m-10 p-6 sm:p-10 md:p-12 rounded-2xl'} relative overflow-hidden">
+              <div class="absolute -right-24 -top-24 w-96 h-96 rounded-full bg-teal-500/20 blur-3xl pointer-events-none"></div>
+              <div class="absolute -left-24 -bottom-24 w-80 h-80 rounded-full bg-amber-500/15 blur-3xl pointer-events-none"></div>
+
+              <div class="relative z-10 flex flex-wrap items-center justify-between gap-3">
+                <span class="font-mono-num text-xs font-bold tracking-widest uppercase px-3 py-1 rounded-full bg-teal-500/20 text-teal-300 border border-teal-400/30">
+                  ${s.tag}
+                </span>
+                ${!isPrint ? `
+                  <button onclick="nextSlide()" class="px-4 py-2 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-extrabold text-xs sm:text-sm transition cursor-pointer shadow-lg">
+                    ${d.ui.startBtn}
+                  </button>
+                ` : ''}
+              </div>
+
+              <div class="relative z-10 my-6 max-w-4xl">
+                <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.12] text-white">
+                  ${s.title}
+                </h1>
+                <p class="text-base sm:text-xl text-slate-300 mt-4 leading-relaxed max-w-3xl">
+                  ${s.subtitle}
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-7">
+                  ${s.pills.map(p => `
+                    <div class="p-3.5 rounded-xl bg-slate-800/90 border border-slate-700/80">
+                      <div class="font-mono-num text-[10px] font-bold uppercase tracking-wider text-teal-400">${p.label}</div>
+                      <div class="text-xs sm:text-sm font-bold text-slate-100 mt-1">${p.value}</div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- 10-Stage Visual Flow Strip -->
+              <div class="relative z-10 pt-4 border-t border-slate-800">
+                <div class="font-mono-num text-[10px] font-bold tracking-widest text-slate-400 mb-2">${s.flowLabel}</div>
+                <div class="grid grid-cols-2 sm:grid-cols-5 lg:grid-cols-10 gap-1.5">
+                  ${s.flowSteps.map((st, idx) => `
+                    <div class="px-2 py-1.5 rounded-lg bg-slate-950/90 border border-slate-800 text-[11px] font-semibold text-slate-200 flex items-center gap-1.5">
+                      <span class="font-mono-num text-[10px] font-bold text-teal-400">${String(idx + 1).padStart(2, '0')}</span>
+                      <span class="truncate">${st}</span>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          `;
+
+        // -------------------------------------------------------------------
+        // SLIDE 2: EXECUTIVE PURPOSE & CORE CX THESIS
+        // -------------------------------------------------------------------
+        case 1:
+          return `
+            ${headerBlock(s)}
+            <div class="p-5 rounded-2xl bg-white border border-teal-200 shadow-2xs mb-4">
+              <span class="font-mono-num text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200">
+                ${s.purposeCard.badge}
+              </span>
+              <h3 class="text-lg font-extrabold text-slate-900 mt-2.5">${s.purposeCard.title}</h3>
+              <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">${s.purposeCard.body}</p>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-slate-900 text-white border border-slate-800 mb-4">
+              <p class="text-xs sm:text-sm text-teal-200 font-semibold leading-relaxed">${s.thesisBanner}</p>
+            </div>
+
+            <div class="flex-1 flex flex-col justify-end">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2.5">${s.sourcesTitle}</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                ${s.sources.map(src => `
+                  <div class="p-4 rounded-xl bg-white border border-slate-200 flex flex-col justify-between">
+                    <div>
+                      <span class="font-mono-num text-xs font-extrabold px-2 py-0.5 rounded bg-slate-900 text-teal-400">${src.num}</span>
+                      <h4 class="font-extrabold text-sm text-slate-900 mt-2.5 leading-snug">${src.title}</h4>
+                    </div>
+                    <p class="text-xs text-slate-600 mt-2 leading-relaxed">${src.desc}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+
+        // -------------------------------------------------------------------
+        // SLIDE 3: INTERACTIVE SVG EMOTION & FRICTION CURVE
+        // -------------------------------------------------------------------
+        case 2: {
+          const curNode = s.nodes[activeCurveIdx];
+          // Build SVG coordinates across 1000x170 viewBox
+          const coords = s.nodes.map((n, i) => {
+            const x = 50 + i * 100;
+            const y = 145 - (n.score - 35) * 2.1; // Higher score = higher curve point
+            return { x, y, ...n, idx: i };
+          });
+          const polylinePts = coords.map(c => `${c.x},${c.y}`).join(' ');
+          const nodeColors = [
+            '#2563EB', '#0891B2', '#0D9488', '#16A34A', '#65A30D',
+            '#84CC16', '#F59E0B', '#F97316', '#E11D48', '#7C3AED'
+          ];
+
+          return `
+            ${headerBlock(s)}
+            ${!isPrint ? `<div class="text-xs font-semibold text-slate-500 mb-2">${d.ui.clickCurvePrompt}</div>` : ''}
+
+            <!-- Interactive SVG Curve Container -->
+            <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-2xs mb-4">
+              <div class="w-full overflow-x-auto">
+                <svg viewBox="0 0 1000 185" class="w-full min-w-[680px] h-auto select-none">
+                  <!-- Subtle horizontal grid lines -->
+                  <line x1="30" y1="35" x2="970" y2="35" stroke="#F1F5F9" stroke-width="1.5" />
+                  <line x1="30" y1="90" x2="970" y2="90" stroke="#F1F5F9" stroke-width="1.5" />
+                  <line x1="30" y1="145" x2="970" y2="145" stroke="#F1F5F9" stroke-width="1.5" />
+
+                  <!-- Dashed connecting curve -->
+                  <polyline fill="none" stroke="#64748B" stroke-width="3" stroke-dasharray="6,6" points="${polylinePts}" />
+
+                  <!-- Interactive Stage Nodes -->
+                  ${coords.map((c, idx) => {
+                    const isSelected = !isPrint && idx === activeCurveIdx;
+                    const fillCol = nodeColors[idx];
+                    return `
+                      <g onclick="activeCurveIdx=${idx}; renderDeck();" style="cursor:pointer;">
+                        ${isSelected ? `<circle cx="${c.x}" cy="${c.y}" r="18" fill="${fillCol}" opacity="0.22" />` : ''}
+                        <circle cx="${c.x}" cy="${c.y}" r="${isSelected ? 10 : 7.5}" fill="${fillCol}" stroke="#FFFFFF" stroke-width="2.5" />
+                        <text x="${c.x}" y="${c.y - 16}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E293B">
+                          ${c.touchpoint}
+                        </text>
+                        <rect x="${c.x - 42}" y="148" width="84" height="26" rx="7" fill="${isSelected ? '#0F172A' : fillCol}" />
+                        <text x="${c.x}" y="165" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">
+                          ${c.num}. ${c.name}
+                        </text>
+                      </g>
+                    `;
+                  }).join('')}
+                </svg>
+              </div>
+            </div>
+
+            <!-- Selected Node Summary Card -->
+            <div class="p-5 rounded-2xl bg-slate-900 text-white border border-slate-800 flex-1 flex flex-col justify-between">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-3">
+                  <span class="font-mono-num text-xs font-bold px-2.5 py-1 rounded-lg bg-teal-500 text-slate-950">
+                    STAGE ${curNode.num}
+                  </span>
+                  <h3 class="text-lg sm:text-xl font-extrabold text-white">${curNode.name} — ${curNode.action}</h3>
+                </div>
+                <button onclick="activeStageIdx=${activeCurveIdx}; goToSlide(3);" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-teal-300 border border-slate-700 transition cursor-pointer">
+                  Deep-Dive Stage ${curNode.num} →
+                </button>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
+                <div class="p-3.5 rounded-xl bg-slate-800/90 border border-slate-700">
+                  <div class="text-[10px] font-bold uppercase tracking-wider text-teal-400">${d.ui.touchpointLbl}</div>
+                  <div class="text-sm font-bold text-white mt-1">${curNode.touchpoint}</div>
+                </div>
+                <div class="p-3.5 rounded-xl bg-slate-800/90 border border-slate-700">
+                  <div class="text-[10px] font-bold uppercase tracking-wider text-amber-400">${d.ui.emotionLbl}</div>
+                  <div class="text-sm font-bold text-amber-200 mt-1">${curNode.emotion}</div>
+                </div>
+                <div class="p-3.5 rounded-xl bg-rose-950/70 border border-rose-800/70">
+                  <div class="text-[10px] font-bold uppercase tracking-wider text-rose-300">${d.ui.riskLbl}</div>
+                  <div class="text-sm font-bold text-rose-100 mt-1">⚠ ${curNode.risk}</div>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        // -------------------------------------------------------------------
+        // SLIDE 4: INTERACTIVE 10-STAGE JOURNEY DEEP-DIVE EXPLORER
+        // -------------------------------------------------------------------
+        case 3: {
+          const st = s.stages[activeStageIdx];
+          return `
+            ${headerBlock(s)}
+            ${!isPrint ? `
+              <!-- 10-Stage Selector Pills -->
+              <div class="grid grid-cols-2 sm:grid-cols-5 lg:grid-cols-10 gap-1.5 mb-5">
+                ${s.stages.map((item, idx) => {
+                  const active = idx === activeStageIdx;
+                  return `
+                    <button onclick="activeStageIdx=${idx}; renderDeck();" class="p-2.5 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between ${active ? 'bg-teal-600 text-white border-teal-600 shadow-md scale-[1.02]' : 'bg-white hover:bg-teal-50/60 text-slate-800 border-slate-200'}">
+                      <span class="font-mono-num text-[11px] font-bold ${active ? 'text-teal-100' : 'text-teal-700'}">${item.num}</span>
+                      <span class="text-xs font-bold leading-tight mt-1 line-clamp-2">${item.name.split('/')[0].trim()}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+
+              <!-- 6-Dimension Workspace -->
+              <div class="p-5 sm:p-6 rounded-2xl bg-white border border-slate-200 shadow-2xs flex-1 flex flex-col justify-between">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
+                  <div class="flex items-center gap-3">
+                    <span class="font-mono-num text-sm font-extrabold px-3 py-1 rounded-lg bg-slate-900 text-teal-400">${st.num}</span>
+                    <h3 class="text-xl font-extrabold text-slate-900">${st.name}</h3>
+                  </div>
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-950 border border-amber-200">
+                    <span>${d.ui.feelingsLbl}:</span> ${st.feelings}
+                  </span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 mt-4">
+                  <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                    <div class="text-[11px] font-extrabold uppercase tracking-wider text-teal-700">${d.ui.goalLbl}</div>
+                    <p class="text-sm font-bold text-slate-900 mt-1">${st.goal}</p>
+                  </div>
+                  <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                    <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">${d.ui.touchpointsLbl}</div>
+                    <p class="text-xs sm:text-sm text-slate-700 mt-1 leading-relaxed">${st.touchpoints}</p>
+                  </div>
+                  <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                    <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">${d.ui.actionsLbl}</div>
+                    <p class="text-xs sm:text-sm text-slate-700 mt-1 leading-relaxed">${st.actions}</p>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                  <div class="p-4 rounded-xl bg-rose-50/80 border border-rose-200">
+                    <div class="text-[11px] font-extrabold uppercase tracking-wider text-rose-700">${d.ui.painLbl}</div>
+                    <p class="text-sm text-slate-800 mt-1 leading-relaxed">${st.pain}</p>
+                  </div>
+                  <div class="p-4 rounded-xl bg-teal-50/80 border border-teal-200">
+                    <div class="text-[11px] font-extrabold uppercase tracking-wider text-teal-800">${d.ui.csActionLbl}</div>
+                    <p class="text-sm font-semibold text-slate-900 mt-1 leading-relaxed">${st.csAction}</p>
+                  </div>
+                </div>
+              </div>
+            ` : `
+              <div class="grid grid-cols-2 gap-2 text-[11px]">
+                ${s.stages.map(item => `
+                  <div class="p-2.5 rounded-lg bg-white border border-slate-200">
+                    <div class="font-extrabold text-slate-900">${item.num}. ${item.name} (${item.feelings})</div>
+                    <div class="text-rose-700 mt-0.5">⚠ ${item.pain}</div>
+                    <div class="text-teal-800 font-semibold mt-0.5">✓ ${item.csAction}</div>
+                  </div>
+                `).join('')}
+              </div>
+            `}
+          `;
+        }
+
+        // -------------------------------------------------------------------
+        // SLIDE 5 & SLIDE 6: OPERATIONAL MATRICES (STAGES 1-5 & STAGES 6-10)
+        // -------------------------------------------------------------------
+        case 4:
+        case 5:
+          return `
+            ${headerBlock(s)}
+            <div class="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-2xs flex-1">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-slate-900 text-white text-xs uppercase tracking-wider">
+                    <th class="p-3.5 font-bold w-40">${d.ui.tblStage}</th>
+                    <th class="p-3.5 font-bold w-60">${d.ui.tblTouchpoints}</th>
+                    <th class="p-3.5 font-bold">${d.ui.tblFriction}</th>
+                    <th class="p-3.5 font-bold">${d.ui.tblCsAction}</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 text-xs sm:text-sm">
+                  ${s.rows.map((r, idx) => `
+                    <tr class="${idx % 2 === 0 ? 'bg-white' : 'bg-slate-50/70'}">
+                      <td class="p-3.5 font-extrabold text-slate-900 align-top">${r.stage}</td>
+                      <td class="p-3.5 text-slate-600 align-top leading-snug">${r.touchpoints}</td>
+                      <td class="p-3.5 text-rose-800 bg-rose-50/30 align-top leading-snug">${r.friction}</td>
+                      <td class="p-3.5 text-teal-950 font-medium bg-teal-50/30 align-top leading-snug">${r.csAction}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          `;
+
+        // -------------------------------------------------------------------
+        // SLIDE 7: 11 CRITICAL MARKETPLACE TOUCHPOINTS MAP
+        // -------------------------------------------------------------------
+        case 6: {
+          const filtered = (isPrint || activeTpFilter === 'all')
+            ? s.touchpoints
+            : s.touchpoints.filter(tp => tp.phase === activeTpFilter);
+
+          const filters = [
+            { id: 'all', label: d.ui.filterAll },
+            { id: 'pre', label: d.ui.filterPre },
+            { id: 'fulfill', label: d.ui.filterFulfill },
+            { id: 'support', label: d.ui.filterSupport },
+            { id: 'post', label: d.ui.filterPost }
+          ];
+
+          return `
+            ${headerBlock(s)}
+            ${!isPrint ? `
+              <div class="flex flex-wrap gap-2 mb-4">
+                ${filters.map(f => `
+                  <button onclick="activeTpFilter='${f.id}'; renderDeck();" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold border transition cursor-pointer ${activeTpFilter === f.id ? 'bg-slate-900 text-teal-400 border-slate-900' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'}">
+                    ${f.label}
+                  </button>
+                `).join('')}
+              </div>
+            ` : ''}
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 flex-1 items-stretch">
+              ${filtered.map((tp, idx) => `
+                <div class="p-4 rounded-xl bg-white border border-slate-200 flex flex-col justify-between hover:border-teal-300 transition">
+                  <div>
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="font-bold text-sm text-slate-900">${tp.name}</span>
+                      <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200 shrink-0">
+                        ${tp.stage}
+                      </span>
+                    </div>
+                    <p class="text-xs text-slate-600 mt-2 leading-relaxed">${tp.note}</p>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          `;
+        }
+
+        // -------------------------------------------------------------------
+        // SLIDE 8: TOP 5 RECURRING PAIN POINTS & ROOT-CAUSE SOLUTIONS (A-E)
+        // -------------------------------------------------------------------
+        case 7: {
+          const cat = s.categories[activePainCatIdx];
+          return `
+            ${headerBlock(s)}
+            ${!isPrint ? `
+              <div class="grid grid-cols-1 sm:grid-cols-5 gap-2 mb-5">
+                ${s.categories.map((c, idx) => {
+                  const active = idx === activePainCatIdx;
+                  return `
+                    <button onclick="activePainCatIdx=${idx}; renderDeck();" class="p-3 rounded-xl border text-left transition-all cursor-pointer flex items-center gap-2.5 ${active ? 'bg-slate-900 text-white border-slate-900 shadow-md' : 'bg-white hover:bg-slate-100 text-slate-800 border-slate-200'}">
+                      <span class="font-mono-num w-6 h-6 rounded-lg ${active ? 'bg-teal-500 text-slate-950' : 'bg-slate-200 text-slate-800'} font-extrabold text-xs flex items-center justify-center shrink-0">
+                        ${c.code}
+                      </span>
+                      <span class="text-xs font-bold leading-tight line-clamp-2">${c.name}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            ` : ''}
+
+            <div class="p-5 sm:p-6 rounded-2xl bg-white border border-slate-200 shadow-2xs flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center gap-3 pb-3 border-b border-slate-100">
+                  <span class="font-mono-num text-sm font-extrabold px-3 py-1 rounded-lg bg-teal-600 text-white">${cat.code}</span>
+                  <h3 class="text-xl font-extrabold text-slate-900">${cat.name}</h3>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                  <div class="p-4 rounded-xl bg-rose-50/70 border border-rose-200">
+                    <div class="text-xs font-extrabold uppercase tracking-wider text-rose-700">${d.ui.issueLbl}</div>
+                    <p class="text-sm text-slate-800 mt-1.5 leading-relaxed">${cat.issue}</p>
+                  </div>
+                  <div class="p-4 rounded-xl bg-teal-50/70 border border-teal-200">
+                    <div class="text-xs font-extrabold uppercase tracking-wider text-teal-800">${d.ui.improvLbl}</div>
+                    <p class="text-sm font-medium text-slate-900 mt-1.5 leading-relaxed">${cat.improvement}</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 4-Point Evidence Checklist -->
+              <div class="mt-4 p-4 rounded-xl bg-slate-900 text-white">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                  <span class="font-mono-num text-xs font-bold uppercase tracking-wider text-amber-400">${d.ui.evidenceTitle}</span>
+                  <span class="text-[11px] text-slate-400">${d.ui.rootCauseNote}</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+                  ${cat.evidence.map(ev => `
+                    <div class="px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-xs font-bold text-teal-200 flex items-center gap-2">
+                      <span class="text-teal-400">✓</span>
+                      <span>${ev}</span>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        // -------------------------------------------------------------------
+        // SLIDE 9: KEY RISK POINTS & MITIGATION MATRIX (7 RISKS)
+        // -------------------------------------------------------------------
+        case 8:
+          return `
+            ${headerBlock(s)}
+            <div class="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-2xs flex-1">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-slate-900 text-white text-xs uppercase tracking-wider">
+                    <th class="p-3.5 font-bold w-56">${d.ui.riskCol}</th>
+                    <th class="p-3.5 font-bold">${d.ui.whyCol}</th>
+                    <th class="p-3.5 font-bold">${d.ui.actionCol}</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 text-xs sm:text-sm">
+                  ${s.risks.map((r, idx) => `
+                    <tr class="${idx % 2 === 0 ? 'bg-white' : 'bg-slate-50/70'}">
+                      <td class="p-3 font-extrabold text-rose-700">${r.risk}</td>
+                      <td class="p-3 text-slate-700">${r.why}</td>
+                      <td class="p-3 font-semibold text-teal-900 bg-teal-50/40">${r.action}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          `;
+
+        // -------------------------------------------------------------------
+        // SLIDE 10: STAGE-BY-STAGE CS COMMUNICATION & TONE PLAYBOOK
+        // -------------------------------------------------------------------
+        case 9: {
+          const ph = s.phases[activeToneIdx];
+          return `
+            ${headerBlock(s)}
+            ${!isPrint ? `
+              <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 mb-5">
+                ${s.phases.map((item, idx) => {
+                  const active = idx === activeToneIdx;
+                  return `
+                    <button onclick="activeToneIdx=${idx}; renderDeck();" class="p-3 rounded-xl text-xs font-extrabold border text-left transition cursor-pointer ${active ? 'bg-slate-900 text-teal-400 border-slate-900 shadow-md' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'}">
+                      ${item.short}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            ` : ''}
+
+            <div class="p-5 sm:p-6 rounded-2xl bg-white border border-slate-200 shadow-2xs flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+                  <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">${ph.title}</h3>
+                  <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-teal-600 text-white">
+                    ${d.ui.toneBadgeLbl}: ${ph.tone}
+                  </span>
+                </div>
+
+                <div class="mt-4 p-4 rounded-xl bg-slate-50 border border-slate-200">
+                  <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">${d.ui.approachLbl}</div>
+                  <p class="text-sm text-slate-800 mt-1 leading-relaxed font-medium">${ph.approach}</p>
+                </div>
+              </div>
+
+              <div class="mt-4">
+                <div class="text-[11px] font-extrabold uppercase tracking-wider text-teal-700 mb-2">${d.ui.templateLbl}</div>
+                <div class="p-4 sm:p-5 rounded-xl bg-teal-50/70 border border-teal-200 text-sm text-slate-900 leading-relaxed">
+                  “${ph.script}”
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        // -------------------------------------------------------------------
+        // SLIDE 11: 6-PILLAR OPERATIONAL IMPROVEMENT ROADMAP & TAKEAWAY
+        // -------------------------------------------------------------------
+        case 10:
+          return `
+            ${headerBlock(s)}
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 mb-5 flex-1 items-stretch">
+              ${s.pillars.map(p => `
+                <div class="p-4 rounded-2xl bg-white border border-slate-200 flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-center justify-between mb-2">
+                      <span class="font-mono-num text-xs font-extrabold px-2.5 py-0.5 rounded-lg bg-teal-600 text-white">${p.num}</span>
+                      <span class="w-2 h-2 rounded-full bg-teal-500"></span>
+                    </div>
+                    <h3 class="font-extrabold text-sm sm:text-base text-slate-900">${p.title}</h3>
+                    <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${p.desc}</p>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="p-4 sm:p-5 rounded-2xl bg-slate-900 text-white border border-slate-800">
+              <div class="font-mono-num text-xs font-bold tracking-widest text-teal-400 mb-1">${d.ui.closingTitle}</div>
+              <p class="text-xs sm:text-sm text-slate-100 leading-relaxed font-medium">${s.summaryText}</p>
+            </div>
+          `;
+      }
+    }
+
+    function buildPrintSlides() {
+      const total = deckData[currentLang].slides.length;
+      const printEl = document.getElementById('print-container');
+      let allHtml = '';
+      for (let i = 0; i < total; i++) {
+        allHtml += `<div class="print-page">${renderSingleSlideHTML(i, true)}</div>`;
+      }
+      printEl.innerHTML = allHtml;
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      setLanguage('en');
+    });
+  </script>
+</body>
+</html>
